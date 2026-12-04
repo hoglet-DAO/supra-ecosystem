@@ -255,6 +255,27 @@ module spike_staking::router_stake {
         abort 0
     }
 
+    public entry fun renew_pool_fa(
+        _depositor: &signer,
+        _pool_creator_address: address,
+        _stake_addr: address,
+        _reward_addr: address,
+        _amount: u64,
+        _new_duration: u64
+    ) {
+        abort 0
+    }
+
+    public entry fun renew_pool_coins<RewardCoinType>(
+        _depositor: &signer,
+        _pool_creator_address: address,
+        _stake_addr: address,
+        _amount: u64,
+        _new_duration: u64
+    ) {
+        abort 0
+    }
+
     public entry fun boost(
         _user: &signer,
         _pool_creator_address: address,

@@ -97,6 +97,10 @@ module spike_amm::amm_pair {
       abort 0
   }
 
+  public entry fun claim_and_sweep(_pair: Object<Pair>) {
+      abort 0
+  }
+
   // --- VIEW FUNCTIONS ---
 
   #[view]

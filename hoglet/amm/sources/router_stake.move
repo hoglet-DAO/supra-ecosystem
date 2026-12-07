@@ -255,6 +255,25 @@ module spike_staking::router_stake {
         abort 0
     }
 
+    public entry fun deposit_reward_for_rate_growth_fa(
+        _depositor: &signer,
+        _pool_creator_address: address,
+        _stake_addr: address,
+        _reward_addr: address,
+        _amount: u64
+    ) {
+        abort 0
+    }
+
+    public entry fun deposit_reward_for_rate_growth_coins<RewardCoinType>(
+        _depositor: &signer,
+        _pool_creator_address: address,
+        _stake_addr: address,
+        _amount: u64
+    ) {
+        abort 0
+    }
+
     public entry fun renew_pool_fa(
         _depositor: &signer,
         _pool_creator_address: address,
@@ -300,6 +319,15 @@ module spike_staking::router_stake {
 
     public entry fun enable_emergency(
         _admin: &signer, 
+        _pool_creator_address: address,
+        _stake_addr: address,
+        _reward_addr: address,
+    ) {
+        abort 0
+    }
+
+    public entry fun disable_emergency(
+        _admin: &signer,
         _pool_creator_address: address,
         _stake_addr: address,
         _reward_addr: address,

@@ -70,7 +70,6 @@ module spike_amm::coin_wrapper {
         abort 0
     }
 
-    #[view]
     public fun flash_loan<CoinType>(_amount: u64): (Coin<CoinType>, FlashLoanReceipt<CoinType>) {
         abort 0
     }
@@ -78,7 +77,11 @@ module spike_amm::coin_wrapper {
     public fun repay_flash_loan<CoinType>(_payment: Coin<CoinType>, _receipt: FlashLoanReceipt<CoinType>) {
         abort 0
     }
-    public fun collect_accumulated_fees<CoinType>() {
+    public entry fun collect_accumulated_fees<CoinType>(
+        _admin: &signer,
+        _amount: u64,
+        _to: address
+    ) {
         abort 0
     }
 
@@ -100,8 +103,11 @@ module spike_amm::coin_wrapper {
         abort 0
     }
 
-    public fun collect_accumulated_fees_fa(
-
+    public entry fun collect_accumulated_fees_fa(
+        _admin: &signer,
+        _native_metadata: Object<Metadata>,
+        _amount: u64,
+        _to: address
     ) {
         abort 0
     }

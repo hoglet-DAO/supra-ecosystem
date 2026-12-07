@@ -58,6 +58,8 @@ module spike_amm::amm_factory {
 
   native public entry fun set_fee_to(account: &signer, fee_to: address);
 
+  native public entry fun set_fee_on(account: &signer, fee_on: bool);
+
   native public entry fun claim_admin(account: &signer);
 
   native public entry fun initialize_launchpad_feature(admin: &signer);

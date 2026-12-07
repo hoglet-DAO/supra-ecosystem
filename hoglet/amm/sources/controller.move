@@ -21,7 +21,7 @@ module spike_amm::amm_controller {
   }
 
   #[view]
-  public fun get_fee_on(): address {
+  public fun get_fee_on(): bool {
       abort 0
   }
 

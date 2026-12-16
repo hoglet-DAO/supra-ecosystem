@@ -1,0 +1,69 @@
+[
+  {
+    "protocol": "supra",
+    "folder": "supra/dora",
+    "addresses": {
+      "dora": "0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150"
+    }
+  },
+  {
+    "protocol": "supra",
+    "folder": "supra/dvrf",
+    "addresses": {
+      "dvrf": "0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae"
+    }
+  },
+  {
+    "protocol": "supra",
+    "folder": "supra/POEL",
+    "addresses": {
+      "poel": "0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932"
+    }
+  },
+  {
+    "protocol": "atmos",
+    "folder": "atmos",
+    "addresses": {
+      "aggregator": "0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8",
+      "swap_launchpad": "0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234"
+    }
+  },
+  {
+    "protocol": "dexlyn",
+    "folder": "dexlyn",
+    "addresses": {
+      "clmm": "0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502",
+      "swap": "0xdc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8",
+      "swap_lp": "0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4"
+    }
+  },
+  {
+    "protocol": "hoglet",
+    "folder": "hoglet",
+    "addresses": {
+      "amm_staking": "0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083",
+      "vault": "0x06dc465fc9c70df95df1e1c0b1fb44d72d70a2f0479dd8ee8158e79e8a6f171a",
+      "dao_boost": "0x0893f46752ea8ee1416cf061c2f0ffd4ff538020630731c4e96074f3d64e0107",
+      "dao_factory": "0xe7ebc7fa1e5d6ce8a102780dd22577a5f8bc9cdb9de7c9fb250176b017f25fcd",
+      "dao_genesis": "0x7ea1513782150d8c19896dd9da91215d7b81d10ad4c0ae1467167b6c8834d037",
+      "dao_libs": "0xc91177c0c283292d8de2a1be69926d904d055bc8ae758a2a2958e7508121a30e",
+      "dao_router": "0x81d6612bb40d99e79fa99114a82953a3a19971b37b147ea269ce4a535288fbb8",
+      "dao_scripts": "0x739eb15a8beb2660db940041b5c29e96270feb2ee77eecb023877f22cee977e9",
+      "dao_tax_router": "0x74329c1fd2d57b2a902f737b5ad71b4610214635de74b8dbeb82be9b1a985493",
+      "dao_tokens": "0x195047fcb6bb4c2918ab5c61e08a777a575bc2f32116bfc40bbed49c04a13bf8",
+      "dao_views": "0xf3f3650ace9d98102b7023c61c1f6c5a698008ded9662585faf069c4810cb24e",
+      "launcher_core": "0xd6a0e979c0a05fadc1e545e0a445beb4de2dd33405f985948e0ea4a2abd89885",
+      "launcher_hodl": "0x88aea8365bb06baea79e29375b64b9684b033768ec45483ee23a506be66bbdd4",
+      "nft_wrapper_legacy": "0x2926688850d36e736b1b80bdafaafffba51da5e8cac98d721380e70f0f568d56",
+      "nft_wrapper_active": "0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b"
+    }
+  },
+  {
+    "protocol": "solido",
+    "folder": "solido",
+    "addresses": {
+      "flow": "0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c",
+      "cash_grow": "0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637"
+    }
+  }
+]

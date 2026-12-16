@@ -32,11 +32,11 @@ extracted in this repo, where to read the docs, and what is still missing.
 
 | Protocol / product | Local path | Mainnet address(es) / modules | Docs | Status |
 |---|---|---|---|---|
-| Supra Oracles (DORA price feeds, pull + push) | `supra/dora/` — Supra L1, Aptos, Sui, Movement M1/M2 | Supra L1 `supra_oracle = 0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` | https://docs.supra.com/oracles/overview · https://docs.supra.com/oracles/data-feeds/push-oracle | `present` |
-| Supra dVRF (verifiable randomness) | `supra/dvrf/` — Supra L1 + Aptos, mainnet/testnet | Supra L1 `supra_addr = 0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` | https://docs.supra.com/dvrf/overview | `present` |
-| PoEL / iAssets / DFMM (Proof of Efficient Liquidity) | `supra/POEL/` — mainnet + testnet; deps: `hypernova_core`, `access_control`, `supra_oracle` | Mainnet `dfmm_framework = 0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` | https://docs.supra.com/proof-of-efficient-liquidity-poel/overview · https://github.com/Entropy-Foundation/IntraLayer | `present` |
-| Supra Automation / AutoFi | — | Registry module not pulled yet | https://docs.supra.com/automation · https://autofi.supra.com | `missing` |
-| SupraNova Bridge (cross-chain messaging & token bridge) | Only `hypernova_core` dependency inside `supra/POEL/` | Dedicated bridge interface not pulled yet | https://docs.supra.com/supranova | `partial` |
+| Supra Oracles (DORA price feeds, pull + push) | `supra/dora/` — Supra L1, Aptos, Sui, Movement M1/M2 | Supra L1 `supra_oracle = 0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` (15 mainnet modules; 5 local) | https://docs.supra.com/oracles/overview · https://docs.supra.com/oracles/data-feeds/push-oracle | `partial` (Supra L1 missing 10 modules; audit below) |
+| Supra dVRF (verifiable randomness) | `supra/dvrf/` — Supra L1 + Aptos, mainnet/testnet | Supra L1 `supra_addr = 0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` (5 mainnet modules; 2 local) | https://docs.supra.com/dvrf/overview | `partial` (Supra L1 missing 3 modules) |
+| PoEL / iAssets / DFMM (Proof of Efficient Liquidity) | `supra/POEL/` — mainnet + testnet; deps: `hypernova_core`, `access_control`, `supra_oracle` | Mainnet `dfmm_framework = 0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` (26 modules incl. POEL, SupraNova bridge, Citadel; 9 local) | https://docs.supra.com/proof-of-efficient-liquidity-poel/overview · https://github.com/Entropy-Foundation/IntraLayer | `partial` (missing 17 modules; `evm_hypernova_adapter` confirmed on mainnet) |
+| Supra Automation / AutoFi | — | `0x1::automation_registry` exists on Supra mainnet (53 exposed functions); local interface not pulled yet | https://docs.supra.com/automation · https://autofi.supra.com | `missing` |
+| SupraNova Bridge (cross-chain messaging & token bridge) | Only partial dep sources under `supra/POEL/mainnet/deps/hypernova_core/`; bridge modules live under `dfmm_framework` `0xda20…f932` | Core bridge modules (`hypernova_core`, `token_bridge_codec`, `token_bridge_service`, `token_vault`, `wrapped_token_deployer`, etc.) not locally covered yet | https://docs.supra.com/supranova | `partial` |
 | SupraEVM / cross-VM transfers | — | Solidity/EVM side; predeployed & system contracts | https://docs.supra.com/network/evm · https://docs.supra.com/network/cross-vm-transfers | `docs/API only` |
 | Supra AI Agents | — | Not an interface package | https://docs.supra.com/ai-agents | `docs/API only` |
 | Supra Containers / microchains | — | Infrastructure; no public Move interface tracked yet | https://supra.com/vertical-integration/ | `docs/API only` |
@@ -49,10 +49,110 @@ extracted in this repo, where to read the docs, and what is still missing.
 
 | Protocol | Local path & coverage | Mainnet package / module addresses | Docs & code | Status |
 |---|---|---|---|---|
-| **Atmos Protocol** | `atmos/aggregator/` (smart router), `atmos/liquidity_pool_and_launchpad/` (`coin_entry`, `entry`, `launchpad`, `liquidity_pool`) | Aggregator `atmos_aggregator = 0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8`<br>Swap/launchpad `atmos_swap = 0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` | https://knowledge.atmos.ag/ · https://atmos.ag · https://github.com/AtmosExchange | `present` (aggregator + AMM/launchpad); verify Token Studio / other newer modules |
-| **Dexlyn** | `dexlyn/swap/` (router, curves, LP coin), `dexlyn/clmm/DexlynClmm/` + `IntegerMate/` (CLMM, positions, fee tiers, partner) | CLMM `dexlyn_clmm = 0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502`<br>Swap `dexlyn_swap = 0xdc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8`<br>LP `dexlyn_swap_lp = 0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` | https://docs.dexlyn.com/ · https://dexlyn.com · https://github.com/DexlynLabs/CLMM_Dex · https://github.com/DexlynLabs/dexlyn_swap_interface | `partial` (swap + CLMM; perps, launchpad, bridge, SupraNS not pulled) |
-| **Hoglet** (formerly Spikey) | `hoglet/amm/` (factory, pair, router, zap, flash loans, oracle, price aggregator, staking), `hoglet/launcher/`, `hoglet/stake_fa/`, `hoglet/nft_wrapper/`, `hoglet/vault/`, `hoglet/dao/*` (boost, factory, genesis, libs, router, scripts, tax router, tokens, views) | AMM/staking `spike_amm = 0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083`<br>HOGL `0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d`<br>Vault `0x06dc465fc9c70df95df1e1c0b1fb44d72d70a2f0479dd8ee8158e79e8a6f171a`<br>Full DAO/launcher address list: each `Move.toml` | https://docs.hoglet.xyz/docs · https://hoglet.xyz · https://github.com/hoglet-DAO/amm_contracts · https://github.com/hoglet-DAO/DAO_contracts · https://github.com/hoglet-DAO/hoglet-sdk | `present` (broad coverage) |
-| **Solido Money** | `solido/cdp/` (CASH minting, positions, oracles, strategy core), `solido/flow/` (liquid staking), `solido/vault/` (strategy core, delegation, staking, validator) | SOLIDO / `cash_flow = 0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637`<br>Vault `vault = 0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c` | https://solido-money.gitbook.io/solido · https://solido.money · https://github.com/Solido-Money | `partial` (Cash/CDP, Flow, Vault; Lend not present) |
+| **Atmos Protocol** | `atmos/aggregator/` (smart router), `atmos/liquidity_pool_and_launchpad/` (`coin_entry`, `entry`, `launchpad`, `liquidity_pool`) | Aggregator `atmos_aggregator = 0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` (5 mainnet modules; 1 local)<br>Swap/launchpad `atmos_swap = 0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` (16 mainnet modules; 4 local) | https://knowledge.atmos.ag/ · https://atmos.ag · https://github.com/AtmosExchange | `partial` (aggregator missing 4, swap/launchpad missing 12; audit below) |
+| **Dexlyn** | `dexlyn/swap/` (router, curves, LP coin), `dexlyn/clmm/DexlynClmm/` + `IntegerMate/` (CLMM, positions, fee tiers, partner) | CLMM `dexlyn_clmm = 0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` (29 mainnet modules; 20 local)<br>Swap `dexlyn_swap = 0xdc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8` (12 mainnet modules; 3 local)<br>LP `dexlyn_swap_lp = 0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` (1/1) | https://docs.dexlyn.com/ · https://dexlyn.com · https://github.com/DexlynLabs/CLMM_Dex · https://github.com/DexlynLabs/dexlyn_swap_interface | `partial` (CLMM missing 9, Swap missing 9; perps, launchpad, bridge, SupraNS repos not pulled) |
+| **Hoglet** (formerly Spikey) | `hoglet/amm/` (factory, pair, router, zap, flash loans, oracle, price aggregator, staking), `hoglet/launcher/`, `hoglet/stake_fa/`, `hoglet/nft_wrapper/` (legacy address only), `hoglet/vault/`, `hoglet/dao/*` (boost, factory, genesis, libs, router, scripts, tax router, tokens, views) | AMM/staking `spike_amm = 0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083` (41 mainnet modules; 14 local)<br>Vault `0x06dc465fc9c70df95df1e1c0b1fb44d72d70a2f0479dd8ee8158e79e8a6f171a` (3/3)<br>DAO/launcher packages: full addresses and audit in section below<br>NFT Wrapper active `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b` (local has legacy `0x29266888…8d56`)<br>Buffer + Games addresses verified (not local yet; see below) | https://docs.hoglet.xyz/docs · https://hoglet.xyz · https://github.com/hoglet-DAO/amm_contracts · https://github.com/hoglet-DAO/DAO_contracts · https://github.com/hoglet-DAO/hoglet-sdk | `partial` (AMM, DAO, launcher gaps; Buffer/Games/active NFT wrapper not covered) |
+| **Solido Money** | `solido/cdp/` (CASH minting, positions, oracles, strategy core), `solido/flow/` (liquid staking), `solido/vault/` (strategy core, delegation, staking, validator) | Flow package/deployer `vault = 0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c` (5 mainnet modules; 5 local)<br>Cash/Grow deployer `SOLIDO / cash_flow = 0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637` (9 mainnet modules; local missing Grow `vault_core`) | https://solido-money.gitbook.io/solido · https://solido.money · https://github.com/Solido-Money | `partial` (Grow `vault_core` missing; local `cash_flow::flow` at `0x9176…3637` is not on mainnet; Lend not present) |
+
+---
+
+## Verified mainnet audit (2026-12-16)
+
+Reproduce with `python3 scripts/check_interface_coverage.py` (or `--json`). The
+checker reads `scripts/protocol_addresses.json`, resolves local
+`module <named>::<name>` declarations using each package's `Move.toml` named
+addresses, filters test modules, and fetches every page of
+`GET /rpc/v1/accounts/{address}/modules` (passing `?start=<cursor>` until the
+page is empty). `missing` = on-chain modules not declared locally; `extra` =
+local modules not present on chain (do not delete; document as legacy/deprecated).
+
+### Existing folders — per-address coverage
+
+| Folder / protocol | Address (label) | On-chain | Local | Missing | Extra |
+|---|---|---:|---:|---|---|
+| `supra/dora` | `dora` `0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` | 15 | 5 | `bcs`, `enumerable_map`, `enumerable_map_ring`, `enumerable_set`, `enumerable_set_ring`, `merkle_tree`, `price_aggregator`, `ring_buffer`, `supra_oracle_verifier`, `supra_price_feed` | — |
+| `supra/dvrf` | `dvrf` `0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` | 5 | 2 | `free_node`, `supra_util`, `teen_patti` | — |
+| `supra/POEL` | `poel` `0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` | 26 | 9 | `citadel_vault`, `eth_types`, `fee_operator`, `helpers`, `hypernova_core`, `hypernova_core_from_supra`, `merkle_tree`, `merkle_tree_distribution`, `message_types`, `proof_verifier`, `rbac`, `simple_voting`, `token_bridge_codec`, `token_bridge_service`, `token_vault`, `vesting_with_drip`, `wrapped_token_deployer` | — |
+| `atmos` | `aggregator` `0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` | 5 | 1 | `atmos_multi_send`, `atmos_swap_aggregator`, `cash_stake_wrapper`, `resource_account_agg` | — |
+| `atmos` | `swap_launchpad` `0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` | 16 | 4 | `coin_utils`, `dispatchable_fa_store`, `fixed_point64`, `log_exp_math`, `lp_factory`, `math_helper`, `poel_reward_manager`, `resource_account`, `resource_account_poel`, `reward_accumulator`, `stable_math`, `weighted_math` | — |
+| `dexlyn` | `clmm` `0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` | 29 | 20 | `calculator`, `fetch_clmm_price`, `fetcher`, `iasset_reward`, `iasset_reward_distribution`, `liquidity`, `rewarder`, `swap_router`, `swap_scripts` | — |
+| `dexlyn` | `swap` `0xdc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8` | 12 | 3 | `coin_helper`, `dao_storage`, `emergency`, `liquidity_pool`, `lp_account`, `math`, `scripts`, `stable_curve`, `uq64x64` | — |
+| `dexlyn` | `swap_lp` `0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` | 1 | 1 | — | — |
+| `hoglet` | `amm_staking` `0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083` | 41 | 14 | `amm_oracle_v2`, `base64`, `bit`, `bitmath`, `bitwise_not`, `encoded`, `fixedpoint128`, `fixedpoint64`, `fixedpoint96`, `fullmath`, `hex`, `hexstrings`, `i128`, `i256`, `liquidity_amounts`, `liquidity_math`, `math`, `numbers`, `path`, `sort`, `sqrt_price_math`, `stake_fa_config`, `swapmath`, `tick_bitmap`, `tickmath`, `token_utils`, `utils`, `validation` | `amm_zap` |
+| `hoglet` | `vault` `0x06dc465fc9c70df95df1e1c0b1fb44d72d70a2f0479dd8ee8158e79e8a6f171a` | 3 | 3 | — | — |
+| `hoglet` | `dao_boost` `0x0893f46752ea8ee1416cf061c2f0ffd4ff538020630731c4e96074f3d64e0107` | 1 | 1 | — | — |
+| `hoglet` | `dao_factory` `0xe7ebc7fa1e5d6ce8a102780dd22577a5f8bc9cdb9de7c9fb250176b017f25fcd` | 14 | 12 | `herald`, `jubilee` | — |
+| `hoglet` | `dao_genesis` `0x7ea1513782150d8c19896dd9da91215d7b81d10ad4c0ae1467167b6c8834d037` | 1 | 1 | — | — |
+| `hoglet` | `dao_libs` `0xc91177c0c283292d8de2a1be69926d904d055bc8ae758a2a2958e7508121a30e` | 5 | 5 | — | — |
+| `hoglet` | `dao_router` `0x81d6612bb40d99e79fa99114a82953a3a19971b37b147ea269ce4a535288fbb8` | 8 | 7 | `dao_treasury` | — |
+| `hoglet` | `dao_scripts` `0x739eb15a8beb2660db940041b5c29e96270feb2ee77eecb023877f22cee977e9` | 2 | 2 | — | — |
+| `hoglet` | `dao_tax_router` `0x74329c1fd2d57b2a902f737b5ad71b4610214635de74b8dbeb82be9b1a985493` | 1 | 1 | — | — |
+| `hoglet` | `dao_tokens` `0x195047fcb6bb4c2918ab5c61e08a777a575bc2f32116bfc40bbed49c04a13bf8` | 1 | 1 | — | — |
+| `hoglet` | `dao_views` `0xf3f3650ace9d98102b7023c61c1f6c5a698008ded9662585faf069c4810cb24e` | 3 | 3 | — | — |
+| `hoglet` | `launcher_core` `0xd6a0e979c0a05fadc1e545e0a445beb4de2dd33405f985948e0ea4a2abd89885` | 7 | 2 | `asset_manager`, `launch_vault`, `math`, `migration`, `pool` | — |
+| `hoglet` | `launcher_hodl` `0x88aea8365bb06baea79e29375b64b9684b033768ec45483ee23a506be66bbdd4` | 2 | 2 | — | — |
+| `hoglet` | `nft_wrapper_legacy` `0x2926688850d36e736b1b80bdafaafffba51da5e8cac98d721380e70f0f568d56` | 1 | 1 | — | — |
+| `hoglet` | `nft_wrapper_active` `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b` | 1 | 0 | `nft_wrapper` | — |
+| `solido` | `flow` `0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c` | 5 | 5 | — | — |
+| `solido` | `cash_grow` `0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637` | 9 | 9 | `vault_core` | `flow` |
+
+Audit notes:
+
+- **Hoglet verified active addresses still missing locally** (task 4): NFT Wrapper
+  active `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b`
+  (`nft_wrapper`); Buffer `0xe085a5838d7b7bf7c49b0eb9f32bf9f372bd39ceb8ce4e19d20fc1a81b675e24`
+  (`manager`); Games `0x9b7f4fa1b080d2e7d58a25e42e462535f13d7d72884153726e47148dac9da246`
+  (`dvrf_manager`), `0xcc92c44b2cb8b79acc6d5e7e47761b130095f20432340cc529d8ed6d10613fc0`
+  (`flash_loan`, `lottery_ticket`, `no_loss_lottery`),
+  `0x6cd510b1f4cf2000024fad523a820aa65504ff3fefe7d9a4b0d812557ccbe7c3`
+  (`supra_raffle`), `0xc5892e55dd783a8cfba43c688d74adb459d78e1e238864b8009bade055427dcd`
+  (`supra_wheel`). Local `amm_zap` is not on mainnet; keep it but document as
+  legacy/unpublished. `HOGL` `0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d`
+  has 0 modules on chain (token/named address, not a package).
+- **Supra `0x1::automation_registry`** is excluded from the strict manifest
+  because `0x1` contains unrelated framework modules; verified on mainnet with
+  53 exposed functions.
+- **POEL dependencies**: files under `supra/POEL/mainnet/deps/*` exist, but
+  those packages' own `Move.toml` files declare placeholder `_` addresses, so
+  they are not counted at `0xda20…f932` and their modules (`rbac`,
+  `hypernova_core`, `eth_types`, `helpers`, `message_types`, `proof_verifier`)
+  show as missing. `evm_hypernova_adapter` is present on mainnet (no longer
+  just an unverified local module).
+- **Dexlyn correction**: `clmm_router`, `position_nft`, `full_math_u64`, and
+  `full_math_u128` are all present on mainnet; the checker reports no extra
+  local modules for the three Dexlyn addresses. `DexlynLabs` repos
+  `dexlyn_perp_contracts`, `dexlyn_products_interface`, and `bridge-repo` are
+  still not pulled locally.
+
+### Confirmed missing Move protocols (addresses and modules verified)
+
+| Protocol | Package address(es) | On-chain modules |
+|---|---|---|
+| **supWARs** | Escrow/Play `0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b`<br>Floor `0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61`<br>WARs DEX/raise `0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` | Escrow 6: `cycle`, `escrow`, `up_down`, `draft_wars`, `custom_cups`, `spread_wars`.<br>Floor 2: `arb`, `pad`.<br>DEX/raise 23: `otc`, `grid`, `pool`, `coins`, `loans`, `raise`, `basket`, `bundle`, `orders`, `router`, `fee_usd`, `migrate`, `nft_otc`, `rewards`, `zap_out`, `burnlock`, `wars_pool`, `from_atmos`, `fix_and_add`, `from_dexlyn`, `launch_pool`, `oracle_pool`, `iasset_rewards`. |
+| **Supralend** | Mainnet `0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439`<br>Testnet `0x048d8e86f3610ca2ad4d79011ae1ddc848923156a06972a769f2e990ceb7e989` | 7: `res`, `pool`, `config`, `points`, `rewards`, `log_exp_math`, `fixed_point64`. |
+| **HypeMarket** | Core `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8`<br>Helper `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` | Core 11: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`.<br>Helper 2: `boost_vault`, `market_helper`. |
+| **LeoEx** | `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` | 9: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`. |
+| **Crystara** (likely Move) | GitHub org `Crystara-Markets`: `BlindBoxMarketplaceV1`, `Crystara_Airdrop`, `Crystara-0x4IndexerViewModule`, `supra-multiwallet` | Confirm repos are Move and extract package addresses/modules if available; docs/API at https://docs.crystara.trade/ |
+
+### Investigated / status TBD (do not create empty folders yet)
+
+- **Evo / EvoSwap**: `evo.market` and `app.evo.market` parked/unreachable as of
+  2026-12-16; DefiLlama ~$0.11 TVL; no docs/repo/package address found.
+- **SupRage**: frontend bundle has no contract addresses; docs describe a DEX
+  aggregator/intelligence terminal. Likely off-chain only.
+- **Pump It**: `pumpit.pro` returned a 114-byte page; no contract/config found yet.
+- **SupraNS**: `suprans.id` is a Next.js app; package address not extracted yet.
+- **ToonSwap**: docs show Solidity/EVM addresses, not Move; repo
+  `ToonswapSupra/toonswap-contracts`.
+- **Deri V4**: multi-chain EVM options; verify whether a SupraEVM deployment exists.
+- **TradePort**: multi-chain NFT API/SDK (`tradeport.xyz/docs`); no Move contract
+  repo found; likely API-only.
+- **AI Garden**: website only found so far; check for a Move package/collection.
+- **Citadel Vaults / CommonFund**: `citadel_vault` verified inside
+  `0xda20f7d0…f932`; CommonFund sale platform itself is off-chain.
+- **Spikey.fun**: former Hoglet brand; covered by Hoglet, no separate folder.
+- **RBB Gateway / Synthwav / SupraTools**: off-chain data APIs/explorers;
+  document only in this file.
 
 ---
 
@@ -60,18 +160,18 @@ extracted in this repo, where to read the docs, and what is still missing.
 
 | Priority | Protocol | Category | Docs / links | Interface notes | Status |
 |---|---|---|---|---|---|
-| **1** | **supWARs** — The Floor (L1), WARs DEX (L2), Arena (L3) | Launchpad + DEX + GameFi | https://supwars.fun · https://play.supwars.fun/docs · https://floor-testnet.supwars.fun/docs/developers · indexers: https://floor-testnet.supwars.fun/docs/indexers · DEX audit trail: https://play.supwars.fun/audit | Move modules on Supra L1. Floor developer docs mention a Move module, view functions, events, stages and units. Add under `supwars/` first. | `missing` |
-| 2 | **Supralend** | Lending / money market, margin, looping | https://supralend.gitbook.io/supralend · contract addresses: https://supralend.gitbook.io/supralend/products/money-market/contract-addresses | Core testnet address listed in docs: `0x048d8e86f3610ca2ad4d79011ae1ddc848923156a06972a769f2e990ceb7e989`; mainnet address also on the contract-addresses page. | `missing` |
-| 3 | **Evo / EvoSwap** | Concentrated liquidity DEX (CLMM) | https://app.evo.market | Docs / GitHub not found yet; listed as EVO on DefiLlama (Supra). Look for Move package address on SupraScan. | `missing` |
-| 4 | **LeoEx** | DEX | SupraScan observed `leoex::router` at `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` · https://supratools.app/move-dex/leoex/ | Official docs not found yet. Uses wrapped tokens and constant-product pools (per SupraTools). | `missing` |
-| 5 | **SupRage** | DEX aggregator + data infrastructure | https://www.suprage.app/docs · https://www.suprage.app/docs/glossary · https://www.suprage.app/docs/data-infrastructure | Aggregates across Atmos, Dexlyn, WARs DEX, Hoglet, LeoEx, EvoSwap. Confirm whether routing is on-chain, off-chain, or both. | `missing` |
-| 6 | **HypeMarket** | Prediction market | https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs · https://github.com/HypeMarket-Protocol · https://beta.hypemarket.trade | Has a bot trading guide: read quotes/prices via view functions, buy/sell/redeem via Move entry functions. Markets resolved from Supra DORA where applicable. | `missing` |
-| 7 | **ToonSwap** | AMM DEX + prediction market on **SupraEVM** | https://toonswaps-organization.gitbook.io/toonswap · smart contracts: https://toonswaps-organization.gitbook.io/toonswap/support/smart-contracts · https://toonswap.xyz · https://github.com/ToonswapSupra/toonswap-contracts | Solidity/EVM contracts, not Move. Keep separate from Move interfaces if added. | `missing` |
-| 8 | **Deri V4** | Options / derivatives (multi-chain) | https://deri.io | Not native Move; verify the Supra deployment (likely EVM) before pulling interfaces. | `missing` |
-| 9 | **Citadel Vaults / CommonFund** | Yield vaults + token allocations | https://common.fund/supra-citadel | Interface docs not found yet; likely platform-managed. | `missing` |
+| **1** | **supWARs** — The Floor (L1), WARs DEX (L2), Arena (L3) | Launchpad + DEX + GameFi | https://supwars.fun · https://play.supwars.fun/docs · https://floor-testnet.supwars.fun/docs/developers · indexers: https://floor-testnet.supwars.fun/docs/indexers · DEX audit trail: https://play.supwars.fun/audit | Verified mainnet packages: Escrow/Play `0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` (6 modules), Floor `0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` (2), WARs DEX/raise `0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` (23). House token `0xb50c07698cec3f5d967ab9b295321ae02401b5d9d23b468810b0ac1f89dc3602`; operator `0x817356da79f3cd562efbb4460d170dde26b75699e927ed4a0ee720441b42daae`; treasury `0x50987fc421cea6441a68ba97f04bea9b892e02364e6c461fee7f750feb6ed540`. Testnet Floor/DEX `0x91f7cccc9b6924d3b38d0c6c77b7037ed373ebd1ca3f1452c7c5f051c6eac3b2`. Add under `supwars/` first. | `missing` |
+| 2 | **Supralend** | Lending / money market, margin, looping | https://supralend.gitbook.io/supralend · contract addresses: https://supralend.gitbook.io/supralend/products/money-market/contract-addresses | Mainnet `0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439` (7 modules: `res`, `pool`, `config`, `points`, `rewards`, `log_exp_math`, `fixed_point64`); testnet `0x048d8e86f3610ca2ad4d79011ae1ddc848923156a06972a769f2e990ceb7e989`. | `missing` |
+| 3 | **Evo / EvoSwap** | Concentrated liquidity DEX (CLMM) | https://app.evo.market | `evo.market` / `app.evo.market` parked/unreachable as of 2026-12-16; DefiLlama shows ~$0.11 TVL. No docs/repo/package address found; likely inactive. | `missing` |
+| 4 | **LeoEx** | DEX | SupraScan observed `leoex::router` at `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` · https://supratools.app/move-dex/leoex/ | Mainnet package has 9 modules: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`. Official docs/repo not found yet; uses wrapped tokens and constant-product pools (per SupraTools). | `missing` |
+| 5 | **SupRage** | DEX aggregator + data infrastructure | https://www.suprage.app/docs · https://www.suprage.app/docs/glossary · https://www.suprage.app/docs/data-infrastructure | Frontend bundle exposes no contract addresses; docs describe a multi-DEX aggregator/intelligence terminal. Likely off-chain only; verify before creating a Move folder. | `missing` |
+| 6 | **HypeMarket** | Prediction market | https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs · https://github.com/HypeMarket-Protocol · https://beta.hypemarket.trade | Core `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` (11 modules: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`); helper `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` (2: `boost_vault`, `market_helper`). Bot guide confirms `market` entry/view functions. | `missing` |
+| 7 | **ToonSwap** | AMM DEX + prediction market on **SupraEVM** | https://toonswaps-organization.gitbook.io/toonswap · smart contracts: https://toonswaps-organization.gitbook.io/toonswap/support/smart-contracts · https://toonswap.xyz · https://github.com/ToonswapSupra/toonswap-contracts | Docs show Solidity/EVM contract addresses, not Move; repo `ToonswapSupra/toonswap-contracts`. Keep separate from Move interfaces if added. | `missing` |
+| 8 | **Deri V4** | Options / derivatives (multi-chain) | https://deri.io | Not native Move; multi-chain EVM options. Verify whether a SupraEVM deployment exists before pulling ABIs. | `missing` |
+| 9 | **Citadel Vaults / CommonFund** | Yield vaults + token allocations | https://common.fund/supra-citadel | `citadel_vault` module verified inside `dfmm_framework` `0xda20…f932`; CommonFund sale platform itself is off-chain. | `missing` (source not local yet) |
 | 10 | **SupraLiquid** | Perp DEX (upcoming) | https://supra.com/ecosystem/top-defi-dapps-on-supra-2026 | Coming soon; no public contracts yet. Watchlist only. | `missing` |
-| 11 | **Pump It** | Memecoin launchpad | https://supra.com/ecosystem/projects | Dedicated docs/contracts not found yet. | `missing` |
-| 12 | **SupraNS** | Naming service / NFT domains (Dexlyn team) | https://suprans.id | Likely built with Dexlyn / Move token objects; check SupraScan for package address. | `missing` |
+| 11 | **Pump It** | Memecoin launchpad | https://supra.com/ecosystem/projects | `pumpit.pro` returned a 114-byte page; no contract/config found yet. Dedicated docs/contracts still TBD. | `missing` |
+| 12 | **SupraNS** | Naming service / NFT domains (Dexlyn team) | https://suprans.id | `suprans.id` is a Next.js app; package address not extracted yet. Inspect app chunks / SupraScan; likely built with Dexlyn / Move token objects. | `missing` |
 
 ---
 

@@ -24,6 +24,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 | `dexlyn/` | Dexlyn | Swap, LP coin, CLMM + IntegerMate math, Perpetuals, Products (aggregator, tokenomics, SupraNS, LP staking, veDXLYN voting), Bridge (Hyperlane core + DexlynUSDC) |
 | `hoglet/` | Hoglet (formerly Spikey) | AMM, router, oracle, staking, launcher, NFT wrapper, vault, DAO suite |
 | `hypemarket/` | HypeMarket | Prediction market core + helper packages (all 13 mainnet modules, ABI-extracted interfaces) |
+| `leoex/` | LeoEx | DEX / OTC / IDO / repo / bond / market package (all 9 mainnet modules, ABI-extracted interfaces) |
 | `solido/` | Solido Money | Flow liquid staking (`vault/`), Cash CDP + Grow vault (`cdp/`), SOLID genesis airdrop (`airdrop/`), deprecated local wrapper (`flow/`) |
 | `supra/` | Supra core services | DORA oracle (multi-chain), dVRF (multi-chain), PoEL / iAssets / DFMM, SupraNova bridge, Citadel vaults, Supra Automation |
 | `supralend/` | Supralend | Lending / money market core package (7 mainnet modules, ABI-extracted interfaces) |
@@ -59,6 +60,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 | **supWARs** | `supwars/escrow/` (6 modules), `supwars/floor/` (2), `supwars/dex/` (23) — closed-source ABI interfaces | Escrow/Play `escrow = 0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` (6/6)<br>Floor `floor = 0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` (2/2)<br>WARs DEX/raise `dex = 0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` (23/23)<br>House token (FA) `0xb50c07698cec3f5d967ab9b295321ae02401b5d9d23b468810b0ac1f89dc3602`; operator `0x817356da79f3cd562efbb4460d170dde26b75699e927ed4a0ee720441b42daae`; treasury `0x50987fc421cea6441a68ba97f04bea9b892e02364e6c461fee7f750feb6ed540` | https://supwars.fun · https://play.supwars.fun/docs · https://floor.supwars.fun/docs/developers | `present` (31/31 verified 2026-12-16) |
 | **Supralend** | `supralend/` (7 modules: `res`, `pool`, `config`, `points`, `rewards`, `log_exp_math`, `fixed_point64`) — closed-source ABI interfaces | Core `supralend = 0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439` (7/7)<br>Testnet Core `0x048d8e86f3610ca2ad4d79011ae1ddc848923156a06972a769f2e990ceb7e989` | https://supralend.gitbook.io/supralend · https://supralend.gitbook.io/supralend/products/money-market/contract-addresses | `present` (7/7 verified 2026-12-16; ABI-extracted, no published Move source found) |
 | **HypeMarket** | `hypemarket/core/` (11 modules), `hypemarket/helper/` (2 modules) — closed-source ABI interfaces | Core `hypemarket_core = 0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` (11/11: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`)<br>Helper `hypemarket_helper = 0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` (2/2: `boost_vault`, `market_helper`) | https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs · https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs/developers/bot-trading-guide · https://github.com/HypeMarket-Protocol · https://beta.hypemarket.trade | `present` (13/13 verified 2026-12-16; ABI-extracted, bot guide signatures cross-checked) |
+| **LeoEx** | `leoex/` (9 modules: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`) — closed-source ABI interfaces | Mainnet package `leoex = 0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` (9/9) | No official docs/repo found · third-party: https://supratools.app/move-dex/leoex/ · https://suprascan.io/address/0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12 | `present` (9/9 verified 2026-12-16; ABI-extracted, no published Move source found) |
 
 ---
 
@@ -122,6 +124,7 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 | `supralend` | `core` `0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439` | 7 | 7 | — | — |
 | `hypemarket` | `core` `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` | 11 | 11 | — | — |
 | `hypemarket` | `helper` `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` | 2 | 2 | — | — |
+| `leoex` | `package` `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` | 9 | 9 | — | — |
 
 Audit notes:
 
@@ -229,12 +232,19 @@ Audit notes:
   a collection, not a module package. Coverage verified with
   `python3 scripts/check_interface_coverage.py` (11/11 + 2/2, no missing or
   extra). Details in `hypemarket/README.md`.
+- **LeoEx added** (task 10): all 9 mainnet modules (`LEO`, `ido`, `otc`, `core`,
+  `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`) reconstructed from the
+  mainnet ABI at `0x83e6…4a12` under `leoex/sources/` (signatures and structs
+  only, `abort 0` bodies). No official docs or Move source repo was found
+  (SupraScan only exposes the ABI tab; SupraTools and RBB Gateway are
+  third-party indexers), so this is marked a reconstructed interface.
+  Coverage verified with `python3 scripts/check_interface_coverage.py` (9/9, no
+  missing or extra). Details in `leoex/README.md`.
 
 ### Confirmed missing Move protocols (addresses and modules verified)
 
 | Protocol | Package address(es) | On-chain modules |
 |---|---|---|
-| **LeoEx** | `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` | 9: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`. |
 | **Crystara** (likely Move) | GitHub org `Crystara-Markets`: `BlindBoxMarketplaceV1`, `Crystara_Airdrop`, `Crystara-0x4IndexerViewModule`, `supra-multiwallet` | Confirm repos are Move and extract package addresses/modules if available; docs/API at https://docs.crystara.trade/ |
 
 ### Investigated / status TBD (do not create empty folders yet)
@@ -266,7 +276,7 @@ Audit notes:
 | **1** | **supWARs** — The Floor (L1), WARs DEX (L2), Arena (L3) | Launchpad + DEX + GameFi | https://supwars.fun · https://play.supwars.fun/docs · https://floor.supwars.fun/docs/developers · indexers: https://floor-testnet.supwars.fun/docs/indexers · DEX audit trail: https://play.supwars.fun/audit | Present under `supwars/`: Escrow/Play `0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` (6/6), Floor `0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` (2/2), WARs DEX/raise `0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` (23/23). House token `0xb50c07698cec3f5d967ab9b295321ae02401b5d9d23b468810b0ac1f89dc3602`; operator `0x817356da79f3cd562efbb4460d170dde26b75699e927ed4a0ee720441b42daae`; treasury `0x50987fc421cea6441a68ba97f04bea9b892e02364e6c461fee7f750feb6ed540`. Testnet Floor/DEX `0x91f7cccc9b6924d3b38d0c6c77b7037ed373ebd1ca3f1452c7c5f051c6eac3b2`. | `present` |
 | 2 | **Supralend** | Lending / money market, margin, looping | https://supralend.gitbook.io/supralend · contract addresses: https://supralend.gitbook.io/supralend/products/money-market/contract-addresses | Present under `supralend/`: Mainnet Core `0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439` (7/7 modules: `res`, `pool`, `config`, `points`, `rewards`, `log_exp_math`, `fixed_point64`); testnet `0x048d8e86f3610ca2ad4d79011ae1ddc848923156a06972a769f2e990ceb7e989`. ABI-extracted interfaces; no published Move source. | `present` |
 | 3 | **Evo / EvoSwap** | Concentrated liquidity DEX (CLMM) | https://app.evo.market | `evo.market` / `app.evo.market` parked/unreachable as of 2026-12-16; DefiLlama shows ~$0.11 TVL. No docs/repo/package address found; likely inactive. | `missing` |
-| 4 | **LeoEx** | DEX | SupraScan observed `leoex::router` at `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` · https://supratools.app/move-dex/leoex/ | Mainnet package has 9 modules: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`. Official docs/repo not found yet; uses wrapped tokens and constant-product pools (per SupraTools). | `missing` |
+| 4 | **LeoEx** | DEX | No official docs/repo found · third-party: https://supratools.app/move-dex/leoex/ · https://suprascan.io/address/0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12 | Present under `leoex/`: Mainnet package `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` (9/9 modules: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`). ABI-extracted interfaces; no published Move source or official docs found; uses wrapped tokens and constant-product pools (per SupraTools). | `present` |
 | 5 | **SupRage** | DEX aggregator + data infrastructure | https://www.suprage.app/docs · https://www.suprage.app/docs/glossary · https://www.suprage.app/docs/data-infrastructure | Frontend bundle exposes no contract addresses; docs describe a multi-DEX aggregator/intelligence terminal. Likely off-chain only; verify before creating a Move folder. | `missing` |
 | 6 | **HypeMarket** | Prediction market | https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs · https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs/developers/bot-trading-guide · https://github.com/HypeMarket-Protocol · https://beta.hypemarket.trade | Present under `hypemarket/`: Core `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` (11/11 modules: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`); helper `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` (2/2: `boost_vault`, `market_helper`). ABI-extracted interfaces; bot guide entry/view signatures cross-checked. | `present` |
 | 7 | **ToonSwap** | AMM DEX + prediction market on **SupraEVM** | https://toonswaps-organization.gitbook.io/toonswap · smart contracts: https://toonswaps-organization.gitbook.io/toonswap/support/smart-contracts · https://toonswap.xyz · https://github.com/ToonswapSupra/toonswap-contracts | Docs show Solidity/EVM contract addresses, not Move; repo `ToonswapSupra/toonswap-contracts`. Keep separate from Move interfaces if added. | `missing` |

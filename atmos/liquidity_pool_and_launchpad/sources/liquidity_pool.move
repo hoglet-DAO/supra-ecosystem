@@ -87,13 +87,13 @@ module atmos_swap::liquidity_pool {
         locked: bool,
     }
 
-    struct UserPoolBalancesPagigatedRes has drop, store {
+    struct UserPoolBalancesPagigatedRes {
         user_balances: vector<UserPoolbalances>,
         next_bucket_num : Option<u64>,
         start_idx : Option<u64>,
     }
 
-    struct UserPoolbalances has drop, store {
+    struct UserPoolbalances {
         pool_address : address,
         lp_balance : u64
     }
@@ -307,6 +307,7 @@ module atmos_swap::liquidity_pool {
         abort 0
     }
 
+    #[view]
     public fun weighted_pool_exists(
         _token_metadata: vector<Object<Metadata>>,
         _weights: vector<u64>,

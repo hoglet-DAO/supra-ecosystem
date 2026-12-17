@@ -35,7 +35,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 | Supra Oracles (DORA price feeds, pull + push) | `supra/dora/` — Supra L1, Aptos, Sui, Movement M1/M2 | Supra L1 `supra_oracle = 0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` (15 mainnet modules; 15 local) | https://docs.supra.com/oracles/overview · https://docs.supra.com/oracles/data-feeds/push-oracle | `present` (Supra L1 15/15 verified 2026-12-16) |
 | Supra dVRF (verifiable randomness) | `supra/dvrf/` — Supra L1 + Aptos, mainnet/testnet | Supra L1 `supra_addr = 0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` (5 mainnet modules; 5 local) | https://docs.supra.com/dvrf/overview | `present` (Supra L1 5/5 verified 2026-12-16) |
 | PoEL / iAssets / DFMM (Proof of Efficient Liquidity) | `supra/POEL/` — mainnet + testnet; mainnet modules include `sources/supranova/` (bridge), `sources/citadel/` (`citadel_vault`), `sources/common/`, `sources/governance/`, and deps `hypernova_core`, `access_control`, `supra_oracle` | Mainnet `dfmm_framework = 0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` (26 modules incl. POEL, SupraNova bridge, Citadel; 26 local) | https://docs.supra.com/proof-of-efficient-liquidity-poel/overview · https://github.com/Entropy-Foundation/IntraLayer | `present` (26/26 verified 2026-12-16; `evm_hypernova_adapter` confirmed on mainnet) |
-| Supra Automation / AutoFi | `supra/automation/` | `0x1::automation_registry` mainnet (53 exposed functions, 48 structs; local interface extracted) — recorded in manifest `excluded_addresses`, excluded from strict coverage because `0x1` hosts unrelated framework modules | https://docs.supra.com/automation · https://autofi.supra.com | `present` (interface extracted from ABI) |
+| Supra Automation / AutoFi | `supra/automation/` | `0x1::automation_registry` mainnet (53 exposed functions, 48 structs; reference-only mirror of upstream SupraFramework source) — recorded in manifest `excluded_addresses`, excluded from strict coverage because `0x1` hosts unrelated framework modules | https://docs.supra.com/automation · https://autofi.supra.com | `present` (reference-only upstream mirror, Apache-2.0) |
 | SupraNova Bridge (cross-chain messaging & token bridge) | `supra/POEL/mainnet/sources/supranova/` + `supra/POEL/mainnet/deps/hypernova_core/` (shared `dfmm_framework` `0xda20…f932` package) | Bridge modules (`hypernova_core`, `hypernova_core_from_supra`, `eth_types`, `helpers`, `message_types`, `proof_verifier`, `fee_operator`, `token_bridge_codec`, `token_bridge_service`, `token_vault`, `wrapped_token_deployer`) locally covered | https://docs.supra.com/supranova | `present` (verified in 26/26 POEL address coverage) |
 | SupraEVM / cross-VM transfers | — | Solidity/EVM side; predeployed & system contracts | https://docs.supra.com/network/evm · https://docs.supra.com/network/cross-vm-transfers | `docs/API only` |
 | Supra AI Agents | — | Not an interface package | https://docs.supra.com/ai-agents | `docs/API only` |
@@ -110,9 +110,11 @@ Audit notes:
   legacy/unpublished. `HOGL` `0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d`
   has 0 modules on chain (token/named address, not a package).
 - **Supra `0x1::automation_registry`** is excluded from strict address coverage
-  because `0x1` contains unrelated framework modules; its interface is now
-  at `supra/automation/` (53 exposed functions, 48 structs) and its address is
-  recorded under `excluded_addresses` in `scripts/protocol_addresses.json`.
+  because `0x1` contains unrelated framework modules; its authoritative open-source
+  module ships with `SupraFramework` (`Entropy-Foundation/aptos-core` rev `dev`,
+  Apache-2.0), and `supra/automation/` is a reference-only mirror of that upstream
+  file (kept for browsing; address recorded under `excluded_addresses` in
+  `scripts/protocol_addresses.json`).
 - **POEL dependencies fixed**: `supra/POEL/mainnet/deps/hypernova_core` and
   `deps/access_control` `Move.toml` named addresses now point to the shared
   `0xda20…f932` package (previously placeholder `_`), so `rbac`,

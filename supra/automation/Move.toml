@@ -2,9 +2,6 @@
 name = "supra_automation"
 version = "1.0.0"
 
-[addresses]
-supra_framework = "0x1"
-
 [dependencies.SupraFramework]
 git = "https://github.com/Entropy-Foundation/aptos-core.git"
 rev = "dev"

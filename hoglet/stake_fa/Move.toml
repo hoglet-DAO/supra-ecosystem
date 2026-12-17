@@ -6,6 +6,7 @@ authors = []
 [addresses]
 
 spike_staking = "0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083"
+stake_emergency_admin = "0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083"
 
 [dev-addresses]
 

@@ -1,0 +1,11 @@
+[package]
+name = "supralend"
+version = "1.0.0"
+
+[addresses]
+supralend = "0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"

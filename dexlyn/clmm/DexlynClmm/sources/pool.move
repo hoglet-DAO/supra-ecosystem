@@ -3323,4 +3323,251 @@ module dexlyn_clmm::pool {
             10
         );
     }
+
+    struct AdminTransferRewardAuthEvent has drop, store {
+        pool_address: address,
+        rewarder_index: u8,
+        authority: address,
+        timestamp: u64,
+    }
+
+    struct DepositRewardEvent has drop, store {
+        pool_address: address,
+        depositor: address,
+        rewarder_index: u8,
+        amount: u64,
+        timestamp: u64,
+    }
+
+    struct PoolDetails has drop {
+        index: u64,
+        pool_address: address,
+        collection_name: supra_framework::string::String,
+        asset_a: u64,
+        asset_b: u64,
+        tick_spacing: u64,
+        fee_rate: u64,
+        liquidity: u128,
+        current_sqrt_price: u128,
+        current_tick_index: dexlyn_clmm::i64::I64,
+        fee_growth_global_a: u128,
+        fee_growth_global_b: u128,
+        fee_protocol_asset_a: u64,
+        fee_protocol_asset_b: u64,
+        position_count: u64,
+        is_pause: bool,
+        uri: supra_framework::string::String,
+        asset_a_addr: address,
+        asset_b_addr: address,
+    }
+
+    struct PoolEmissionEndTimes has key {
+        end_times: vector<u64>,
+    }
+
+    struct RefundRewardEvent has drop, store {
+        pool_address: address,
+        rewarder_index: u8,
+        authority: address,
+        refund_amount: u64,
+        timestamp: u64,
+    }
+
+    struct UpdateEmissionEventV2 has drop, store {
+        pool_address: address,
+        rewarder_index: u8,
+        emissions_per_second: u128,
+        emission_end_time: u64,
+        timestamp: u64,
+    }
+
+    struct UpdateRewarderDurationEvent has drop, store {
+        pool_address: address,
+        rewarder_index: u8,
+        duration_seconds: u128,
+        timestamp: u64,
+    }
+
+    public fun add_liquidity_fix_asset_v2(
+        arg0: &signer,
+        arg1: address,
+        arg2: u64,
+        arg3: bool,
+        arg4: u64
+    ): dexlyn_clmm::pool::AddLiquidityReceipt {
+        abort 0
+    }
+
+    public fun add_liquidity_v2(
+        arg0: &signer,
+        arg1: address,
+        arg2: u128,
+        arg3: u64
+    ): dexlyn_clmm::pool::AddLiquidityReceipt {
+        abort 0
+    }
+
+    public fun admin_transfer_rewarder_authority(
+        arg0: &signer,
+        arg1: address,
+        arg2: u8,
+        arg3: address
+    ) {
+        abort 0
+    }
+
+    #[view]
+    public fun calculate_all_pools_swap_results(
+        arg0: vector<address>,
+        arg1: bool,
+        arg2: bool,
+        arg3: u64
+    ): vector<dexlyn_clmm::pool::CalculatedSwapResult> {
+        abort 0
+    }
+
+    public fun claim_rewarder(
+        arg0: &signer,
+        arg1: &signer,
+        arg2: address,
+        arg3: u64,
+        arg4: u8,
+        arg5: bool,
+        arg6: address
+    ): supra_framework::fungible_asset::FungibleAsset {
+        abort 0
+    }
+
+    public fun deposit_reward(
+        arg0: &signer,
+        arg1: address,
+        arg2: u8,
+        arg3: address,
+        arg4: u64
+    ) {
+        abort 0
+    }
+
+    public fun destructure_add_liquidity_receipt(
+        arg0: &dexlyn_clmm::pool::AddLiquidityReceipt
+    ): (address, u64, u64) {
+        abort 0
+    }
+
+    public fun destructure_calculated_swap_result(
+        arg0: &dexlyn_clmm::pool::CalculatedSwapResult
+    ): (u64, u64, u64, u64, u128, bool, vector<dexlyn_clmm::pool::SwapStepResult>) {
+        abort 0
+    }
+
+    public fun destructure_flash_swap_receipt(
+        arg0: &dexlyn_clmm::pool::FlashSwapReceipt
+    ): (address, bool, supra_framework::string::String, u64, u64) {
+        abort 0
+    }
+
+    public fun destructure_pool_details(
+        arg0: &dexlyn_clmm::pool::PoolDetails
+    ): (u64, address, supra_framework::string::String, u64, u64, u64, u64, u128, u128, dexlyn_clmm::i64::I64, u128, u128, u64, u64, u64, bool, supra_framework::string::String, address, address) {
+        abort 0
+    }
+
+    public fun destructure_position(
+        arg0: &dexlyn_clmm::pool::Position
+    ): (address, u64, u128, dexlyn_clmm::i64::I64, dexlyn_clmm::i64::I64, u128, u64, u128, u64, vector<dexlyn_clmm::pool::PositionRewarder>) {
+        abort 0
+    }
+
+    public fun destructure_position_reward(
+        arg0: &dexlyn_clmm::pool::PositionReward
+    ): (address, u64, u64, u64) {
+        abort 0
+    }
+
+    public fun destructure_position_rewarder(
+        arg0: &dexlyn_clmm::pool::PositionRewarder
+    ): (u128, u64) {
+        abort 0
+    }
+
+    public fun destructure_swap_step_result(
+        arg0: &dexlyn_clmm::pool::SwapStepResult
+    ): (u128, u128, u128, u64, u64, u64, u64) {
+        abort 0
+    }
+
+    public fun destructure_tick(
+        arg0: &dexlyn_clmm::pool::Tick
+    ): (dexlyn_clmm::i64::I64, u128, dexlyn_clmm::i128::I128, u128, u128, u128, vector<u128>) {
+        abort 0
+    }
+
+    #[view]
+    public fun get_pool_details(
+        arg0: vector<address>
+    ): vector<supra_framework::option::Option<dexlyn_clmm::pool::PoolDetails>> {
+        abort 0
+    }
+
+    public(friend) fun get_pool_signer(
+        arg0: address
+    ): signer {
+        abort 0
+    }
+
+    #[view]
+    public fun get_rewarder_amount(
+        arg0: address,
+        arg1: u64,
+        arg2: u8
+    ): u64 {
+        abort 0
+    }
+
+    #[view]
+    public fun get_rewarder_emission_end_time(
+        arg0: address,
+        arg1: u64
+    ): u64 {
+        abort 0
+    }
+
+    public fun update_collection_and_nfts_uri(
+        arg0: &signer,
+        arg1: address,
+        arg2: supra_framework::string::String,
+        arg3: u64,
+        arg4: u64
+    ) {
+        abort 0
+    }
+
+    public fun update_emission_during_epoch(
+        arg0: &signer,
+        arg1: address,
+        arg2: u8,
+        arg3: u128,
+        arg4: address
+    ) {
+        abort 0
+    }
+
+    public fun update_rewarder_duration(
+        arg0: &signer,
+        arg1: address,
+        arg2: u8,
+        arg3: u128
+    ) {
+        abort 0
+    }
+
+    public fun withdraw_undistributed_reward(
+        arg0: &signer,
+        arg1: address,
+        arg2: u8,
+        arg3: address,
+        arg4: u64
+    ): supra_framework::fungible_asset::FungibleAsset {
+        abort 0
+    }
 }

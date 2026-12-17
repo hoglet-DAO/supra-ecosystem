@@ -1,0 +1,12 @@
+[package]
+name = "supra_names_interface"
+version = "1.0.0"
+authors = []
+
+[addresses]
+supra_names = "0x944f432f645bc38929c1995a71ac02366bd86af8c6f75ab378efc147d776c2f1"
+
+[dependencies.SupraFramework]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'

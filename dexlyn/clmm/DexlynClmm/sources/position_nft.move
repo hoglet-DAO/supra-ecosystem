@@ -9,7 +9,7 @@ module dexlyn_clmm::position_nft {
     use std::vector;
     use aptos_std::bcs;
     use aptos_std::from_bcs;
-    use aptos_framework::object::{Self, Object};
+    use supra_framework::object::{Self, Object};
 
     use aptos_token_objects::collection;
     use aptos_token_objects::property_map;
@@ -463,4 +463,12 @@ module dexlyn_clmm::position_nft {
     }
 
     public fun mutate_collection_uri(_creator: &signer, _collection: String, _uri: String) {}
+
+    public(friend) fun update_uri(
+        arg0: address,
+        arg1: vector<address>,
+        arg2: supra_framework::string::String
+    ) {
+        abort 0
+    }
 }

@@ -1,0 +1,17 @@
+[package]
+name = "dexlyn_tokenomics_interface"
+version = "1.0.0"
+authors = []
+
+[addresses]
+dexlyn_tokenomics = "0xc7ce2262e340a8677529d509975f89305a71b03010c8865f8fc2d26c73b077f4"
+
+[dependencies.SupraFramework]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'
+
+[dependencies.AptosTokenObjects]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/aptos-token-objects'
+rev = 'dev'

@@ -1,0 +1,12 @@
+[package]
+name = "dexlyn_lp_staking_interface"
+version = "1.0.0"
+authors = []
+
+[addresses]
+lp_staking = "0xf4cf86556f77895cb364845b8d439b32c1ae2dda87ada2ab64553949f232246f"
+
+[dependencies.SupraFramework]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'

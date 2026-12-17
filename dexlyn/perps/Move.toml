@@ -1,0 +1,12 @@
+[package]
+name = "dexlyn_perp_contracts"
+version = "1.0.0"
+authors = []
+
+[addresses]
+dexlyn = "0x215f242bec12c3d66b469668bc48b71e87fc1c7fd8e1764ac773423f0e2ba18b"
+
+[dependencies.SupraFramework]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'

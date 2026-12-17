@@ -1038,4 +1038,73 @@ module dexlyn_clmm::clmm_router {
     public entry fun remove_role(account: &signer, member: address, role: u8) {
         config::remove_role(account, member, role)
     }
+
+    public entry fun admin_transfer_rewarder_authority(
+        arg0: &signer,
+        arg1: address,
+        arg2: u8,
+        arg3: address
+    ) {
+        abort 0
+    }
+
+    public entry fun claim_rewarder(
+        arg0: &signer,
+        arg1: &signer,
+        arg2: address,
+        arg3: u64,
+        arg4: u8,
+        arg5: address
+    ) {
+        abort 0
+    }
+
+    public entry fun deposit_reward(
+        arg0: &signer,
+        arg1: address,
+        arg2: u8,
+        arg3: address,
+        arg4: u64
+    ) {
+        abort 0
+    }
+
+    public entry fun update_collection_and_nfts_uri(
+        arg0: &signer,
+        arg1: address,
+        arg2: supra_framework::string::String,
+        arg3: u64,
+        arg4: u64
+    ) {
+        abort 0
+    }
+
+    public entry fun update_rewarder_duration(
+        arg0: &signer,
+        arg1: address,
+        arg2: u8,
+        arg3: u128
+    ) {
+        abort 0
+    }
+
+    public entry fun update_rewarder_emission_during_epoch(
+        arg0: &signer,
+        arg1: address,
+        arg2: u8,
+        arg3: u128,
+        arg4: address
+    ) {
+        abort 0
+    }
+
+    public entry fun withdraw_undistributed_reward(
+        arg0: &signer,
+        arg1: address,
+        arg2: u8,
+        arg3: address,
+        arg4: u64
+    ) {
+        abort 0
+    }
 }

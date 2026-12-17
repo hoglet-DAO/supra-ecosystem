@@ -111,3 +111,30 @@ This project is licensed under the **Business Source License 1.1 (BUSL-1.1)**.
 - **Non-production use** (evaluation, research, education, security auditing) is permitted under BUSL-1.1.
 - **Production use** (including offering as a service) requires a commercial license from Supra Labs **until the Change Date**.
 - **Change Date:** 2028-01-01 — on or after this date, this version of the code will be available under **MIT**.
+
+## Mainnet interface coverage (2026-12-16)
+
+Mainnet shared package address: `dfmm_framework = 0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932`.
+The address hosts PoEL/DFMM, the SupraNova/Hypernova bridge, Citadel vaults, and shared
+governance/helper modules (26 mainnet modules total).
+
+- **Upstream IntraLayer sources (BUSL-1.1, see `LICENSE.TXT`):** `config`, `asset_config`,
+  `asset_pool`, `asset_router`, `asset_util`, `poel`, `iAsset`, `evm_hypernova_adapter`,
+  `redeem_router` under `sources/` (unchanged), plus the local dependencies under
+  `deps/hypernova_core/` and `deps/access_control/`. Their `Move.toml` named addresses now
+  point at `0xda20…f932` so their six modules (`eth_types`, `helpers`, `hypernova_core`,
+  `message_types`, `proof_verifier`, `rbac`) are counted at the shared mainnet address.
+  Note: mainnet ABI also exposes the `public(friend)` function
+  `message_types::decode_at_index(&vector<u8>, u64): ExtractedLog`, which is not present in
+  the published upstream `master` source; all public/entry/view functions match.
+- **Extracted from mainnet ABI (closed-source signature-only interfaces, `abort 0` bodies,
+  no upstream source/license claimed):**
+  - `sources/supranova/` — `fee_operator`, `hypernova_core_from_supra`, `token_bridge_codec`,
+    `token_bridge_service`, `token_vault`, `wrapped_token_deployer`.
+  - `sources/citadel/` — `citadel_vault`.
+  - `sources/common/` — `merkle_tree`, `merkle_tree_distribution`.
+  - `sources/governance/` — `simple_voting`, `vesting_with_drip`.
+- **`evm_hypernova_adapter`:** confirmed present on Supra mainnet at `0xda20…f932`
+  (mainnet-checked; retained here from upstream, not a legacy-only module).
+- **Coverage:** 26/26 mainnet modules present; `python3 scripts/check_interface_coverage.py`
+  reports 0 missing and 0 extra for `0xda20…f932`.

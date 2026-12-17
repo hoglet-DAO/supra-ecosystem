@@ -21,6 +21,15 @@
     }
   },
   {
+    "protocol": "supra",
+    "folder": "supra/automation",
+    "addresses": {},
+    "excluded_addresses": {
+      "automation": "0x1"
+    },
+    "note": "0x1::automation_registry lives at Supra Framework address 0x1, which hosts unrelated framework modules; excluded from strict address coverage."
+  },
+  {
     "protocol": "atmos",
     "folder": "atmos",
     "addresses": {

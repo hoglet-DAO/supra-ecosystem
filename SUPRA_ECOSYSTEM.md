@@ -24,7 +24,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 | `dexlyn/` | Dexlyn | Swap, LP coin, CLMM + IntegerMate math |
 | `hoglet/` | Hoglet (formerly Spikey) | AMM, router, oracle, staking, launcher, NFT wrapper, vault, DAO suite |
 | `solido/` | Solido Money | CDP / Cash, Flow liquid staking, Vault |
-| `supra/` | Supra core services | DORA oracle (multi-chain), dVRF (multi-chain), PoEL / iAssets / DFMM |
+| `supra/` | Supra core services | DORA oracle (multi-chain), dVRF (multi-chain), PoEL / iAssets / DFMM, SupraNova bridge, Citadel vaults, Supra Automation |
 
 ---
 
@@ -32,11 +32,11 @@ extracted in this repo, where to read the docs, and what is still missing.
 
 | Protocol / product | Local path | Mainnet address(es) / modules | Docs | Status |
 |---|---|---|---|---|
-| Supra Oracles (DORA price feeds, pull + push) | `supra/dora/` — Supra L1, Aptos, Sui, Movement M1/M2 | Supra L1 `supra_oracle = 0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` (15 mainnet modules; 5 local) | https://docs.supra.com/oracles/overview · https://docs.supra.com/oracles/data-feeds/push-oracle | `partial` (Supra L1 missing 10 modules; audit below) |
-| Supra dVRF (verifiable randomness) | `supra/dvrf/` — Supra L1 + Aptos, mainnet/testnet | Supra L1 `supra_addr = 0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` (5 mainnet modules; 2 local) | https://docs.supra.com/dvrf/overview | `partial` (Supra L1 missing 3 modules) |
-| PoEL / iAssets / DFMM (Proof of Efficient Liquidity) | `supra/POEL/` — mainnet + testnet; deps: `hypernova_core`, `access_control`, `supra_oracle` | Mainnet `dfmm_framework = 0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` (26 modules incl. POEL, SupraNova bridge, Citadel; 9 local) | https://docs.supra.com/proof-of-efficient-liquidity-poel/overview · https://github.com/Entropy-Foundation/IntraLayer | `partial` (missing 17 modules; `evm_hypernova_adapter` confirmed on mainnet) |
-| Supra Automation / AutoFi | — | `0x1::automation_registry` exists on Supra mainnet (53 exposed functions); local interface not pulled yet | https://docs.supra.com/automation · https://autofi.supra.com | `missing` |
-| SupraNova Bridge (cross-chain messaging & token bridge) | Only partial dep sources under `supra/POEL/mainnet/deps/hypernova_core/`; bridge modules live under `dfmm_framework` `0xda20…f932` | Core bridge modules (`hypernova_core`, `token_bridge_codec`, `token_bridge_service`, `token_vault`, `wrapped_token_deployer`, etc.) not locally covered yet | https://docs.supra.com/supranova | `partial` |
+| Supra Oracles (DORA price feeds, pull + push) | `supra/dora/` — Supra L1, Aptos, Sui, Movement M1/M2 | Supra L1 `supra_oracle = 0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` (15 mainnet modules; 15 local) | https://docs.supra.com/oracles/overview · https://docs.supra.com/oracles/data-feeds/push-oracle | `present` (Supra L1 15/15 verified 2026-12-16) |
+| Supra dVRF (verifiable randomness) | `supra/dvrf/` — Supra L1 + Aptos, mainnet/testnet | Supra L1 `supra_addr = 0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` (5 mainnet modules; 5 local) | https://docs.supra.com/dvrf/overview | `present` (Supra L1 5/5 verified 2026-12-16) |
+| PoEL / iAssets / DFMM (Proof of Efficient Liquidity) | `supra/POEL/` — mainnet + testnet; mainnet modules include `sources/supranova/` (bridge), `sources/citadel/` (`citadel_vault`), `sources/common/`, `sources/governance/`, and deps `hypernova_core`, `access_control`, `supra_oracle` | Mainnet `dfmm_framework = 0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` (26 modules incl. POEL, SupraNova bridge, Citadel; 26 local) | https://docs.supra.com/proof-of-efficient-liquidity-poel/overview · https://github.com/Entropy-Foundation/IntraLayer | `present` (26/26 verified 2026-12-16; `evm_hypernova_adapter` confirmed on mainnet) |
+| Supra Automation / AutoFi | `supra/automation/` | `0x1::automation_registry` mainnet (53 exposed functions, 48 structs; local interface extracted) — recorded in manifest `excluded_addresses`, excluded from strict coverage because `0x1` hosts unrelated framework modules | https://docs.supra.com/automation · https://autofi.supra.com | `present` (interface extracted from ABI) |
+| SupraNova Bridge (cross-chain messaging & token bridge) | `supra/POEL/mainnet/sources/supranova/` + `supra/POEL/mainnet/deps/hypernova_core/` (shared `dfmm_framework` `0xda20…f932` package) | Bridge modules (`hypernova_core`, `hypernova_core_from_supra`, `eth_types`, `helpers`, `message_types`, `proof_verifier`, `fee_operator`, `token_bridge_codec`, `token_bridge_service`, `token_vault`, `wrapped_token_deployer`) locally covered | https://docs.supra.com/supranova | `present` (verified in 26/26 POEL address coverage) |
 | SupraEVM / cross-VM transfers | — | Solidity/EVM side; predeployed & system contracts | https://docs.supra.com/network/evm · https://docs.supra.com/network/cross-vm-transfers | `docs/API only` |
 | Supra AI Agents | — | Not an interface package | https://docs.supra.com/ai-agents | `docs/API only` |
 | Supra Containers / microchains | — | Infrastructure; no public Move interface tracked yet | https://supra.com/vertical-integration/ | `docs/API only` |
@@ -70,9 +70,9 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 
 | Folder / protocol | Address (label) | On-chain | Local | Missing | Extra |
 |---|---|---:|---:|---|---|
-| `supra/dora` | `dora` `0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` | 15 | 5 | `bcs`, `enumerable_map`, `enumerable_map_ring`, `enumerable_set`, `enumerable_set_ring`, `merkle_tree`, `price_aggregator`, `ring_buffer`, `supra_oracle_verifier`, `supra_price_feed` | — |
-| `supra/dvrf` | `dvrf` `0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` | 5 | 2 | `free_node`, `supra_util`, `teen_patti` | — |
-| `supra/POEL` | `poel` `0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` | 26 | 9 | `citadel_vault`, `eth_types`, `fee_operator`, `helpers`, `hypernova_core`, `hypernova_core_from_supra`, `merkle_tree`, `merkle_tree_distribution`, `message_types`, `proof_verifier`, `rbac`, `simple_voting`, `token_bridge_codec`, `token_bridge_service`, `token_vault`, `vesting_with_drip`, `wrapped_token_deployer` | — |
+| `supra/dora` | `dora` `0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` | 15 | 15 | — | — |
+| `supra/dvrf` | `dvrf` `0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` | 5 | 5 | — | — |
+| `supra/POEL` | `poel` `0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` | 26 | 26 | — | — |
 | `atmos` | `aggregator` `0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` | 5 | 1 | `atmos_multi_send`, `atmos_swap_aggregator`, `cash_stake_wrapper`, `resource_account_agg` | — |
 | `atmos` | `swap_launchpad` `0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` | 16 | 4 | `coin_utils`, `dispatchable_fa_store`, `fixed_point64`, `log_exp_math`, `lp_factory`, `math_helper`, `poel_reward_manager`, `resource_account`, `resource_account_poel`, `reward_accumulator`, `stable_math`, `weighted_math` | — |
 | `dexlyn` | `clmm` `0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` | 29 | 20 | `calculator`, `fetch_clmm_price`, `fetcher`, `iasset_reward`, `iasset_reward_distribution`, `liquidity`, `rewarder`, `swap_router`, `swap_scripts` | — |
@@ -109,15 +109,18 @@ Audit notes:
   (`supra_wheel`). Local `amm_zap` is not on mainnet; keep it but document as
   legacy/unpublished. `HOGL` `0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d`
   has 0 modules on chain (token/named address, not a package).
-- **Supra `0x1::automation_registry`** is excluded from the strict manifest
-  because `0x1` contains unrelated framework modules; verified on mainnet with
-  53 exposed functions.
-- **POEL dependencies**: files under `supra/POEL/mainnet/deps/*` exist, but
-  those packages' own `Move.toml` files declare placeholder `_` addresses, so
-  they are not counted at `0xda20…f932` and their modules (`rbac`,
-  `hypernova_core`, `eth_types`, `helpers`, `message_types`, `proof_verifier`)
-  show as missing. `evm_hypernova_adapter` is present on mainnet (no longer
-  just an unverified local module).
+- **Supra `0x1::automation_registry`** is excluded from strict address coverage
+  because `0x1` contains unrelated framework modules; its interface is now
+  at `supra/automation/` (53 exposed functions, 48 structs) and its address is
+  recorded under `excluded_addresses` in `scripts/protocol_addresses.json`.
+- **POEL dependencies fixed**: `supra/POEL/mainnet/deps/hypernova_core` and
+  `deps/access_control` `Move.toml` named addresses now point to the shared
+  `0xda20…f932` package (previously placeholder `_`), so `rbac`,
+  `hypernova_core`, `eth_types`, `helpers`, `message_types`, and
+  `proof_verifier` are counted at `0xda20…f932`. The remaining 11 formerly
+  missing modules are interface-extracted from mainnet ABI under
+  `sources/supranova/`, `sources/citadel/`, `sources/common/`, and
+  `sources/governance/`. `evm_hypernova_adapter` is confirmed present on mainnet.
 - **Dexlyn correction**: `clmm_router`, `position_nft`, `full_math_u64`, and
   `full_math_u128` are all present on mainnet; the checker reports no extra
   local modules for the three Dexlyn addresses. `DexlynLabs` repos
@@ -168,7 +171,7 @@ Audit notes:
 | 6 | **HypeMarket** | Prediction market | https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs · https://github.com/HypeMarket-Protocol · https://beta.hypemarket.trade | Core `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` (11 modules: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`); helper `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` (2: `boost_vault`, `market_helper`). Bot guide confirms `market` entry/view functions. | `missing` |
 | 7 | **ToonSwap** | AMM DEX + prediction market on **SupraEVM** | https://toonswaps-organization.gitbook.io/toonswap · smart contracts: https://toonswaps-organization.gitbook.io/toonswap/support/smart-contracts · https://toonswap.xyz · https://github.com/ToonswapSupra/toonswap-contracts | Docs show Solidity/EVM contract addresses, not Move; repo `ToonswapSupra/toonswap-contracts`. Keep separate from Move interfaces if added. | `missing` |
 | 8 | **Deri V4** | Options / derivatives (multi-chain) | https://deri.io | Not native Move; multi-chain EVM options. Verify whether a SupraEVM deployment exists before pulling ABIs. | `missing` |
-| 9 | **Citadel Vaults / CommonFund** | Yield vaults + token allocations | https://common.fund/supra-citadel | `citadel_vault` module verified inside `dfmm_framework` `0xda20…f932`; CommonFund sale platform itself is off-chain. | `missing` (source not local yet) |
+| 9 | **Citadel Vaults / CommonFund** | Yield vaults + token allocations | https://common.fund/supra-citadel | `citadel_vault` extracted from mainnet ABI at `supra/POEL/mainnet/sources/citadel/citadel_vault.move` (shared `dfmm_framework` `0xda20…f932` package); CommonFund sale platform itself is off-chain. | `present` |
 | 10 | **SupraLiquid** | Perp DEX (upcoming) | https://supra.com/ecosystem/top-defi-dapps-on-supra-2026 | Coming soon; no public contracts yet. Watchlist only. | `missing` |
 | 11 | **Pump It** | Memecoin launchpad | https://supra.com/ecosystem/projects | `pumpit.pro` returned a 114-byte page; no contract/config found yet. Dedicated docs/contracts still TBD. | `missing` |
 | 12 | **SupraNS** | Naming service / NFT domains (Dexlyn team) | https://suprans.id | `suprans.id` is a Next.js app; package address not extracted yet. Inspect app chunks / SupraScan; likely built with Dexlyn / Move token objects. | `missing` |

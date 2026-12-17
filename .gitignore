@@ -1,2 +1,4 @@
 .cursorrules
 .vscode/
+__pycache__/
+*.pyc

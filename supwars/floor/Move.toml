@@ -1,0 +1,11 @@
+[package]
+name = "supwars_floor"
+version = "1.0.0"
+
+[addresses]
+floor = "0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"

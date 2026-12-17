@@ -25,6 +25,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 | `hoglet/` | Hoglet (formerly Spikey) | AMM, router, oracle, staking, launcher, NFT wrapper, vault, DAO suite |
 | `solido/` | Solido Money | CDP / Cash, Flow liquid staking, Vault |
 | `supra/` | Supra core services | DORA oracle (multi-chain), dVRF (multi-chain), PoEL / iAssets / DFMM, SupraNova bridge, Citadel vaults, Supra Automation |
+| `supwars/` | supWARs | Escrow / Play, Floor, WARs DEX / raise (all 31 mainnet modules) |
 
 ---
 
@@ -53,6 +54,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 | **Dexlyn** | `dexlyn/swap/` (router, curves, LP coin), `dexlyn/clmm/DexlynClmm/` + `IntegerMate/` (CLMM, positions, fee tiers, partner) | CLMM `dexlyn_clmm = 0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` (29 mainnet modules; 20 local)<br>Swap `dexlyn_swap = 0x0dc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8` (12 mainnet modules; 3 local)<br>LP `dexlyn_swap_lp = 0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` (1/1) | https://docs.dexlyn.com/ · https://dexlyn.com · https://github.com/DexlynLabs/CLMM_Dex · https://github.com/DexlynLabs/dexlyn_swap_interface | `partial` (CLMM missing 9, Swap missing 9; perps, launchpad, bridge, SupraNS repos not pulled) |
 | **Hoglet** (formerly Spikey) | `hoglet/amm/` (factory, pair, router, zap, flash loans, oracle, price aggregator, staking), `hoglet/launcher/`, `hoglet/stake_fa/`, `hoglet/nft_wrapper/` (legacy address only), `hoglet/vault/`, `hoglet/dao/*` (boost, factory, genesis, libs, router, scripts, tax router, tokens, views) | AMM/staking `spike_amm = 0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083` (41 mainnet modules; 14 local)<br>Vault `0x06dc465fc9c70df95df1e1c0b1fb44d72d70a2f0479dd8ee8158e79e8a6f171a` (3/3)<br>DAO/launcher packages: full addresses and audit in section below<br>NFT Wrapper active `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b` (local has legacy `0x29266888…8d56`)<br>Buffer + Games addresses verified (not local yet; see below) | https://docs.hoglet.xyz/docs · https://hoglet.xyz · https://github.com/hoglet-DAO/amm_contracts · https://github.com/hoglet-DAO/DAO_contracts · https://github.com/hoglet-DAO/hoglet-sdk | `partial` (AMM, DAO, launcher gaps; Buffer/Games/active NFT wrapper not covered) |
 | **Solido Money** | `solido/cdp/` (CASH minting, positions, oracles, strategy core), `solido/flow/` (liquid staking), `solido/vault/` (strategy core, delegation, staking, validator) | Flow package/deployer `vault = 0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c` (5 mainnet modules; 5 local)<br>Cash/Grow deployer `SOLIDO / cash_flow = 0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637` (9 mainnet modules; local missing Grow `vault_core`) | https://solido-money.gitbook.io/solido · https://solido.money · https://github.com/Solido-Money | `partial` (Grow `vault_core` missing; local `cash_flow::flow` at `0x9176…3637` is not on mainnet; Lend not present) |
+| **supWARs** | `supwars/escrow/` (6 modules), `supwars/floor/` (2), `supwars/dex/` (23) — closed-source ABI interfaces | Escrow/Play `escrow = 0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` (6/6)<br>Floor `floor = 0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` (2/2)<br>WARs DEX/raise `dex = 0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` (23/23)<br>House token (FA) `0xb50c07698cec3f5d967ab9b295321ae02401b5d9d23b468810b0ac1f89dc3602`; operator `0x817356da79f3cd562efbb4460d170dde26b75699e927ed4a0ee720441b42daae`; treasury `0x50987fc421cea6441a68ba97f04bea9b892e02364e6c461fee7f750feb6ed540` | https://supwars.fun · https://play.supwars.fun/docs · https://floor.supwars.fun/docs/developers | `present` (31/31 verified 2026-12-16) |
 
 ---
 
@@ -95,6 +97,9 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 | `hoglet` | `nft_wrapper_active` `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b` | 1 | 0 | `nft_wrapper` | — |
 | `solido` | `flow` `0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c` | 5 | 5 | — | — |
 | `solido` | `cash_grow` `0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637` | 9 | 9 | `vault_core` | `flow` |
+| `supwars/escrow` | `escrow` `0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` | 6 | 6 | — | — |
+| `supwars/floor` | `floor` `0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` | 2 | 2 | — | — |
+| `supwars/dex` | `dex` `0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` | 23 | 23 | — | — |
 
 Audit notes:
 
@@ -128,12 +133,15 @@ Audit notes:
   local modules for the three Dexlyn addresses. `DexlynLabs` repos
   `dexlyn_perp_contracts`, `dexlyn_products_interface`, and `bridge-repo` are
   still not pulled locally.
+- **supWARs added**: 31/31 modules under `supwars/escrow/` (6), `supwars/floor/`
+  (2), and `supwars/dex/` (23) reconstructed from mainnet ABIs (signatures and
+  structs only). Protocol addresses, docs, and testnet note are in
+  `supwars/README.md`.
 
 ### Confirmed missing Move protocols (addresses and modules verified)
 
 | Protocol | Package address(es) | On-chain modules |
 |---|---|---|
-| **supWARs** | Escrow/Play `0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b`<br>Floor `0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61`<br>WARs DEX/raise `0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` | Escrow 6: `cycle`, `escrow`, `up_down`, `draft_wars`, `custom_cups`, `spread_wars`.<br>Floor 2: `arb`, `pad`.<br>DEX/raise 23: `otc`, `grid`, `pool`, `coins`, `loans`, `raise`, `basket`, `bundle`, `orders`, `router`, `fee_usd`, `migrate`, `nft_otc`, `rewards`, `zap_out`, `burnlock`, `wars_pool`, `from_atmos`, `fix_and_add`, `from_dexlyn`, `launch_pool`, `oracle_pool`, `iasset_rewards`. |
 | **Supralend** | Mainnet `0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439`<br>Testnet `0x048d8e86f3610ca2ad4d79011ae1ddc848923156a06972a769f2e990ceb7e989` | 7: `res`, `pool`, `config`, `points`, `rewards`, `log_exp_math`, `fixed_point64`. |
 | **HypeMarket** | Core `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8`<br>Helper `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` | Core 11: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`.<br>Helper 2: `boost_vault`, `market_helper`. |
 | **LeoEx** | `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` | 9: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`. |
@@ -165,7 +173,7 @@ Audit notes:
 
 | Priority | Protocol | Category | Docs / links | Interface notes | Status |
 |---|---|---|---|---|---|
-| **1** | **supWARs** — The Floor (L1), WARs DEX (L2), Arena (L3) | Launchpad + DEX + GameFi | https://supwars.fun · https://play.supwars.fun/docs · https://floor-testnet.supwars.fun/docs/developers · indexers: https://floor-testnet.supwars.fun/docs/indexers · DEX audit trail: https://play.supwars.fun/audit | Verified mainnet packages: Escrow/Play `0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` (6 modules), Floor `0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` (2), WARs DEX/raise `0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` (23). House token `0xb50c07698cec3f5d967ab9b295321ae02401b5d9d23b468810b0ac1f89dc3602`; operator `0x817356da79f3cd562efbb4460d170dde26b75699e927ed4a0ee720441b42daae`; treasury `0x50987fc421cea6441a68ba97f04bea9b892e02364e6c461fee7f750feb6ed540`. Testnet Floor/DEX `0x91f7cccc9b6924d3b38d0c6c77b7037ed373ebd1ca3f1452c7c5f051c6eac3b2`. Add under `supwars/` first. | `missing` |
+| **1** | **supWARs** — The Floor (L1), WARs DEX (L2), Arena (L3) | Launchpad + DEX + GameFi | https://supwars.fun · https://play.supwars.fun/docs · https://floor.supwars.fun/docs/developers · indexers: https://floor-testnet.supwars.fun/docs/indexers · DEX audit trail: https://play.supwars.fun/audit | Present under `supwars/`: Escrow/Play `0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` (6/6), Floor `0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` (2/2), WARs DEX/raise `0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` (23/23). House token `0xb50c07698cec3f5d967ab9b295321ae02401b5d9d23b468810b0ac1f89dc3602`; operator `0x817356da79f3cd562efbb4460d170dde26b75699e927ed4a0ee720441b42daae`; treasury `0x50987fc421cea6441a68ba97f04bea9b892e02364e6c461fee7f750feb6ed540`. Testnet Floor/DEX `0x91f7cccc9b6924d3b38d0c6c77b7037ed373ebd1ca3f1452c7c5f051c6eac3b2`. | `present` |
 | 2 | **Supralend** | Lending / money market, margin, looping | https://supralend.gitbook.io/supralend · contract addresses: https://supralend.gitbook.io/supralend/products/money-market/contract-addresses | Mainnet `0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439` (7 modules: `res`, `pool`, `config`, `points`, `rewards`, `log_exp_math`, `fixed_point64`); testnet `0x048d8e86f3610ca2ad4d79011ae1ddc848923156a06972a769f2e990ceb7e989`. | `missing` |
 | 3 | **Evo / EvoSwap** | Concentrated liquidity DEX (CLMM) | https://app.evo.market | `evo.market` / `app.evo.market` parked/unreachable as of 2026-12-16; DefiLlama shows ~$0.11 TVL. No docs/repo/package address found; likely inactive. | `missing` |
 | 4 | **LeoEx** | DEX | SupraScan observed `leoex::router` at `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` · https://supratools.app/move-dex/leoex/ | Mainnet package has 9 modules: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`. Official docs/repo not found yet; uses wrapped tokens and constant-product pools (per SupraTools). | `missing` |

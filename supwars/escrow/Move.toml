@@ -1,0 +1,11 @@
+[package]
+name = "supwars_escrow"
+version = "1.0.0"
+
+[addresses]
+escrow = "0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"

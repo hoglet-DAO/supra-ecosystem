@@ -74,5 +74,14 @@
       "flow": "0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c",
       "cash_grow": "0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637"
     }
+  },
+  {
+    "protocol": "supwars",
+    "folder": "supwars",
+    "addresses": {
+      "escrow": "0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b",
+      "floor": "0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61",
+      "dex": "0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48"
+    }
   }
 ]

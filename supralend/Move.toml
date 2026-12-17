@@ -9,3 +9,6 @@ supralend = "0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439"
 git = "https://github.com/Entropy-Foundation/aptos-core.git"
 rev = "dev"
 subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.dfmm_framework]
+local = "../supra/POEL/mainnet"

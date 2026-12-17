@@ -66,7 +66,29 @@ class CheckInterfaceCoverageTests(unittest.TestCase):
         names, cursor = coverage.extract_module_names(payload)
         self.assertEqual(names, ["poel", "config", "fallback"])
         self.assertEqual(cursor, "cursor-1")
-        self.assertEqual(coverage.extract_module_names({}), ([], None))
+
+    def test_extract_module_names_fails_closed_on_malformed_payload(self):
+        with self.assertRaises(ValueError):
+            coverage.extract_module_names({})
+        with self.assertRaises(ValueError):
+            coverage.extract_module_names({"Modules": None})
+        with self.assertRaises(ValueError):
+            coverage.extract_module_names({"Modules": {"modules": "nope"}})
+        with self.assertRaises(ValueError):
+            coverage.extract_module_names({"error": "boom"})
+
+    def test_http_200_error_payload_is_reported_as_error_not_empty_audit(self):
+        urls = []
+        pages = [{"error": "boom"}]
+        with mock.patch.object(coverage.urllib.request, "urlopen", side_effect=fake_urlopen(pages, urls)):
+            with self.assertRaises(ValueError):
+                coverage.fetch_onchain_modules("0x1")
+        local = {1: {"a"}}
+        with mock.patch.object(coverage.urllib.request, "urlopen", side_effect=fake_urlopen([{"error": "boom"}], urls)):
+            result = coverage.audit_address({"protocol": "p", "folder": "f"}, "label", "0x1", local)
+        self.assertIn("error", result)
+        self.assertNotIn("extra", result)
+        self.assertNotIn("missing", result)
 
     def test_fetch_onchain_modules_pages_until_empty(self):
         pages = [

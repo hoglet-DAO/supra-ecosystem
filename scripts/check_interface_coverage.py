@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Compare local Move module declarations against Supra mainnet RPC modules."""
+"""Compare local Move module declarations against Supra mainnet RPC modules.
+
+Requires Python 3.11+ (uses the stdlib ``tomllib``).
+"""
 
 import argparse
 import json
@@ -79,10 +82,16 @@ def collect_local_modules(folder):
 
 
 def extract_module_names(payload):
-    block = payload.get("Modules") if isinstance(payload, dict) else None
+    if not isinstance(payload, dict):
+        raise ValueError("invalid RPC response: expected a JSON object")
+    if "error" in payload:
+        raise ValueError(f"RPC error: {payload['error']}")
+    block = payload.get("Modules")
     if not isinstance(block, dict):
-        return [], None
-    items = block.get("modules") or []
+        raise ValueError("invalid RPC response: missing Modules object")
+    items = block.get("modules")
+    if not isinstance(items, list):
+        raise ValueError("invalid RPC response: Modules.modules is not a list")
     names = []
     for item in items:
         name = None
@@ -135,15 +144,7 @@ def audit_address(entry, label, address, local):
     try:
         onchain_modules = fetch_onchain_modules(address)
     except (urllib.error.URLError, urllib.error.HTTPError, OSError, ValueError) as exc:
-        result.update(
-            {
-                "error": str(exc),
-                "onchain_count": 0,
-                "local_count": len(local_modules),
-                "missing": [],
-                "extra": sorted(local_modules),
-            }
-        )
+        result.update({"error": str(exc), "local_count": len(local_modules)})
         return result
     result.update(
         {
@@ -184,7 +185,7 @@ def main():
             for item in results:
                 print(
                     f"{protocol}  {item['folder']}  {item['label']}  {item['address']}"
-                    f"  [{item['onchain_count']} on-chain / {item['local_count']} local]"
+                    f"  [{item.get('onchain_count', '-')} on-chain / {item['local_count']} local]"
                 )
                 if "error" in item:
                     print(f"  ERR {item['error']}")

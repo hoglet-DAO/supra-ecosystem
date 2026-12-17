@@ -1,21 +1,13 @@
-/// @title TokenUtils
-/// @notice A library for creating and managing token stores
+/// Interface extracted from Supra mainnet ABI for `0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083::token_utils`.
+/// Signatures only; all function bodies abort. Not original upstream source.
 module razor_libs::token_utils {
-  use supra_framework::object::{Self, Object};
-  use supra_framework::fungible_asset::{Self, FungibleStore, Metadata};
-  use supra_framework::primary_fungible_store;
-  
-  public fun create_token_store(pool_signer: &signer, token: Object<Metadata>): Object<FungibleStore> {
-    let constructor_ref = &object::create_object_from_object(pool_signer);
-    fungible_asset::create_store(constructor_ref, token)
-  }
 
-  public fun ensure_account_token_store<T: key>(
-    account: address, 
-    pair: Object<T>
-  ): Object<FungibleStore> {
-    primary_fungible_store::ensure_primary_store_exists(account, pair);
-    let store = primary_fungible_store::primary_store(account, pair);
-    store
-  }
+    public fun create_token_store(arg0: &signer, arg1: supra_framework::object::Object<supra_framework::fungible_asset::Metadata>): (supra_framework::object::Object<supra_framework::fungible_asset::FungibleStore>) {
+        abort 0
+    }
+
+    public fun ensure_account_token_store<T0: key>(arg0: address, arg1: supra_framework::object::Object<T0>): (supra_framework::object::Object<supra_framework::fungible_asset::FungibleStore>) {
+        abort 0
+    }
+
 }

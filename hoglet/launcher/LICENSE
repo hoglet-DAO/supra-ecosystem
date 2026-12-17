@@ -1,3 +1,8 @@
+Scope note: this license belongs to the upstream Hoglet Launcher implementation and
+is retained for attribution only. Interface files in this folder extracted from the
+Supra mainnet ABI (signatures with `abort 0` bodies) are not copies of the licensed
+source.
+
 # Hoglet Launcher Smart Contracts License
 ### Source-Available & Restricted Commercial Use License (Bonding Curve & Staking Protocol)
 

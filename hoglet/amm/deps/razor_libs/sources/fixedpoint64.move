@@ -1,126 +1,57 @@
-/// @title FixedPoint64
-/// @author 0xSnarks
-/// @notice A library for performing arithmetic operations on fixed point numbers
+/// Interface extracted from Supra mainnet ABI for `0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083::fixedpoint64`.
+/// Signatures only; all function bodies abort. Not original upstream source.
 module razor_libs::fixedpoint64 {
-    /// When divide by zero attempted.
-    const ERROR_DIVIDE_BY_ZERO: u64 = 1;
 
-    // Constants.
-
-    const Q64: u128 = 18446744073709551615;
-
-    /// When a and b are equals.
-    const EQUAL: u8 = 0;
-
-    /// When a is less than b equals.
-    const LESS_THAN: u8 = 1;
-
-    /// When a is greater than b.
-    const GREATER_THAN: u8 = 2;
-
-    /// The resource to store `UQ64x64`.
-    struct UQ64x64 has copy, store, drop {
-        v: u128
+    struct UQ64x64 has copy, drop, store {
+        v: u128,
     }
 
-    /// Encode `u64` to `UQ64x64`
-    public fun encode(x: u64): UQ64x64 {
-        let v = (x as u128) * Q64;
-        UQ64x64{ v }
-    }
-    spec encode {
-        ensures Q64 == MAX_U64;
-        ensures result.v == x * Q64;
-        ensures result.v <= MAX_U128;
+    public fun compare(arg0: &razor_libs::fixedpoint64::UQ64x64, arg1: &razor_libs::fixedpoint64::UQ64x64): (u8) {
+        abort 0
     }
 
-    /// Decode a `UQ64x64` into a `u64` by truncating after the radix point.
-    public fun decode(uq: UQ64x64): u64 {
-        ((uq.v / Q64) as u64)
-    }
-    spec decode {
-        ensures result == uq.v / Q64;
+    public fun decode(arg0: razor_libs::fixedpoint64::UQ64x64): (u64) {
+        abort 0
     }
 
-    /// Get `u128` from UQ64x64
-    public fun to_u128(uq: UQ64x64): u128 {
-        uq.v
-    }
-    spec to_u128 {
-        ensures result == uq.v;
+    public fun div(arg0: razor_libs::fixedpoint64::UQ64x64, arg1: u64): (razor_libs::fixedpoint64::UQ64x64) {
+        abort 0
     }
 
-    /// Multiply a `UQ64x64` by a `u64`, returning a `UQ64x64`
-    public fun mul(uq: UQ64x64, y: u64): UQ64x64 {
-        // vm would direct abort when overflow occured
-        let v = uq.v * (y as u128);
-
-        UQ64x64{ v }
-    }
-    spec mul {
-        ensures result.v == uq.v * y;
+    public fun encode(arg0: u64): (razor_libs::fixedpoint64::UQ64x64) {
+        abort 0
     }
 
-    /// Divide a `UQ64x64` by a `u128`, returning a `UQ64x64`.
-    public fun div(uq: UQ64x64, y: u64): UQ64x64 {
-        assert!(y != 0, ERROR_DIVIDE_BY_ZERO);
-
-        let v = uq.v / (y as u128);
-        UQ64x64{ v }
-    }
-    spec div {
-        aborts_if y == 0 with ERROR_DIVIDE_BY_ZERO;
-        ensures result.v == uq.v / y;
+    public fun fraction(arg0: u64, arg1: u64): (razor_libs::fixedpoint64::UQ64x64) {
+        abort 0
     }
 
-    /// Returns a `UQ64x64` which represents the ratio of the numerator to the denominator.
-    public fun fraction(numerator: u64, denominator: u64): UQ64x64 {
-        assert!(denominator != 0, ERROR_DIVIDE_BY_ZERO);
-
-        let r = (numerator as u128) * Q64;
-        let v = r / (denominator as u128);
-
-        UQ64x64{ v }
+    public fun gt(arg0: razor_libs::fixedpoint64::UQ64x64, arg1: razor_libs::fixedpoint64::UQ64x64): (bool) {
+        abort 0
     }
 
-    /// Compare two `UQ64x64` numbers.
-    public fun compare(left: &UQ64x64, right: &UQ64x64): u8 {
-        if (left.v == right.v) {
-            return EQUAL
-        } else if (left.v < right.v) {
-            return LESS_THAN
-        } else {
-            return GREATER_THAN
-        }
-    }
-    spec compare {
-        ensures left.v == right.v ==> result == EQUAL;
-        ensures left.v < right.v ==> result == LESS_THAN;
-        ensures left.v > right.v ==> result == GREATER_THAN;
+    public fun gte(arg0: razor_libs::fixedpoint64::UQ64x64, arg1: razor_libs::fixedpoint64::UQ64x64): (bool) {
+        abort 0
     }
 
-    /// Check if `UQ64x64` is zero
-    public fun is_zero(uq: &UQ64x64): bool {
-        uq.v == 0
-    }
-    spec is_zero {
-        ensures uq.v == 0 ==> result == true;
-        ensures uq.v > 0 ==> result == false;
+    public fun is_zero(arg0: &razor_libs::fixedpoint64::UQ64x64): (bool) {
+        abort 0
     }
 
-    public fun lt(left: UQ64x64, right: UQ64x64): bool {
-        left.v < right.v
+    public fun lt(arg0: razor_libs::fixedpoint64::UQ64x64, arg1: razor_libs::fixedpoint64::UQ64x64): (bool) {
+        abort 0
     }
 
-    public fun lte(left: UQ64x64, right: UQ64x64): bool {
-        left.v <= right.v
+    public fun lte(arg0: razor_libs::fixedpoint64::UQ64x64, arg1: razor_libs::fixedpoint64::UQ64x64): (bool) {
+        abort 0
     }
 
-    public fun gt(left: UQ64x64, right: UQ64x64): bool {
-        left.v > right.v
+    public fun mul(arg0: razor_libs::fixedpoint64::UQ64x64, arg1: u64): (razor_libs::fixedpoint64::UQ64x64) {
+        abort 0
     }
 
-    public fun gte(left: UQ64x64, right: UQ64x64): bool {
-        left.v >= right.v
+    public fun to_u128(arg0: razor_libs::fixedpoint64::UQ64x64): (u128) {
+        abort 0
     }
+
 }

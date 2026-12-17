@@ -10,3 +10,6 @@ hypemarket_core = "0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5
 git = "https://github.com/Entropy-Foundation/aptos-core.git"
 rev = "dev"
 subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.hypemarket_core]
+local = "../core"

@@ -1,11 +1,9 @@
-/// @title Validation
-/// @notice A library for validating transactions
+/// Interface extracted from Supra mainnet ABI for `0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083::validation`.
+/// Signatures only; all function bodies abort. Not original upstream source.
 module razor_libs::validation {
-  use supra_framework::timestamp;
 
-  const ERR_TRANSACTION_EXPIRED: u64 = 1;
+    public fun check_deadline(arg0: u64) {
+        abort 0
+    }
 
-  public fun check_deadline(deadline: u64) {
-    assert!(timestamp::now_seconds() <= deadline, ERR_TRANSACTION_EXPIRED);
-  }
 }

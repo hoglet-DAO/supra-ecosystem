@@ -1,3 +1,8 @@
+Scope note: this MIT notice is retained for attribution of hoglet-DAO/amm_contracts
+(Razor Labs). It does not apply to hoglet-DAO/razor_libs, and the Move files added
+in this repository are interfaces extracted from the Supra mainnet ABI, not copies
+of the licensed source.
+
 MIT License
 
 Copyright (c) 2024 Razor Labs

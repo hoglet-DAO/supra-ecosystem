@@ -1,31 +1,29 @@
+/// Interface extracted from Supra mainnet ABI for `0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083::bitwise_not`.
+/// Signatures only; all function bodies abort. Not original upstream source.
 module razor_libs::bitwise_not {
-  // Bitwise NOT for u8
-    public fun not_u8(x: u8): u8 {
-        x ^ 0xFF
+
+    public fun not_u128(arg0: u128): (u128) {
+        abort 0
     }
 
-    // Bitwise NOT for u16
-    public fun not_u16(x: u16): u16 {
-        x ^ 0xFFFF
+    public fun not_u16(arg0: u16): (u16) {
+        abort 0
     }
 
-    // Bitwise NOT for u32
-    public fun not_u32(x: u32): u32 {
-        x ^ 0xFFFFFFFF
+    public fun not_u256(arg0: u256): (u256) {
+        abort 0
     }
 
-    // Bitwise NOT for u64
-    public fun not_u64(x: u64): u64 {
-        x ^ 0xFFFFFFFFFFFFFFFF
+    public fun not_u32(arg0: u32): (u32) {
+        abort 0
     }
 
-    // Bitwise NOT for u128
-    public fun not_u128(x: u128): u128 {
-        x ^ 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    public fun not_u64(arg0: u64): (u64) {
+        abort 0
     }
 
-    // Bitwise NOT for u256
-    public fun not_u256(x: u256): u256 {
-        x ^ 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    public fun not_u8(arg0: u8): (u8) {
+        abort 0
     }
+
 }

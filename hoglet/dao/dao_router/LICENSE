@@ -1,3 +1,8 @@
+Scope note: this license belongs to the upstream Hoglet DAO implementation and is
+retained for attribution only. Interface files in this folder extracted from the
+Supra mainnet ABI (e.g. `dao_treasury.move`, signatures with `abort 0` bodies) are
+not copies of the licensed source.
+
 # Hoglet DAO Smart Contracts License
 ### Source-Available & Restricted Commercial Use License
 

@@ -9,3 +9,6 @@ leoex = "0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12"
 git = "https://github.com/Entropy-Foundation/aptos-core.git"
 rev = "dev"
 subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AtmosSwap]
+local = "../atmos/liquidity_pool_and_launchpad"

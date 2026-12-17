@@ -110,7 +110,7 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 | `hoglet` | `games_raffle` `0x6cd510b1f4cf2000024fad523a820aa65504ff3fefe7d9a4b0d812557ccbe7c3` | 1 | 1 | — | — |
 | `hoglet` | `games_wheel` `0xc5892e55dd783a8cfba43c688d74adb459d78e1e238864b8009bade055427dcd` | 1 | 1 | — | — |
 | `solido` | `flow` `0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c` | 5 | 5 | — | — |
-| `solido` | `cash_grow` `0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637` | 9 | 9 | — | `flow` |
+| `solido` | `cash_grow` `0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637` | 9 | 10 | — | `flow` |
 | `solido` | `airdrop` `0xdccd527fafcdb956a27b78b7b26bd754698f1363a18ccfe42339ed744eb6faf4` | 1 | 1 | — | — |
 | `supwars/escrow` | `escrow` `0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` | 6 | 6 | — | — |
 | `supwars/floor` | `floor` `0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` | 2 | 2 | — | — |

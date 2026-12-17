@@ -74,8 +74,14 @@ named address.
 ## Verification
 
 ```bash
-python3 scripts/check_interface_coverage.py --json | jq '.solido'
-# flow   0x8184…f53c: 5 on-chain / 5 local, missing [], extra []
-# cash_grow 0x9176…3637: 9 on-chain / 9 local, missing [], extra ["flow"]
-# airdrop 0xdccd…6faf4: 1 on-chain / 1 local, missing [], extra []
+python3 scripts/check_interface_coverage.py | grep -A2 '^solido'
+# solido  solido  flow  0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c  [5 on-chain / 5 local]
+#   missing (0): -
+#   extra (0): -
+# solido  solido  cash_grow  0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637  [9 on-chain / 10 local]
+#   missing (0): -
+#   extra (1): flow
+# solido  solido  airdrop  0xdccd527fafcdb956a27b78b7b26bd754698f1363a18ccfe42339ed744eb6faf4  [1 on-chain / 1 local]
+#   missing (0): -
+#   extra (0): -
 ```

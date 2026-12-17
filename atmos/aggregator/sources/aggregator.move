@@ -33,6 +33,12 @@ module atmos_aggregator::atmos_agg_swap {
         platform_address: address,
     }
 
+    struct TempEvent has drop, store, key {
+        a: u64,
+        b: u64,
+        c: u64,
+        d: u64,
+    }
 
     public fun execute_swap_route<
         InputTokenType, Coin1, Coin2, Coin3, Coin4, Coin5, Coin6, Coin7, Coin8, Coin9,

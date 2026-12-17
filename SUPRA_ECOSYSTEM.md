@@ -50,7 +50,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 
 | Protocol | Local path & coverage | Mainnet package / module addresses | Docs & code | Status |
 |---|---|---|---|---|
-| **Atmos Protocol** | `atmos/aggregator/` (smart router), `atmos/liquidity_pool_and_launchpad/` (`coin_entry`, `entry`, `launchpad`, `liquidity_pool`) | Aggregator `atmos_aggregator = 0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` (5 mainnet modules; 1 local)<br>Swap/launchpad `atmos_swap = 0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` (16 mainnet modules; 4 local) | https://knowledge.atmos.ag/ · https://atmos.ag · https://github.com/AtmosExchange | `partial` (aggregator missing 4, swap/launchpad missing 12; audit below) |
+| **Atmos Protocol** | `atmos/aggregator/` (smart router: 5 modules), `atmos/liquidity_pool_and_launchpad/` (`coin_entry`, `entry`, `launchpad`, `liquidity_pool` + 12 swap/launchpad modules); see `atmos/README.md` | Aggregator `atmos_aggregator = 0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` (5/5 mainnet modules)<br>Swap/launchpad `atmos_swap = 0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` (16/16 mainnet modules) | https://knowledge.atmos.ag/ · https://atmos.ag · https://github.com/AtmosExchange · https://github.com/AtmosExchange/atmos_swap_interface | `present` (5/5 + 16/16 verified 2026-12-16; upstream stale for existing modules, gaps filled from mainnet ABI) |
 | **Dexlyn** | `dexlyn/swap/` (router, curves, LP coin), `dexlyn/clmm/DexlynClmm/` + `IntegerMate/` (CLMM, positions, fee tiers, partner) | CLMM `dexlyn_clmm = 0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` (29 mainnet modules; 20 local)<br>Swap `dexlyn_swap = 0x0dc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8` (12 mainnet modules; 3 local)<br>LP `dexlyn_swap_lp = 0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` (1/1) | https://docs.dexlyn.com/ · https://dexlyn.com · https://github.com/DexlynLabs/CLMM_Dex · https://github.com/DexlynLabs/dexlyn_swap_interface | `partial` (CLMM missing 9, Swap missing 9; perps, launchpad, bridge, SupraNS repos not pulled) |
 | **Hoglet** (formerly Spikey) | `hoglet/amm/` (+ `deps/razor_libs/`), `hoglet/launcher/`, `hoglet/stake_fa/`, `hoglet/nft_wrapper/{active,legacy}/`, `hoglet/vault/`, `hoglet/buffer/`, `hoglet/games/{vrf_manager,no_loss_lottery,raffle,wheel}/`, `hoglet/dao/*` (boost, factory, genesis, libs, router, scripts, tax router, tokens, views); see `hoglet/README.md` | AMM/staking `spike_amm = 0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083` (41 mainnet modules; 41 local + legacy `amm_zap`)<br>Vault `0x06dc465fc9c70df95df1e1c0b1fb44d72d70a2f0479dd8ee8158e79e8a6f171a` (3/3)<br>DAO/launcher packages: 0 missing (full audit below)<br>NFT Wrapper active `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b` (1/1; legacy `0x29266888…8d56` kept under `legacy/`)<br>Buffer `0xe085a5838d7b7bf7c49b0eb9f32bf9f372bd39ceb8ce4e19d20fc1a81b675e24` (1/1, `manager`)<br>Games: `0x9b7f4fa1…da246` (1/1), `0xcc92c44b…13fc0` (3/3: `flash_loan`, `lottery_ticket`, `no_loss_lottery`), `0x6cd510b1…be7c3` (1/1), `0xc5892e55…27dcd` (1/1) | https://docs.hoglet.xyz/docs · https://docs.hoglet.xyz/en/docs/developers/contracts · https://hoglet.xyz · https://github.com/hoglet-DAO/amm_contracts · https://github.com/hoglet-DAO/DAO_contracts · https://github.com/hoglet-DAO/hoglet-sdk | `present` (all active Hoglet addresses 0 missing verified 2026-12-16; local `amm_zap` documented as legacy/unpublished) |
 | **Solido Money** | `solido/cdp/` (CASH minting, positions, oracles, strategy core), `solido/flow/` (liquid staking), `solido/vault/` (strategy core, delegation, staking, validator) | Flow package/deployer `vault = 0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c` (5 mainnet modules; 5 local)<br>Cash/Grow deployer `SOLIDO / cash_flow = 0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637` (9 mainnet modules; local missing Grow `vault_core`) | https://solido-money.gitbook.io/solido · https://solido.money · https://github.com/Solido-Money | `partial` (Grow `vault_core` missing; local `cash_flow::flow` at `0x9176…3637` is not on mainnet; Lend not present) |
@@ -75,8 +75,8 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 | `supra/dora` | `dora` `0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` | 15 | 15 | — | — |
 | `supra/dvrf` | `dvrf` `0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` | 5 | 5 | — | — |
 | `supra/POEL` | `poel` `0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` | 26 | 26 | — | — |
-| `atmos` | `aggregator` `0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` | 5 | 1 | `atmos_multi_send`, `atmos_swap_aggregator`, `cash_stake_wrapper`, `resource_account_agg` | — |
-| `atmos` | `swap_launchpad` `0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` | 16 | 4 | `coin_utils`, `dispatchable_fa_store`, `fixed_point64`, `log_exp_math`, `lp_factory`, `math_helper`, `poel_reward_manager`, `resource_account`, `resource_account_poel`, `reward_accumulator`, `stable_math`, `weighted_math` | — |
+| `atmos` | `aggregator` `0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` | 5 | 5 | — | — |
+| `atmos` | `swap_launchpad` `0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` | 16 | 16 | — | — |
 | `dexlyn` | `clmm` `0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` | 29 | 20 | `calculator`, `fetch_clmm_price`, `fetcher`, `iasset_reward`, `iasset_reward_distribution`, `liquidity`, `rewarder`, `swap_router`, `swap_scripts` | — |
 | `dexlyn` | `swap` `0x0dc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8` | 12 | 3 | `coin_helper`, `dao_storage`, `emergency`, `liquidity_pool`, `lp_account`, `math`, `scripts`, `stable_curve`, `uq64x64` | — |
 | `dexlyn` | `swap_lp` `0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` | 1 | 1 | — | — |
@@ -108,6 +108,17 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 
 Audit notes:
 
+- **Atmos completed** (task 5): `AtmosExchange/atmos_swap_interface` (`main`,
+  commit `3268d7c`, 2025-11-19) only ships 5 modules and its existing
+  `atmos_agg_swap`, `atmos_pump`, and `liquidity_pool` files miss functions and
+  structs present on mainnet. Added 4 aggregator + 12 swap/launchpad modules and
+  appended missing ABI declarations to the existing 3 modules (`atmos_pump` +8
+  functions / 2 structs, `liquidity_pool` +43 functions / 16 structs,
+  `atmos_agg_swap` +1 struct). Upstream repo has no license file; existing files
+  kept with attribution, new modules are ABI-only (`abort 0`). Coverage verified
+  with `python3 scripts/check_interface_coverage.py` (5/5 and 16/16, no missing
+  or extra). Addresses and source links are in `atmos/README.md`; manifest
+  addresses were already recorded in `scripts/protocol_addresses.json`.
 - **Hoglet completed** (task 4): AMM/staking recovered full 41 modules by adding
   upstream `amm_oracle_v2`, `stake_fa_config`, and `amm/deps/razor_libs/` (26
   math/library modules mapped to the same `0x3045…3083` address). Missing

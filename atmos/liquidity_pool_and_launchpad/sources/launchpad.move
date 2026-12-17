@@ -304,6 +304,15 @@ module atmos_swap::atmos_pump {
         ts: u64,
     }
 
+    struct ManagedFungibleAsset has key {
+        mint_ref: supra_framework::fungible_asset::MintRef,
+        transfer_ref: supra_framework::fungible_asset::TransferRef,
+        burn_ref: supra_framework::fungible_asset::BurnRef,
+    }
+
+    struct PLACEHOLDER has key {
+        dummy_field: bool,
+    }
 
     #[view]
     public fun get_holder_distribution(_token: address) : simple_map::SimpleMap<address, u64> {
@@ -547,5 +556,72 @@ module atmos_swap::atmos_pump {
         abort 0
     }
 
+    public entry fun boost_token(
+        arg0: &signer,
+        arg1: address,
+        arg2: u64
+    ) {
+        abort 0
+    }
+
+    public entry fun burn_token(
+        arg0: &signer,
+        arg1: address,
+        arg2: u64
+    ) {
+        abort 0
+    }
+
+    #[view]
+    public fun get_burn_distribution_paged(
+        arg0: address,
+        arg1: u64,
+        arg2: u64,
+        arg3: u64
+    ): (supra_framework::simple_map::SimpleMap<address, u64>, supra_framework::option::Option<u64>, supra_framework::option::Option<u64>) {
+        abort 0
+    }
+
+    #[view]
+    public fun get_pool_info(
+        arg0: address
+    ): (address, supra_framework::object::Object<supra_framework::fungible_asset::Metadata>, u64, u64, u64, u64, u64, bool, u64, u64, u64) {
+        abort 0
+    }
+
+    #[view]
+    public fun get_total_burned(
+        arg0: address
+    ): u64 {
+        abort 0
+    }
+
+    #[view]
+    public fun get_user_balance(
+        arg0: address,
+        arg1: address
+    ): u64 {
+        abort 0
+    }
+
+    #[view]
+    public fun get_user_balances(
+        arg0: address
+    ): supra_framework::simple_map::SimpleMap<address, u64> {
+        abort 0
+    }
+
+    public entry fun update_config(
+        arg0: &signer,
+        arg1: u8,
+        arg2: u64,
+        arg3: u64,
+        arg4: u64,
+        arg5: u64,
+        arg6: u8,
+        arg7: u64
+    ) {
+        abort 0
+    }
 }
 

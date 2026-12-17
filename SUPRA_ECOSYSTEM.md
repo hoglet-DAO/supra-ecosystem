@@ -163,10 +163,12 @@ Audit notes:
   or extra). Addresses and source links are in `atmos/README.md`; manifest
   addresses were already recorded in `scripts/protocol_addresses.json`.
 - **Hoglet completed** (task 4): AMM/staking recovered full 41 modules by adding
-  upstream `amm_oracle_v2`, `stake_fa_config`, and `amm/deps/razor_libs/` (26
-  math/library modules mapped to the same `0x3045…3083` address). Missing
-  launcher (`asset_manager`, `launch_vault`, `math`, `migration`, `pool`) and
-  DAO factory (`herald`, `jubilee`) modules added from upstream repos; router
+  mainnet-ABI interfaces for `amm_oracle_v2`, `stake_fa_config`, and
+  `amm/deps/razor_libs/` (26 math/library modules mapped to the same
+  `0x3045…3083` address). Missing launcher (`asset_manager`, `launch_vault`,
+  `math`, `migration`, `pool`) and DAO factory (`herald`, `jubilee`) modules were
+  added as mainnet-ABI interface stubs (`abort 0`), because the upstream repos
+  are restricted-license or unlicensed and are not redistributed; router
   `dao_treasury` extracted from mainnet ABI. Active NFT Wrapper `0x819e…8051b`,
   Buffer `0xe085…675e24`, and Games packages (`0x9b7f…da246`, `0xcc92…13fc0`,
   `0x6cd5…be7c3`, `0xc589…27dcd`) added under `hoglet/nft_wrapper/active/`,

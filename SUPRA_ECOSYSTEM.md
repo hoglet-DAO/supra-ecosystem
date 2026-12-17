@@ -52,7 +52,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 |---|---|---|---|---|
 | **Atmos Protocol** | `atmos/aggregator/` (smart router), `atmos/liquidity_pool_and_launchpad/` (`coin_entry`, `entry`, `launchpad`, `liquidity_pool`) | Aggregator `atmos_aggregator = 0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` (5 mainnet modules; 1 local)<br>Swap/launchpad `atmos_swap = 0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` (16 mainnet modules; 4 local) | https://knowledge.atmos.ag/ · https://atmos.ag · https://github.com/AtmosExchange | `partial` (aggregator missing 4, swap/launchpad missing 12; audit below) |
 | **Dexlyn** | `dexlyn/swap/` (router, curves, LP coin), `dexlyn/clmm/DexlynClmm/` + `IntegerMate/` (CLMM, positions, fee tiers, partner) | CLMM `dexlyn_clmm = 0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` (29 mainnet modules; 20 local)<br>Swap `dexlyn_swap = 0x0dc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8` (12 mainnet modules; 3 local)<br>LP `dexlyn_swap_lp = 0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` (1/1) | https://docs.dexlyn.com/ · https://dexlyn.com · https://github.com/DexlynLabs/CLMM_Dex · https://github.com/DexlynLabs/dexlyn_swap_interface | `partial` (CLMM missing 9, Swap missing 9; perps, launchpad, bridge, SupraNS repos not pulled) |
-| **Hoglet** (formerly Spikey) | `hoglet/amm/` (factory, pair, router, zap, flash loans, oracle, price aggregator, staking), `hoglet/launcher/`, `hoglet/stake_fa/`, `hoglet/nft_wrapper/` (legacy address only), `hoglet/vault/`, `hoglet/dao/*` (boost, factory, genesis, libs, router, scripts, tax router, tokens, views) | AMM/staking `spike_amm = 0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083` (41 mainnet modules; 14 local)<br>Vault `0x06dc465fc9c70df95df1e1c0b1fb44d72d70a2f0479dd8ee8158e79e8a6f171a` (3/3)<br>DAO/launcher packages: full addresses and audit in section below<br>NFT Wrapper active `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b` (local has legacy `0x29266888…8d56`)<br>Buffer + Games addresses verified (not local yet; see below) | https://docs.hoglet.xyz/docs · https://hoglet.xyz · https://github.com/hoglet-DAO/amm_contracts · https://github.com/hoglet-DAO/DAO_contracts · https://github.com/hoglet-DAO/hoglet-sdk | `partial` (AMM, DAO, launcher gaps; Buffer/Games/active NFT wrapper not covered) |
+| **Hoglet** (formerly Spikey) | `hoglet/amm/` (+ `deps/razor_libs/`), `hoglet/launcher/`, `hoglet/stake_fa/`, `hoglet/nft_wrapper/{active,legacy}/`, `hoglet/vault/`, `hoglet/buffer/`, `hoglet/games/{vrf_manager,no_loss_lottery,raffle,wheel}/`, `hoglet/dao/*` (boost, factory, genesis, libs, router, scripts, tax router, tokens, views); see `hoglet/README.md` | AMM/staking `spike_amm = 0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083` (41 mainnet modules; 41 local + legacy `amm_zap`)<br>Vault `0x06dc465fc9c70df95df1e1c0b1fb44d72d70a2f0479dd8ee8158e79e8a6f171a` (3/3)<br>DAO/launcher packages: 0 missing (full audit below)<br>NFT Wrapper active `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b` (1/1; legacy `0x29266888…8d56` kept under `legacy/`)<br>Buffer `0xe085a5838d7b7bf7c49b0eb9f32bf9f372bd39ceb8ce4e19d20fc1a81b675e24` (1/1, `manager`)<br>Games: `0x9b7f4fa1…da246` (1/1), `0xcc92c44b…13fc0` (3/3: `flash_loan`, `lottery_ticket`, `no_loss_lottery`), `0x6cd510b1…be7c3` (1/1), `0xc5892e55…27dcd` (1/1) | https://docs.hoglet.xyz/docs · https://docs.hoglet.xyz/en/docs/developers/contracts · https://hoglet.xyz · https://github.com/hoglet-DAO/amm_contracts · https://github.com/hoglet-DAO/DAO_contracts · https://github.com/hoglet-DAO/hoglet-sdk | `present` (all active Hoglet addresses 0 missing verified 2026-12-16; local `amm_zap` documented as legacy/unpublished) |
 | **Solido Money** | `solido/cdp/` (CASH minting, positions, oracles, strategy core), `solido/flow/` (liquid staking), `solido/vault/` (strategy core, delegation, staking, validator) | Flow package/deployer `vault = 0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c` (5 mainnet modules; 5 local)<br>Cash/Grow deployer `SOLIDO / cash_flow = 0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637` (9 mainnet modules; local missing Grow `vault_core`) | https://solido-money.gitbook.io/solido · https://solido.money · https://github.com/Solido-Money | `partial` (Grow `vault_core` missing; local `cash_flow::flow` at `0x9176…3637` is not on mainnet; Lend not present) |
 | **supWARs** | `supwars/escrow/` (6 modules), `supwars/floor/` (2), `supwars/dex/` (23) — closed-source ABI interfaces | Escrow/Play `escrow = 0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` (6/6)<br>Floor `floor = 0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` (2/2)<br>WARs DEX/raise `dex = 0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` (23/23)<br>House token (FA) `0xb50c07698cec3f5d967ab9b295321ae02401b5d9d23b468810b0ac1f89dc3602`; operator `0x817356da79f3cd562efbb4460d170dde26b75699e927ed4a0ee720441b42daae`; treasury `0x50987fc421cea6441a68ba97f04bea9b892e02364e6c461fee7f750feb6ed540` | https://supwars.fun · https://play.supwars.fun/docs · https://floor.supwars.fun/docs/developers | `present` (31/31 verified 2026-12-16) |
 
@@ -80,21 +80,26 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 | `dexlyn` | `clmm` `0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` | 29 | 20 | `calculator`, `fetch_clmm_price`, `fetcher`, `iasset_reward`, `iasset_reward_distribution`, `liquidity`, `rewarder`, `swap_router`, `swap_scripts` | — |
 | `dexlyn` | `swap` `0x0dc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8` | 12 | 3 | `coin_helper`, `dao_storage`, `emergency`, `liquidity_pool`, `lp_account`, `math`, `scripts`, `stable_curve`, `uq64x64` | — |
 | `dexlyn` | `swap_lp` `0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` | 1 | 1 | — | — |
-| `hoglet` | `amm_staking` `0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083` | 41 | 14 | `amm_oracle_v2`, `base64`, `bit`, `bitmath`, `bitwise_not`, `encoded`, `fixedpoint128`, `fixedpoint64`, `fixedpoint96`, `fullmath`, `hex`, `hexstrings`, `i128`, `i256`, `liquidity_amounts`, `liquidity_math`, `math`, `numbers`, `path`, `sort`, `sqrt_price_math`, `stake_fa_config`, `swapmath`, `tick_bitmap`, `tickmath`, `token_utils`, `utils`, `validation` | `amm_zap` |
+| `hoglet` | `amm_staking` `0x3045d27b5fada1e30897a741fb184e48ef0bff3717aea23918ebc1e5c7153083` | 41 | 41 | — | `amm_zap` |
 | `hoglet` | `vault` `0x06dc465fc9c70df95df1e1c0b1fb44d72d70a2f0479dd8ee8158e79e8a6f171a` | 3 | 3 | — | — |
 | `hoglet` | `dao_boost` `0x0893f46752ea8ee1416cf061c2f0ffd4ff538020630731c4e96074f3d64e0107` | 1 | 1 | — | — |
-| `hoglet` | `dao_factory` `0xe7ebc7fa1e5d6ce8a102780dd22577a5f8bc9cdb9de7c9fb250176b017f25fcd` | 14 | 12 | `herald`, `jubilee` | — |
+| `hoglet` | `dao_factory` `0xe7ebc7fa1e5d6ce8a102780dd22577a5f8bc9cdb9de7c9fb250176b017f25fcd` | 14 | 14 | — | — |
 | `hoglet` | `dao_genesis` `0x7ea1513782150d8c19896dd9da91215d7b81d10ad4c0ae1467167b6c8834d037` | 1 | 1 | — | — |
 | `hoglet` | `dao_libs` `0xc91177c0c283292d8de2a1be69926d904d055bc8ae758a2a2958e7508121a30e` | 5 | 5 | — | — |
-| `hoglet` | `dao_router` `0x81d6612bb40d99e79fa99114a82953a3a19971b37b147ea269ce4a535288fbb8` | 8 | 7 | `dao_treasury` | — |
+| `hoglet` | `dao_router` `0x81d6612bb40d99e79fa99114a82953a3a19971b37b147ea269ce4a535288fbb8` | 8 | 8 | — | — |
 | `hoglet` | `dao_scripts` `0x739eb15a8beb2660db940041b5c29e96270feb2ee77eecb023877f22cee977e9` | 2 | 2 | — | — |
 | `hoglet` | `dao_tax_router` `0x74329c1fd2d57b2a902f737b5ad71b4610214635de74b8dbeb82be9b1a985493` | 1 | 1 | — | — |
 | `hoglet` | `dao_tokens` `0x195047fcb6bb4c2918ab5c61e08a777a575bc2f32116bfc40bbed49c04a13bf8` | 1 | 1 | — | — |
 | `hoglet` | `dao_views` `0xf3f3650ace9d98102b7023c61c1f6c5a698008ded9662585faf069c4810cb24e` | 3 | 3 | — | — |
-| `hoglet` | `launcher_core` `0xd6a0e979c0a05fadc1e545e0a445beb4de2dd33405f985948e0ea4a2abd89885` | 7 | 2 | `asset_manager`, `launch_vault`, `math`, `migration`, `pool` | — |
+| `hoglet` | `launcher_core` `0xd6a0e979c0a05fadc1e545e0a445beb4de2dd33405f985948e0ea4a2abd89885` | 7 | 7 | — | — |
 | `hoglet` | `launcher_hodl` `0x88aea8365bb06baea79e29375b64b9684b033768ec45483ee23a506be66bbdd4` | 2 | 2 | — | — |
 | `hoglet` | `nft_wrapper_legacy` `0x2926688850d36e736b1b80bdafaafffba51da5e8cac98d721380e70f0f568d56` | 1 | 1 | — | — |
-| `hoglet` | `nft_wrapper_active` `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b` | 1 | 0 | `nft_wrapper` | — |
+| `hoglet` | `nft_wrapper_active` `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b` | 1 | 1 | — | — |
+| `hoglet` | `buffer` `0xe085a5838d7b7bf7c49b0eb9f32bf9f372bd39ceb8ce4e19d20fc1a81b675e24` | 1 | 1 | — | — |
+| `hoglet` | `games_vrf` `0x9b7f4fa1b080d2e7d58a25e42e462535f13d7d72884153726e47148dac9da246` | 1 | 1 | — | — |
+| `hoglet` | `games_lottery` `0xcc92c44b2cb8b79acc6d5e7e47761b130095f20432340cc529d8ed6d10613fc0` | 3 | 3 | — | — |
+| `hoglet` | `games_raffle` `0x6cd510b1f4cf2000024fad523a820aa65504ff3fefe7d9a4b0d812557ccbe7c3` | 1 | 1 | — | — |
+| `hoglet` | `games_wheel` `0xc5892e55dd783a8cfba43c688d74adb459d78e1e238864b8009bade055427dcd` | 1 | 1 | — | — |
 | `solido` | `flow` `0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c` | 5 | 5 | — | — |
 | `solido` | `cash_grow` `0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637` | 9 | 9 | `vault_core` | `flow` |
 | `supwars/escrow` | `escrow` `0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` | 6 | 6 | — | — |
@@ -103,17 +108,23 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 
 Audit notes:
 
-- **Hoglet verified active addresses still missing locally** (task 4): NFT Wrapper
-  active `0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b`
-  (`nft_wrapper`); Buffer `0xe085a5838d7b7bf7c49b0eb9f32bf9f372bd39ceb8ce4e19d20fc1a81b675e24`
-  (`manager`); Games `0x9b7f4fa1b080d2e7d58a25e42e462535f13d7d72884153726e47148dac9da246`
-  (`dvrf_manager`), `0xcc92c44b2cb8b79acc6d5e7e47761b130095f20432340cc529d8ed6d10613fc0`
-  (`flash_loan`, `lottery_ticket`, `no_loss_lottery`),
-  `0x6cd510b1f4cf2000024fad523a820aa65504ff3fefe7d9a4b0d812557ccbe7c3`
-  (`supra_raffle`), `0xc5892e55dd783a8cfba43c688d74adb459d78e1e238864b8009bade055427dcd`
-  (`supra_wheel`). Local `amm_zap` is not on mainnet; keep it but document as
-  legacy/unpublished. `HOGL` `0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d`
-  has 0 modules on chain (token/named address, not a package).
+- **Hoglet completed** (task 4): AMM/staking recovered full 41 modules by adding
+  upstream `amm_oracle_v2`, `stake_fa_config`, and `amm/deps/razor_libs/` (26
+  math/library modules mapped to the same `0x3045…3083` address). Missing
+  launcher (`asset_manager`, `launch_vault`, `math`, `migration`, `pool`) and
+  DAO factory (`herald`, `jubilee`) modules added from upstream repos; router
+  `dao_treasury` extracted from mainnet ABI. Active NFT Wrapper `0x819e…8051b`,
+  Buffer `0xe085…675e24`, and Games packages (`0x9b7f…da246`, `0xcc92…13fc0`,
+  `0x6cd5…be7c3`, `0xc589…27dcd`) added under `hoglet/nft_wrapper/active/`,
+  `hoglet/buffer/`, and `hoglet/games/`; legacy NFT wrapper `0x2926…8d56` kept
+  under `hoglet/nft_wrapper/legacy/`. Local `amm_zap` is not on mainnet; kept
+  documented as legacy/unpublished in `hoglet/README.md`. Upstream-only Buffer
+  `liquidity_buffer` and Games `rps`/`zap_router_lottery` were not added because
+  they are not at the verified active addresses. `HOGL`
+  `0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d` has 0
+  modules on chain (token/named address, not a package). Full active coverage
+  verified with `python3 scripts/check_interface_coverage.py` (no ERR; 0 missing
+  for all Hoglet active addresses).
 - **Supra `0x1::automation_registry`** is excluded from strict address coverage
   because `0x1` contains unrelated framework modules; its authoritative open-source
   module ships with `SupraFramework` (`Entropy-Foundation/aptos-core` rev `dev`,

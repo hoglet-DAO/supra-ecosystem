@@ -1,0 +1,27 @@
+[package]
+name = "nft_wrap"
+version = "1.0.0"
+authors = []
+
+[addresses]
+
+hoglet_wrap_v1_to_da = "0x819e8ff531109139a3e392528bd692e1d78dbc47f80031c594ef3e40a9f8051b"
+
+[dev-addresses]
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"
+
+[dependencies.AptosToken]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token"
+
+[dev-dependencies]

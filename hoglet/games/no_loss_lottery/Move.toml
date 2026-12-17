@@ -1,0 +1,35 @@
+[package]
+name = "no_loss_lotto_poel"
+version = "1.0.0"
+authors = []
+
+[addresses]
+FACTORY = "0x6e3e09ab7fd0145d7befc0c68d6944ddc1a90fd45b8a6d28c76d8c48bed676b0"
+no_loss_lottery = "0xcc92c44b2cb8b79acc6d5e7e47761b130095f20432340cc529d8ed6d10613fc0"
+
+[dev-addresses]
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"
+
+[dependencies.SupraVrf]
+git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
+subdir = "supra/dvrf/supra/mainnet"
+rev = "main"
+
+[dependencies.dfmm_framework]
+git = "https://github.com/hoglet-DAO/POEL_contracts.git"
+rev = "main"
+subdir = "mainnet"
+
+[dependencies.vrf_manager]
+git = "https://github.com/hoglet-DAO/Hoglet-games.git"
+rev = "main"
+subdir = "mainnet/vrf_manager"

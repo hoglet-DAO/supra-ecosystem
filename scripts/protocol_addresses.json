@@ -120,5 +120,35 @@
     "addresses": {
       "package": "0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12"
     }
+  },
+  {
+    "protocol": "crystara",
+    "folder": "crystara",
+    "addresses": {
+      "package": "0xfd566b048d7ea241ebd4d28a3d60a9eaaaa29a718dfff52f2ff4ca8581363b85"
+    }
+  },
+  {
+    "protocol": "aigarden",
+    "folder": "aigarden",
+    "addresses": {
+      "kaibutsu_mint": "0xc926abc12a95fde7fa115d93988656b00fbc377ad1b185c76b90d1acca8ae0f1",
+      "mamoru_mint": "0x305f1e2e9bb0198465af1ab9a67da7a53072ba6596efb6640fe7096847e1ad28",
+      "tiny_legends_mint": "0xc13ec4f7b8e31667cb279f07234980bee143da3f3327b300d198fba3fdd105de",
+      "yomikai_relics_mint": "0x185748fca8e878ad8ec221ad07519c6941261c89ed601706e308ec0fd4d65503",
+      "dream_protocol_mint": "0x6d30bcc06fe94c524236f2870072df07f399253f6628057fc4dd38e8f8d3b5b7",
+      "fractured_echo_mint": "0xc0c0ea9b2c001c7807c19ef41017ab1c9974ed5ec494e5e5b18cb14d848ce13b",
+      "postcards_mint": "0x43b5b27e268cbf24116d96f483077a7be9e0b8b674b88c6e16efa50c077b4f55",
+      "tiny_legends_paid_features": "0x4dda7f4c66c969a1a10cd515a7837ed4b46623ac1550cb493eebd24e24be7f29",
+      "kaibutsu_paid_features": "0xff780a232705c6137cb00421ad07a604651d1d49fc0ea7dc2c2c271f65877a5b",
+      "dp_fe_marketplace": "0xfb494d5588b67f074e52c4edbd68cf608e6439768675072ba7950058c5941634"
+    }
+  },
+  {
+    "protocol": "deri",
+    "folder": "deri",
+    "addresses": {
+      "package": "0x83e22cb3508f9fc8b7788be66a363b70b801764081565046c68ed92139b05f87"
+    }
   }
 ]

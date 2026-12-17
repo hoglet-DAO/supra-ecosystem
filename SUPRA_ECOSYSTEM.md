@@ -20,8 +20,12 @@ extracted in this repo, where to read the docs, and what is still missing.
 
 | Folder | Protocol | What is inside |
 |---|---|---|
+| `aigarden/` | AI Garden | 10 mainnet collection mint, paid-feature and marketplace modules (ABI-extracted interfaces) |
 | `atmos/` | Atmos Protocol | Aggregator, AMM liquidity pool, launchpad |
+| `crystara/` | Crystara | 11 mainnet blind-box, marketplace (Token v1 / v2), airdrop, LST and game modules (ABI-extracted interfaces) |
+| `deri/` | Deri V4 (Supra Move) | 10 mainnet gateway, vault, token, math and state modules (ABI-extracted interfaces) |
 | `dexlyn/` | Dexlyn | Swap, LP coin, CLMM + IntegerMate math, Perpetuals, Products (aggregator, tokenomics, SupraNS, LP staking, veDXLYN voting), Bridge (Hyperlane core + DexlynUSDC) |
+| `evm/toonswap/` | ToonSwap (SupraEVM) | Solidity addresses + source notes only (no ABIs); outside Move manifest/checker |
 | `hoglet/` | Hoglet (formerly Spikey) | AMM, router, oracle, staking, launcher, NFT wrapper, vault, DAO suite |
 | `hypemarket/` | HypeMarket | Prediction market core + helper packages (all 13 mainnet modules, ABI-extracted interfaces) |
 | `leoex/` | LeoEx | DEX / OTC / IDO / repo / bond / market package (all 9 mainnet modules, ABI-extracted interfaces) |
@@ -61,6 +65,9 @@ extracted in this repo, where to read the docs, and what is still missing.
 | **Supralend** | `supralend/` (7 modules: `res`, `pool`, `config`, `points`, `rewards`, `log_exp_math`, `fixed_point64`) — closed-source ABI interfaces | Core `supralend = 0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439` (7/7)<br>Testnet Core `0x048d8e86f3610ca2ad4d79011ae1ddc848923156a06972a769f2e990ceb7e989` | https://supralend.gitbook.io/supralend · https://supralend.gitbook.io/supralend/products/money-market/contract-addresses | `present` (7/7 verified 2026-12-16; ABI-extracted, no published Move source found) |
 | **HypeMarket** | `hypemarket/core/` (11 modules), `hypemarket/helper/` (2 modules) — closed-source ABI interfaces | Core `hypemarket_core = 0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` (11/11: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`)<br>Helper `hypemarket_helper = 0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` (2/2: `boost_vault`, `market_helper`) | https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs · https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs/developers/bot-trading-guide · https://github.com/HypeMarket-Protocol · https://beta.hypemarket.trade | `present` (13/13 verified 2026-12-16; ABI-extracted, bot guide signatures cross-checked) |
 | **LeoEx** | `leoex/` (9 modules: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`) — closed-source ABI interfaces | Mainnet package `leoex = 0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` (9/9) | No official docs/repo found · third-party: https://supratools.app/move-dex/leoex/ · https://suprascan.io/address/0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12 | `present` (9/9 verified 2026-12-16; ABI-extracted, no published Move source found) |
+| **AI Garden** | `aigarden/` (10 packages, 1 module each: `KaibutsuMint`, `MamoruMint`, `TinyLegendsMint`, `YomikaiRelicsMint`, `DreamProtocolMint`, `FracturedEchoMint`, `PostcardsMint`, `PaidFeaturesMint` x2, `DPFEMarketplace`) — closed-source ABI interfaces | `KaibutsuMint` `0xc926abc1…8ae0f1`<br>`MamoruMint` `0x305f1e2e…e1ad28`<br>`TinyLegendsMint` `0xc13ec4f7…fdd105de`<br>`YomikaiRelicsMint` `0x185748fc…fd4d65503`<br>`DreamProtocolMint` `0x6d30bcc0…8d3b5b7`<br>`FracturedEchoMint` `0xc0c0ea9b…848ce13b`<br>`PostcardsMint` `0x43b5b27e…c077b4f55`<br>`PaidFeaturesMint` `0x4dda7f4c…24be7f29` (Tiny Legends) + `0xff780a23…65877a5b` (Kaibutsu/Mamoru)<br>`DPFEMarketplace` `0xfb494d55…c5941634` (10/10) | https://aigarden.art · https://docs.aigarden.art · frontend bundle `https://aigarden.art/assets/index-n-p24l3S.js` | `present` (10/10 verified 2026-12-16; ABI-extracted, no public Move repo found) |
+| **Crystara** | `crystara/` (11 modules: `gamev1`, `airdrop`, `utilsv1`, `burner_v1`, `formatsv1`, `object_query`, `lst_collection_v1`, `crystara_blindbox_v1`, `token0x3_marketplace_v1`, `token0x4_marketplace_v1`, `crystara_admin_blindbox_v1`) — ABI interfaces | Mainnet package `0xfd566b048d7ea241ebd4d28a3d60a9eaaaa29a718dfff52f2ff4ca8581363b85` (11/11) | https://crystara.trade · https://docs.crystara.trade/ · https://github.com/Crystara-Markets | `present` (11/11 verified 2026-12-16; partial upstream repos, mainnet modules ABI-extracted) |
+| **Deri V4 (Supra)** | `deri/` (10 modules: `iou`, `i256`, `vault`, `ltoken`, `ptoken`, `gateway`, `coin_wrapper`, `global_state`, `reward_store`, `safe_math256`) — ABI interfaces | Mainnet package `0x83e22cb3508f9fc8b7788be66a363b70b801764081565046c68ed92139b05f87` (10/10); vault objects `0x9eea5363…6c894`, `0x4e49f1c8…42938d` | https://deri.io · https://docs.deri.io/library/list-of-smart-contracts · https://github.com/deri-protocol/deriprotocol-v4-supra | `present` (10/10 verified 2026-12-16; Supra deployment is Move, other chains EVM) |
 
 ---
 
@@ -125,6 +132,18 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 | `hypemarket` | `core` `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` | 11 | 11 | — | — |
 | `hypemarket` | `helper` `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` | 2 | 2 | — | — |
 | `leoex` | `package` `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` | 9 | 9 | — | — |
+| `crystara` | `package` `0xfd566b048d7ea241ebd4d28a3d60a9eaaaa29a718dfff52f2ff4ca8581363b85` | 11 | 11 | — | — |
+| `aigarden` | `kaibutsu_mint` `0xc926abc12a95fde7fa115d93988656b00fbc377ad1b185c76b90d1acca8ae0f1` | 1 | 1 | — | — |
+| `aigarden` | `mamoru_mint` `0x305f1e2e9bb0198465af1ab9a67da7a53072ba6596efb6640fe7096847e1ad28` | 1 | 1 | — | — |
+| `aigarden` | `tiny_legends_mint` `0xc13ec4f7b8e31667cb279f07234980bee143da3f3327b300d198fba3fdd105de` | 1 | 1 | — | — |
+| `aigarden` | `yomikai_relics_mint` `0x185748fca8e878ad8ec221ad07519c6941261c89ed601706e308ec0fd4d65503` | 1 | 1 | — | — |
+| `aigarden` | `dream_protocol_mint` `0x6d30bcc06fe94c524236f2870072df07f399253f6628057fc4dd38e8f8d3b5b7` | 1 | 1 | — | — |
+| `aigarden` | `fractured_echo_mint` `0xc0c0ea9b2c001c7807c19ef41017ab1c9974ed5ec494e5e5b18cb14d848ce13b` | 1 | 1 | — | — |
+| `aigarden` | `postcards_mint` `0x43b5b27e268cbf24116d96f483077a7be9e0b8b674b88c6e16efa50c077b4f55` | 1 | 1 | — | — |
+| `aigarden` | `tiny_legends_paid_features` `0x4dda7f4c66c969a1a10cd515a7837ed4b46623ac1550cb493eebd24e24be7f29` | 1 | 1 | — | — |
+| `aigarden` | `kaibutsu_paid_features` `0xff780a232705c6137cb00421ad07a604651d1d49fc0ea7dc2c2c271f65877a5b` | 1 | 1 | — | — |
+| `aigarden` | `dp_fe_marketplace` `0xfb494d5588b67f074e52c4edbd68cf608e6439768675072ba7950058c5941634` | 1 | 1 | — | — |
+| `deri` | `package` `0x83e22cb3508f9fc8b7788be66a363b70b801764081565046c68ed92139b05f87` | 10 | 10 | — | — |
 
 Audit notes:
 
@@ -241,31 +260,54 @@ Audit notes:
   Coverage verified with `python3 scripts/check_interface_coverage.py` (9/9, no
   missing or extra). Details in `leoex/README.md`.
 
-### Confirmed missing Move protocols (addresses and modules verified)
+### Final contract-presence matrix (Task 11, 2026-12-16)
 
-| Protocol | Package address(es) | On-chain modules |
+Every project listed in this tracker is resolved to one of: **has Move contracts
+(local folder)**, **EVM only**, **API / off-chain only**, **dead / inactive**,
+or **no public contracts found**. No empty protocol folders were created.
+
+| Project | Final status | Evidence / notes |
 |---|---|---|
-| **Crystara** (likely Move) | GitHub org `Crystara-Markets`: `BlindBoxMarketplaceV1`, `Crystara_Airdrop`, `Crystara-0x4IndexerViewModule`, `supra-multiwallet` | Confirm repos are Move and extract package addresses/modules if available; docs/API at https://docs.crystara.trade/ |
+| **Crystara** | Has Move contracts — `crystara/` | Mainnet package `0xfd566b0…63b85`, 11/11 modules ABI-extracted. `Crystara-Markets` Move repos are partial/test-version (`BlindBoxMarketplaceV1`, `Crystara_Airdrop`, `Crystara-0x4IndexerViewModule`, `Burn`; no license file); `supra-multiwallet` and `supra_bcs_utility_hook` are TypeScript. Docs/API at https://docs.crystara.trade/ remain off-chain. |
+| **AI Garden** | Has Move contracts — `aigarden/` | Litepaper (updated 2026-09-19) confirms all launched collections run on Supra Move VM. Frontend bundle maps 10 mainnet package addresses (each one module: 7 collection mints, 2 `PaidFeaturesMint` deployments, `DPFEMarketplace`); 10/10 verified and ABI-extracted. No public Move source repo found; backend `/api/*` only. |
+| **Deri V4** | Has Move contracts on Supra — `deri/` (EVM on other chains) | Supra deployment is Move, not EVM: repo `deri-protocol/deriprotocol-v4-supra` (`feat/coin-wrapper`, commit `125ba916…`, no license file) + DefiLlama Supra adapter's `0x83e22cb3…b05f87::vault::st_total_amount`. Mainnet package has 10/10 modules matching repo names; ABI-extracted. Its EVM addresses on other chains are documented separately at docs.deri.io. |
+| **SupraNS** | Has Move contracts — `dexlyn/products/supra_names*` | Covered in Task 6 as a Dexlyn product: `supra_names = 0x944f432f…d776c2f1` (5/5 non-test; `v2_1_test_utils` filtered) and `supra_names_router = 0x41aa7e05…6ea920` (1/1). No top-level `suprans/` folder. |
+| **Citadel Vaults / CommonFund** | Citadel has Move contracts — `supra/POEL/`; CommonFund off-chain only | `citadel_vault` lives inside `dfmm_framework` at `0xda20f7d0…146f932` and is covered by the 26/26 POEL address coverage. CommonFund's sale platform is off-chain (https://common.fund/supra-citadel). |
+| **ToonSwap** | EVM only — `evm/toonswap/` | Solidity contracts on SupraEVM; docs list 8 addresses and MetaMask/SupraEVM instructions. Repo `ToonswapSupra/toonswap-contracts` ships sources only (no ABIs). `evm/toonswap/` records addresses/source mapping; not in Move manifest/checker. |
+| **SupRage** | API / off-chain only | Docs (`https://doc.suprage.app`) describe a Market Intelligence Terminal; Transparency page states there is no smart contract, swap fee is applied through Atmos aggregator (`0xc5466d85…bd77d9`) and subscription is a plain native SUPRA transfer (`0xd163499f…0e69f1`). Frontend bundle has no Move package. |
+| **Pump It** | Inactive / shut down — no public Move interface found | Team announced shutdown effective 20 Feb 2026; `pumpit.pro` / `pumpit.fun` now serve a GoDaddy parked lander; no docs, repo or public launchpad package address found. |
+| **Evo / EvoSwap** | Dead / inactive | `evo.market` is an expired Namecheap parking page (2026-12-16); `app.evo.market` fails TLS; no docs/repo/package address found. |
+| **TradePort** | API / off-chain only | `https://tradeport.xyz/docs` documents the TradePort NFT Data GraphQL API + Sui TypeScript trading SDK; docs contain no Supra Move contracts or Supra chain page. No public Move repo found. |
+| **Spikey.fun** | Has Move contracts — `hoglet/` | Former Hoglet brand; covered by the existing Hoglet folders. No separate folder. |
+| **SupraLiquid** | No public contracts found (upcoming) | Listed as coming soon; watchlist only. |
+| **RBB Gateway / Synthwav / SupraTools** | API / off-chain only | Indexers, data APIs and explorers (documented in section 4); no protocol Move folders. |
+| **Maymun DAO** | No public contracts found | Listed on Supra ecosystem; no docs or Move package address found. |
+| **StarKey / Nightly Wallet / Cross-chain aggregators** | Not protocol interfaces | Wallets / multi-chain aggregators; no native Move interfaces. |
 
-### Investigated / status TBD (do not create empty folders yet)
+### Task 11 audit notes
 
-- **Evo / EvoSwap**: `evo.market` and `app.evo.market` parked/unreachable as of
-  2026-12-16; DefiLlama ~$0.11 TVL; no docs/repo/package address found.
-- **SupRage**: frontend bundle has no contract addresses; docs describe a DEX
-  aggregator/intelligence terminal. Likely off-chain only.
-- **Pump It**: `pumpit.pro` returned a 114-byte page; no contract/config found yet.
-- **SupraNS**: resolved in Task 6 — Dexlyn team product (`suprans.id`); mainnet packages `supra_names = 0x944f432f645bc38929c1995a71ac02366bd86af8c6f75ab378efc147d776c2f1` and `supra_names_router = 0x41aa7e05da1d6f014a59247d06c1832fc4437964b8d21e1f8df7a464f06ea920` are covered under `dexlyn/products/supra_names/` and `dexlyn/products/supra_names_router/`.
-- **ToonSwap**: docs show Solidity/EVM addresses, not Move; repo
-  `ToonswapSupra/toonswap-contracts`.
-- **Deri V4**: multi-chain EVM options; verify whether a SupraEVM deployment exists.
-- **TradePort**: multi-chain NFT API/SDK (`tradeport.xyz/docs`); no Move contract
-  repo found; likely API-only.
-- **AI Garden**: website only found so far; check for a Move package/collection.
-- **Citadel Vaults / CommonFund**: `citadel_vault` verified inside
-  `0xda20f7d0…f932`; CommonFund sale platform itself is off-chain.
-- **Spikey.fun**: former Hoglet brand; covered by Hoglet, no separate folder.
-- **RBB Gateway / Synthwav / SupraTools**: off-chain data APIs/explorers;
-  document only in this file.
+- **Crystara added**: 11/11 mainnet modules at `0xfd566b048d7ea241ebd4d28a3d60a9eaaaa29a718dfff52f2ff4ca8581363b85`
+  reconstructed from ABI (`crystara/sources/`). Upstream `Crystara-Markets`
+  Move repos contain partial/testnet modules (`BlindBoxAdminContract_Crystara_TestV17`,
+  `BlindBoxContract_Crystara_TestV17`, `airdrop` + tests, `object_query`,
+  `burner_v1`); mainnet `crystara_blindbox_v1`, `crystara_admin_blindbox_v1`,
+  marketplaces, LST and game modules are not in those repos, so all interfaces
+  are ABI-extracted (`abort 0`).
+- **AI Garden added**: 10 mainnet packages / 10 modules under `aigarden/`,
+  sourced from the frontend bundle constants and confirmed by RPC module lists.
+  All are ABI-extracted (`abort 0`); no public repo/source found.
+- **Deri V4 (Supra Move) added**: 10/10 mainnet modules at
+  `0x83e22cb3508f9fc8b7788be66a363b70b801764081565046c68ed92139b05f87`
+  under `deri/`; confirmed via DefiLlama Supra adapter and matching RPC module
+  names against `deriprotocol-v4-supra` (`feat/coin-wrapper`). Interfaces
+  ABI-extracted (`abort 0`); other-chain Deri V4 deployments are EVM.
+- **ToonSwap EVM notes**: `evm/toonswap/` — docs addresses + upstream source
+  mapping, Solidity only, no ABIs compiled (no upstream artifacts / local
+  compiler); excluded from Move manifest/checker.
+- Coverage verified with `python3 scripts/check_interface_coverage.py`:
+  crystara 11/11, aigarden 10x1/1, deri 10/10, all existing protocols unchanged;
+  no `ERR` entries and 0 missing for every manifest entry. Unit tests
+  `python3 -m unittest discover -s scripts -v`: 6 tests pass.
 
 ---
 
@@ -275,16 +317,20 @@ Audit notes:
 |---|---|---|---|---|---|
 | **1** | **supWARs** — The Floor (L1), WARs DEX (L2), Arena (L3) | Launchpad + DEX + GameFi | https://supwars.fun · https://play.supwars.fun/docs · https://floor.supwars.fun/docs/developers · indexers: https://floor-testnet.supwars.fun/docs/indexers · DEX audit trail: https://play.supwars.fun/audit | Present under `supwars/`: Escrow/Play `0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` (6/6), Floor `0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` (2/2), WARs DEX/raise `0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` (23/23). House token `0xb50c07698cec3f5d967ab9b295321ae02401b5d9d23b468810b0ac1f89dc3602`; operator `0x817356da79f3cd562efbb4460d170dde26b75699e927ed4a0ee720441b42daae`; treasury `0x50987fc421cea6441a68ba97f04bea9b892e02364e6c461fee7f750feb6ed540`. Testnet Floor/DEX `0x91f7cccc9b6924d3b38d0c6c77b7037ed373ebd1ca3f1452c7c5f051c6eac3b2`. | `present` |
 | 2 | **Supralend** | Lending / money market, margin, looping | https://supralend.gitbook.io/supralend · contract addresses: https://supralend.gitbook.io/supralend/products/money-market/contract-addresses | Present under `supralend/`: Mainnet Core `0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439` (7/7 modules: `res`, `pool`, `config`, `points`, `rewards`, `log_exp_math`, `fixed_point64`); testnet `0x048d8e86f3610ca2ad4d79011ae1ddc848923156a06972a769f2e990ceb7e989`. ABI-extracted interfaces; no published Move source. | `present` |
-| 3 | **Evo / EvoSwap** | Concentrated liquidity DEX (CLMM) | https://app.evo.market | `evo.market` / `app.evo.market` parked/unreachable as of 2026-12-16; DefiLlama shows ~$0.11 TVL. No docs/repo/package address found; likely inactive. | `missing` |
+| 3 | **Evo / EvoSwap** | Concentrated liquidity DEX (CLMM) | https://app.evo.market | `evo.market` is an expired Namecheap parking page and `app.evo.market` fails TLS (checked 2026-12-16); no docs/repo/package address found. | `dead/inactive` |
 | 4 | **LeoEx** | DEX | No official docs/repo found · third-party: https://supratools.app/move-dex/leoex/ · https://suprascan.io/address/0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12 | Present under `leoex/`: Mainnet package `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` (9/9 modules: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`). ABI-extracted interfaces; no published Move source or official docs found; uses wrapped tokens and constant-product pools (per SupraTools). | `present` |
-| 5 | **SupRage** | DEX aggregator + data infrastructure | https://www.suprage.app/docs · https://www.suprage.app/docs/glossary · https://www.suprage.app/docs/data-infrastructure | Frontend bundle exposes no contract addresses; docs describe a multi-DEX aggregator/intelligence terminal. Likely off-chain only; verify before creating a Move folder. | `missing` |
+| 5 | **SupRage** | DEX aggregator + data infrastructure | https://doc.suprage.app · https://www.suprage.app | Docs explicitly state no smart contract: swap fee routed through Atmos aggregator address and subscription is a plain native SUPRA transfer; off-chain terminal/API only. | `API / off-chain only` |
 | 6 | **HypeMarket** | Prediction market | https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs · https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs/developers/bot-trading-guide · https://github.com/HypeMarket-Protocol · https://beta.hypemarket.trade | Present under `hypemarket/`: Core `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` (11/11 modules: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`); helper `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` (2/2: `boost_vault`, `market_helper`). ABI-extracted interfaces; bot guide entry/view signatures cross-checked. | `present` |
-| 7 | **ToonSwap** | AMM DEX + prediction market on **SupraEVM** | https://toonswaps-organization.gitbook.io/toonswap · smart contracts: https://toonswaps-organization.gitbook.io/toonswap/support/smart-contracts · https://toonswap.xyz · https://github.com/ToonswapSupra/toonswap-contracts | Docs show Solidity/EVM contract addresses, not Move; repo `ToonswapSupra/toonswap-contracts`. Keep separate from Move interfaces if added. | `missing` |
-| 8 | **Deri V4** | Options / derivatives (multi-chain) | https://deri.io | Not native Move; multi-chain EVM options. Verify whether a SupraEVM deployment exists before pulling ABIs. | `missing` |
+| 7 | **ToonSwap** | AMM DEX + prediction market on **SupraEVM** | https://toonswaps-organization.gitbook.io/toonswap · smart contracts: https://toonswaps-organization.gitbook.io/toonswap/support/smart-contracts · https://github.com/ToonswapSupra/toonswap-contracts | EVM only: docs list 8 Solidity addresses on SupraEVM; notes and source mapping under `evm/toonswap/` (no ABIs; repo ships sources only). Outside Move manifest/checker. | `EVM only` |
+| 8 | **Deri V4** | Options / derivatives (multi-chain) | https://deri.io · https://docs.deri.io/library/list-of-smart-contracts · https://github.com/deri-protocol/deriprotocol-v4-supra | Present under `deri/`: Supra deployment is Move at `0x83e22cb3…b05f87` (10/10 modules, ABI-extracted); other chains are EVM. | `present` |
 | 9 | **Citadel Vaults / CommonFund** | Yield vaults + token allocations | https://common.fund/supra-citadel | `citadel_vault` extracted from mainnet ABI at `supra/POEL/mainnet/sources/citadel/citadel_vault.move` (shared `dfmm_framework` `0xda20…f932` package); CommonFund sale platform itself is off-chain. | `present` |
 | 10 | **SupraLiquid** | Perp DEX (upcoming) | https://supra.com/ecosystem/top-defi-dapps-on-supra-2026 | Coming soon; no public contracts yet. Watchlist only. | `missing` |
-| 11 | **Pump It** | Memecoin launchpad | https://supra.com/ecosystem/projects | `pumpit.pro` returned a 114-byte page; no contract/config found yet. Dedicated docs/contracts still TBD. | `missing` |
+| 11 | **Pump It** | Memecoin launchpad | https://supra.com/ecosystem/projects | Team announced shutdown effective 20 Feb 2026; `pumpit.pro`/`pumpit.fun` are parked lander pages; no docs/repo/public launchpad package found. | `inactive / no public interface` |
 | 12 | **SupraNS** | Naming service / NFT domains (Dexlyn team) | https://suprans.id · https://github.com/DexlynLabs/dexlyn_products_interface | Mainnet `supra_names = 0x944f432f645bc38929c1995a71ac02366bd86af8c6f75ab378efc147d776c2f1` (6 modules incl. `v2_1_test_utils`: `v2_1_config`, `v2_1_domains`, `v2_1_price_model`, `v2_1_token_helper`, `v2_1_string_validator`) and router `supra_names_router = 0x41aa7e05da1d6f014a59247d06c1832fc4437964b8d21e1f8df7a464f06ea920` (`router`); interfaces under `dexlyn/products/supra_names*` (part of Dexlyn product suite, see `dexlyn/README.md`). | `present` |
+| 13 | **AI Garden** | AI-generated NFTs / collections + marketplace | https://aigarden.art · https://docs.aigarden.art | Present under `aigarden/`: 10 mainnet packages / 10 modules (`KaibutsuMint`, `MamoruMint`, `TinyLegendsMint`, `YomikaiRelicsMint`, `DreamProtocolMint`, `FracturedEchoMint`, `PostcardsMint`, 2x `PaidFeaturesMint`, `DPFEMarketplace`), ABI-extracted; all launched collections run on Supra Move VM. | `present` |
+| 14 | **Crystara** | NFT marketplace, blind boxes, indexed data | https://crystara.trade · https://docs.crystara.trade/ | Present under `crystara/`: mainnet package `0xfd566b0…63b85`, 11/11 modules ABI-extracted; upstream partial repos in `Crystara-Markets`. API/indexer docs remain off-chain. | `present` |
+| 15 | **TradePort** | Multi-chain NFT marketplace + data API/SDK | https://tradeport.xyz/docs | GraphQL NFT Data API + Sui TypeScript trading SDK; docs contain no Supra Move contracts. | `API / off-chain only` |
+| 16 | **Maymun DAO** | NFT collection + DAO | https://supra.com/ecosystem/projects | No docs/contracts or public Move package found. | `no public contracts found` |
 
 ---
 
@@ -292,10 +338,10 @@ Audit notes:
 
 | Project | Category | Links | Interface note |
 |---|---|---|---|
-| **Crystara** | NFT marketplace, blind boxes, indexed NFT data | https://crystara.trade · https://docs.crystara.trade/ (Marketplace API, indexer, SDK) | REST API + SDK docs; Move contracts not pulled. |
-| **TradePort** | Multi-chain NFT marketplace & API/SDK (includes Supra) | https://tradeport.xyz · https://tradeport.xyz/docs | GraphQL/REST data API + TypeScript SDK; Move contracts not pulled. |
-| **AI Garden** | AI-generated NFTs / on-chain saga | https://aigarden.art | Docs/contracts TBD. |
-| **Maymun DAO** | NFT collection + DAO | https://supra.com/ecosystem/projects | Docs/contracts TBD. |
+| **Crystara** | NFT marketplace, blind boxes, indexed NFT data | https://crystara.trade · https://docs.crystara.trade/ (Marketplace API, indexer, SDK) | Move interfaces pulled under `crystara/` (11/11 mainnet modules). REST API + SDK remain off-chain. |
+| **TradePort** | Multi-chain NFT marketplace & API/SDK | https://tradeport.xyz · https://tradeport.xyz/docs | API/off-chain only: GraphQL NFT Data API + Sui TypeScript trading SDK; no Supra Move contracts in docs. |
+| **AI Garden** | AI-generated NFTs / on-chain saga | https://aigarden.art · https://docs.aigarden.art | Move interfaces pulled under `aigarden/` (10 packages / 10 modules, ABI-extracted). Backend remains off-chain. |
+| **Maymun DAO** | NFT collection + DAO | https://supra.com/ecosystem/projects | No public docs/Move contracts found. |
 | **Spikey.fun** | Meme/community ecosystem (Hoglet's origin) | https://spikey.fun · https://docs.hoglet.xyz/docs/protocol/faq | Largely covered by existing `hoglet/` interfaces. |
 | **StarKey** | Official Supra wallet | https://starkey.app · https://docs.starkey.app | Wallet integration docs, not a protocol interface. |
 | **Nightly Wallet** | Multi-chain wallet (Supra support) | https://supra.com/ecosystem/projects | Wallet integration. |

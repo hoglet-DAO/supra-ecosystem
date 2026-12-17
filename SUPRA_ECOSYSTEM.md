@@ -23,6 +23,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 | `atmos/` | Atmos Protocol | Aggregator, AMM liquidity pool, launchpad |
 | `dexlyn/` | Dexlyn | Swap, LP coin, CLMM + IntegerMate math, Perpetuals, Products (aggregator, tokenomics, SupraNS, LP staking, veDXLYN voting), Bridge (Hyperlane core + DexlynUSDC) |
 | `hoglet/` | Hoglet (formerly Spikey) | AMM, router, oracle, staking, launcher, NFT wrapper, vault, DAO suite |
+| `hypemarket/` | HypeMarket | Prediction market core + helper packages (all 13 mainnet modules, ABI-extracted interfaces) |
 | `solido/` | Solido Money | Flow liquid staking (`vault/`), Cash CDP + Grow vault (`cdp/`), SOLID genesis airdrop (`airdrop/`), deprecated local wrapper (`flow/`) |
 | `supra/` | Supra core services | DORA oracle (multi-chain), dVRF (multi-chain), PoEL / iAssets / DFMM, SupraNova bridge, Citadel vaults, Supra Automation |
 | `supralend/` | Supralend | Lending / money market core package (7 mainnet modules, ABI-extracted interfaces) |
@@ -57,6 +58,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 | **Solido Money** | `solido/vault/` (Flow `vault::*`: `vault_core`, `strategy_core`, `strategy_delegation`, `strategy_staking`, `strategy_validator`), `solido/cdp/` (Cash CDP + Grow `vault_core`: `config`, `events`, `cdp_multi`, `positions`, `fa_adapter`, `vault_core`, `price_oracle`, `strategy_core`, `enhanced_price_oracle`), `solido/airdrop/` (SOLID genesis `airdrop`), `solido/flow/` (deprecated unpublished local wrapper); see `solido/README.md` | Flow package/deployer `vault = 0x81846514536430ea934c7270f86cf5b067e2a2faef0e91379b4f284e91c7f53c` (5/5 mainnet modules; `$stSUPRA` = `vault_core::VaultShare`)<br>Cash/Grow deployer `SOLIDO = 0x9176f70f125199a3e3d5549ce795a8e906eed75901d535ded623802f15ae3637` (9/9 mainnet modules; `$CASH` = `cdp_multi::CASH`, Grow `$bCASH` = `vault_core::VaultShare`)<br>SOLID genesis airdrop `PROTO = 0xdccd527fafcdb956a27b78b7b26bd754698f1363a18ccfe42339ed744eb6faf4` (1/1: `airdrop`) | https://solido-money.gitbook.io/solido · https://solido-money.gitbook.io/solido/information/contracts · https://solido-money.gitbook.io/solido/information/audit-reports · https://solido.money · https://github.com/Solido-Money | `present` (5/5 + 9/9 + 1/1 verified; 0 missing; local `cash_flow::flow` at `0x9176…3637` is unpublished legacy, kept; upstream `safv-core`/`veSOLID`/vesting addresses have 0 mainnet modules; Lend not published) |
 | **supWARs** | `supwars/escrow/` (6 modules), `supwars/floor/` (2), `supwars/dex/` (23) — closed-source ABI interfaces | Escrow/Play `escrow = 0xb4071d5e855b5cbe97d539ab330f978bd912db4c793de0de610025277bea231b` (6/6)<br>Floor `floor = 0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` (2/2)<br>WARs DEX/raise `dex = 0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` (23/23)<br>House token (FA) `0xb50c07698cec3f5d967ab9b295321ae02401b5d9d23b468810b0ac1f89dc3602`; operator `0x817356da79f3cd562efbb4460d170dde26b75699e927ed4a0ee720441b42daae`; treasury `0x50987fc421cea6441a68ba97f04bea9b892e02364e6c461fee7f750feb6ed540` | https://supwars.fun · https://play.supwars.fun/docs · https://floor.supwars.fun/docs/developers | `present` (31/31 verified 2026-12-16) |
 | **Supralend** | `supralend/` (7 modules: `res`, `pool`, `config`, `points`, `rewards`, `log_exp_math`, `fixed_point64`) — closed-source ABI interfaces | Core `supralend = 0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439` (7/7)<br>Testnet Core `0x048d8e86f3610ca2ad4d79011ae1ddc848923156a06972a769f2e990ceb7e989` | https://supralend.gitbook.io/supralend · https://supralend.gitbook.io/supralend/products/money-market/contract-addresses | `present` (7/7 verified 2026-12-16; ABI-extracted, no published Move source found) |
+| **HypeMarket** | `hypemarket/core/` (11 modules), `hypemarket/helper/` (2 modules) — closed-source ABI interfaces | Core `hypemarket_core = 0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` (11/11: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`)<br>Helper `hypemarket_helper = 0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` (2/2: `boost_vault`, `market_helper`) | https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs · https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs/developers/bot-trading-guide · https://github.com/HypeMarket-Protocol · https://beta.hypemarket.trade | `present` (13/13 verified 2026-12-16; ABI-extracted, bot guide signatures cross-checked) |
 
 ---
 
@@ -118,6 +120,8 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 | `supwars/floor` | `floor` `0xf2855c3b749042c34c1b427535d6c6e26047cebc5e91d9e992e04ccbbc586f61` | 2 | 2 | — | — |
 | `supwars/dex` | `dex` `0xe30a26a598182ea2e7d8b984d261ecca63c595e1c0c8a9b5f8b51b7387ed4c48` | 23 | 23 | — | — |
 | `supralend` | `core` `0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439` | 7 | 7 | — | — |
+| `hypemarket` | `core` `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` | 11 | 11 | — | — |
+| `hypemarket` | `helper` `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` | 2 | 2 | — | — |
 
 Audit notes:
 
@@ -213,12 +217,23 @@ Audit notes:
   `Supralend` GitHub org has only the TypeScript `supra-agent-kit`. Testnet
   address and docs are in `supralend/README.md`. Coverage verified with
   `python3 scripts/check_interface_coverage.py` (7/7, no missing or extra).
+- **HypeMarket added** (task 9): all 13 mainnet modules reconstructed from the
+  mainnet ABIs — Core `0xbe08…2da8` (11 modules) under `hypemarket/core/` and
+  Helper `0x6006…6151` (2 modules) under `hypemarket/helper/` — signatures and
+  structs only, `abort 0` bodies. Documented `market` entry/view functions
+  (`buy_with_coin`, `sell`, `redeem`, `calculate_purchase_cost`,
+  `calculate_sale_return`, `get_prices`, `get_supplies`, `get_market_data`),
+  `market_config_manager` fee views, and `market_helper` summary/impact views
+  were cross-checked against the ABI and match. No published Move source repo
+  was found (GitHub org only has DefiLlama adapters/TypeScript); Toonies NFT is
+  a collection, not a module package. Coverage verified with
+  `python3 scripts/check_interface_coverage.py` (11/11 + 2/2, no missing or
+  extra). Details in `hypemarket/README.md`.
 
 ### Confirmed missing Move protocols (addresses and modules verified)
 
 | Protocol | Package address(es) | On-chain modules |
 |---|---|---|
-| **HypeMarket** | Core `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8`<br>Helper `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` | Core 11: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`.<br>Helper 2: `boost_vault`, `market_helper`. |
 | **LeoEx** | `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` | 9: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`. |
 | **Crystara** (likely Move) | GitHub org `Crystara-Markets`: `BlindBoxMarketplaceV1`, `Crystara_Airdrop`, `Crystara-0x4IndexerViewModule`, `supra-multiwallet` | Confirm repos are Move and extract package addresses/modules if available; docs/API at https://docs.crystara.trade/ |
 
@@ -253,7 +268,7 @@ Audit notes:
 | 3 | **Evo / EvoSwap** | Concentrated liquidity DEX (CLMM) | https://app.evo.market | `evo.market` / `app.evo.market` parked/unreachable as of 2026-12-16; DefiLlama shows ~$0.11 TVL. No docs/repo/package address found; likely inactive. | `missing` |
 | 4 | **LeoEx** | DEX | SupraScan observed `leoex::router` at `0x83e6ebf0e08121734b117daf65677c77185e151114364f7c53bc2366f2c64a12` · https://supratools.app/move-dex/leoex/ | Mainnet package has 9 modules: `LEO`, `ido`, `otc`, `core`, `repo`, `leoex`, `PRELEO`, `leobond`, `leomarket`. Official docs/repo not found yet; uses wrapped tokens and constant-product pools (per SupraTools). | `missing` |
 | 5 | **SupRage** | DEX aggregator + data infrastructure | https://www.suprage.app/docs · https://www.suprage.app/docs/glossary · https://www.suprage.app/docs/data-infrastructure | Frontend bundle exposes no contract addresses; docs describe a multi-DEX aggregator/intelligence terminal. Likely off-chain only; verify before creating a Move folder. | `missing` |
-| 6 | **HypeMarket** | Prediction market | https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs · https://github.com/HypeMarket-Protocol · https://beta.hypemarket.trade | Core `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` (11 modules: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`); helper `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` (2: `boost_vault`, `market_helper`). Bot guide confirms `market` entry/view functions. | `missing` |
+| 6 | **HypeMarket** | Prediction market | https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs · https://hypemarket-protocol.gitbook.io/hypemarket-protocol-docs/developers/bot-trading-guide · https://github.com/HypeMarket-Protocol · https://beta.hypemarket.trade | Present under `hypemarket/`: Core `0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8` (11/11 modules: `market`, `acl_manage`, `fee_handler`, `error_config`, `market_events`, `outcome_token`, `lslmsr_dynamic`, `market_factory`, `outcome_factory`, `alpha_curve_config`, `market_config_manager`); helper `0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151` (2/2: `boost_vault`, `market_helper`). ABI-extracted interfaces; bot guide entry/view signatures cross-checked. | `present` |
 | 7 | **ToonSwap** | AMM DEX + prediction market on **SupraEVM** | https://toonswaps-organization.gitbook.io/toonswap · smart contracts: https://toonswaps-organization.gitbook.io/toonswap/support/smart-contracts · https://toonswap.xyz · https://github.com/ToonswapSupra/toonswap-contracts | Docs show Solidity/EVM contract addresses, not Move; repo `ToonswapSupra/toonswap-contracts`. Keep separate from Move interfaces if added. | `missing` |
 | 8 | **Deri V4** | Options / derivatives (multi-chain) | https://deri.io | Not native Move; multi-chain EVM options. Verify whether a SupraEVM deployment exists before pulling ABIs. | `missing` |
 | 9 | **Citadel Vaults / CommonFund** | Yield vaults + token allocations | https://common.fund/supra-citadel | `citadel_vault` extracted from mainnet ABI at `supra/POEL/mainnet/sources/citadel/citadel_vault.move` (shared `dfmm_framework` `0xda20…f932` package); CommonFund sale platform itself is off-chain. | `present` |

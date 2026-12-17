@@ -105,5 +105,13 @@
     "addresses": {
       "core": "0x34a7ba846d2fbcdb35e36e5c4f6bd3860cb44e615172180ba888fa76584c9439"
     }
+  },
+  {
+    "protocol": "hypemarket",
+    "folder": "hypemarket",
+    "addresses": {
+      "core": "0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8",
+      "helper": "0x60063863e728b3be5c994c3474e08410cc6e8c1ea9cd4bddc07112bd267d6151"
+    }
   }
 ]

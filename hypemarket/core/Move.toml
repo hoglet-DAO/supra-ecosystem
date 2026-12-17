@@ -1,0 +1,11 @@
+[package]
+name = "hypemarket_core"
+version = "1.0.0"
+
+[addresses]
+hypemarket_core = "0xbe08b388cc1a21ba8d8a514c1857369f4908d4b478bb8d66a369bfb9ca5a2da8"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"

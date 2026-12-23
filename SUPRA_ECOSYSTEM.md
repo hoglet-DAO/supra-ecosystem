@@ -30,6 +30,7 @@ extracted in this repo, where to read the docs, and what is still missing.
 | `deri/` | Deri V4 (Supra Move) | 10 mainnet gateway, vault, token, math and state modules (ABI-extracted interfaces) |
 | `dexlyn/` | Dexlyn | Swap, LP coin, CLMM + IntegerMate math, Perpetuals, Products (aggregator, tokenomics, SupraNS, LP staking, veDXLYN voting), Bridge (Hyperlane core + DexlynUSDC) |
 | `evm/toonswap/` | ToonSwap (SupraEVM) | Solidity addresses, source notes and compiled ABIs (`abis/`); outside Move manifest/checker |
+| `evm/supranova/` | SupraNova / HyperNova bridge (EVM side) | Historical upstream Solidity interfaces (`interfaces/upstream/`), documented current ABI (`CURRENT_ABI.md`) and mainnet proxy/implementation addresses (`addresses.json`); outside Move manifest/checker |
 | `hoglet/` | Hoglet (formerly Spikey) | AMM, router, oracle, staking, launcher, NFT wrapper, vault, DAO suite |
 | `hypemarket/` | HypeMarket | Prediction market core + helper packages (all 13 mainnet modules, ABI-extracted interfaces) |
 | `leoex/` | LeoEx | DEX / OTC / IDO / repo / bond / market package (all 9 mainnet modules, ABI-extracted interfaces) |
@@ -46,9 +47,9 @@ extracted in this repo, where to read the docs, and what is still missing.
 |---|---|---|---|---|
 | Supra Oracles (DORA price feeds, pull + push) | `supra/dora/` — Supra L1, Aptos, Sui, Movement M1/M2 | Supra L1 `supra_oracle = 0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` (15 mainnet modules; 15 local) | https://docs.supra.com/oracles/overview · https://docs.supra.com/oracles/data-feeds/push-oracle | `present` (Supra L1 15/15 verified 2026-12-16) |
 | Supra dVRF (verifiable randomness) | `supra/dvrf/` — Supra L1 + Aptos, mainnet/testnet | Supra L1 `supra_addr = 0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` (5 mainnet modules; 5 local) | https://docs.supra.com/dvrf/overview | `present` (Supra L1 5/5 verified 2026-12-16) |
-| PoEL / iAssets / DFMM (Proof of Efficient Liquidity) | `supra/POEL/` — mainnet + testnet; mainnet modules include `sources/supranova/` (bridge), `sources/citadel/` (`citadel_vault`), `sources/common/`, `sources/governance/`, and deps `hypernova_core`, `access_control`, `supra_oracle` | Mainnet `dfmm_framework = 0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` (26 modules incl. POEL, SupraNova bridge, Citadel; 26 local) | https://docs.supra.com/proof-of-efficient-liquidity-poel/overview · https://github.com/Entropy-Foundation/IntraLayer | `present` (26/26 verified 2026-12-16; `evm_hypernova_adapter` confirmed on mainnet) |
+| PoEL / iAssets / DFMM (Proof of Efficient Liquidity) | `supra/POEL/` — mainnet + testnet; mainnet modules include `sources/supranova/` (bridge), `sources/citadel/` (`citadel_vault`), `sources/common/`, `sources/governance/`, and sibling packages `supra/hypernova`, `supra/access_control`, `supra/oracle` | Mainnet `dfmm_framework = 0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` (26 modules incl. POEL, SupraNova bridge, Citadel; 20 local + 6 from git deps) | https://docs.supra.com/proof-of-efficient-liquidity-poel/overview · https://github.com/Entropy-Foundation/IntraLayer | `present` (20/26 local after dep split 2026-12-22; `evm_hypernova_adapter` confirmed on mainnet) |
 | Supra Automation / AutoFi | `supra/automation/` | `0x1::automation_registry` mainnet (53 exposed functions, 48 structs; reference-only mirror of upstream SupraFramework source) — recorded in manifest `excluded_addresses`, excluded from strict coverage because `0x1` hosts unrelated framework modules | https://docs.supra.com/automation · https://autofi.supra.com | `present` (reference-only upstream mirror, Apache-2.0) |
-| SupraNova Bridge (cross-chain messaging & token bridge) | `supra/POEL/mainnet/sources/supranova/` + `supra/POEL/mainnet/deps/hypernova_core/` (shared `dfmm_framework` `0xda20…f932` package) | Bridge modules (`hypernova_core`, `hypernova_core_from_supra`, `eth_types`, `helpers`, `message_types`, `proof_verifier`, `fee_operator`, `token_bridge_codec`, `token_bridge_service`, `token_vault`, `wrapped_token_deployer`) locally covered | https://docs.supra.com/supranova | `present` (verified in 26/26 POEL address coverage) |
+| SupraNova Bridge (cross-chain messaging & token bridge) | `supra/POEL/mainnet/sources/supranova/` + `supra/hypernova/` (`hypernova_core`, shared `dfmm_framework` `0xda20…f932` package) | Bridge modules (`hypernova_core`, `hypernova_core_from_supra`, `eth_types`, `helpers`, `message_types`, `proof_verifier`, `fee_operator`, `token_bridge_codec`, `token_bridge_service`, `token_vault`, `wrapped_token_deployer`) locally covered | https://docs.supra.com/supranova · EVM side: `evm/supranova/` | `present` (bridge modules locally covered; `hypernova_core` resolved from git; EVM upstream interfaces are historical and the deployed ABI is not public) |
 | SupraEVM / cross-VM transfers | — | Solidity/EVM side; predeployed & system contracts | https://docs.supra.com/network/evm · https://docs.supra.com/network/cross-vm-transfers | `docs/API only` |
 | Supra AI Agents | — | Not an interface package | https://docs.supra.com/ai-agents | `docs/API only` |
 | Supra Containers / microchains | — | Infrastructure; no public Move interface tracked yet | https://supra.com/vertical-integration/ | `docs/API only` |
@@ -91,7 +92,7 @@ local modules not present on chain (do not delete; document as legacy/deprecated
 |---|---|---:|---:|---|---|
 | `supra/dora` | `dora` `0xe3948c9e3a24c51c4006ef2acc44606055117d021158f320062df099c4a94150` | 15 | 15 | — | — |
 | `supra/dvrf` | `dvrf` `0x9672d46410f540b47d7e1f732640c776fa91ea1b909f871b9b2b7527b0ea90ae` | 5 | 5 | — | — |
-| `supra/POEL` | `poel` `0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` | 26 | 26 | — | — |
+| `supra/POEL` | `poel` `0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932` | 26 | 20 | 6 (git deps) | — |
 | `atmos` | `aggregator` `0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` | 5 | 5 | — | — |
 | `atmos` | `swap_launchpad` `0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` | 16 | 16 | — | — |
 | `dexlyn` | `clmm` `0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` | 29 | 29 | — | — |
@@ -187,14 +188,18 @@ Audit notes:
   Apache-2.0), and `supra/automation/` is a reference-only mirror of that upstream
   file (kept for browsing; address recorded under `excluded_addresses` in
   `scripts/protocol_addresses.json`).
-- **POEL dependencies fixed**: `supra/POEL/mainnet/deps/hypernova_core` and
-  `deps/access_control` `Move.toml` named addresses now point to the shared
-  `0xda20…f932` package (previously placeholder `_`), so `rbac`,
-  `hypernova_core`, `eth_types`, `helpers`, `message_types`, and
-  `proof_verifier` are counted at `0xda20…f932`. The remaining 11 formerly
-  missing modules are interface-extracted from mainnet ABI under
-  `sources/supranova/`, `sources/citadel/`, `sources/common/`, and
-  `sources/governance/`. `evm_hypernova_adapter` is confirmed present on mainnet.
+- **POEL dependencies moved out of `deps/`**: `hypernova_core`,
+  `access_control` and `supra_oracle` now live as sibling packages in
+  `supra/hypernova/`, `supra/access_control/` and `supra/oracle/`, and both
+  network `Move.toml` files consume them from this repo's GitHub URL
+  (`hoglet-DAO/supra-ecosystem`, with `subdir` and `rev = "main"`). The vendored
+  `deps/` copies were removed. Six modules (`eth_types`, `helpers`,
+  `hypernova_core`, `message_types`, `proof_verifier`, `rbac`) are therefore no
+  longer counted by the local POEL audit: POEL coverage is 20/26 until the
+  checker resolves git dependencies. The other 20 modules are
+  interface-extracted from mainnet ABI under `sources/supranova/`,
+  `sources/citadel/`, `sources/common/`, and `sources/governance/`.
+  `evm_hypernova_adapter` is confirmed present on mainnet.
 - **Dexlyn completed** (task 6): `clmm_router`, `position_nft`,
   `full_math_u64`, and `full_math_u128` are all present on mainnet (no extra
   local modules; earlier note was stale). Added the 9 missing CLMM modules
@@ -278,7 +283,7 @@ or **no public contracts found**. No empty protocol folders were created.
 | **AI Garden** | Has Move contracts — `aigarden/` | Litepaper (updated 2026-09-19) confirms all launched collections run on Supra Move VM. Frontend bundle maps 10 mainnet package addresses (each one module: 7 collection mints, 2 `PaidFeaturesMint` deployments, `DPFEMarketplace`); 10/10 verified and ABI-extracted. No public Move source repo found; backend `/api/*` only. |
 | **Deri V4** | Has Move contracts on Supra — `deri/` (EVM on other chains) | Supra deployment is Move, not EVM: repo `deri-protocol/deriprotocol-v4-supra` (`feat/coin-wrapper`, commit `125ba916…`, no license file) + DefiLlama Supra adapter's `0x83e22cb3…b05f87::vault::st_total_amount`. Mainnet package has 10/10 modules matching repo names; ABI-extracted. Its EVM addresses on other chains are documented separately at docs.deri.io. |
 | **SupraNS** | Has Move contracts — `dexlyn/products/supra_names*` | Covered in Task 6 as a Dexlyn product: `supra_names = 0x944f432f…d776c2f1` (5/5 non-test; `v2_1_test_utils` filtered) and `supra_names_router = 0x41aa7e05…6ea920` (1/1). No top-level `suprans/` folder. |
-| **Citadel Vaults / CommonFund** | Citadel has Move contracts — `supra/POEL/`; CommonFund off-chain only | `citadel_vault` lives inside `dfmm_framework` at `0xda20f7d0…146f932` and is covered by the 26/26 POEL address coverage. CommonFund's sale platform is off-chain (https://common.fund/supra-citadel). |
+| **Citadel Vaults / CommonFund** | Citadel has Move contracts — `supra/POEL/`; CommonFund off-chain only | `citadel_vault` lives inside `dfmm_framework` at `0xda20f7d0…146f932` and is covered by the POEL address audit. CommonFund's sale platform is off-chain (https://common.fund/supra-citadel). |
 | **ToonSwap** | EVM only — `evm/toonswap/` | Solidity contracts on SupraEVM; docs list 8 addresses and MetaMask/SupraEVM instructions. Repo `ToonswapSupra/toonswap-contracts` ships sources only; `evm/toonswap/abis/` holds ABIs compiled from those sources with solc 0.6.12. Not in Move manifest/checker. |
 | **SupRage** | API / off-chain only | Docs (`https://doc.suprage.app`) describe a Market Intelligence Terminal; Transparency page states there is no smart contract, swap fee is applied through Atmos aggregator (`0xc5466d85…bd77d9`) and subscription is a plain native SUPRA transfer (`0xd163499f…0e69f1`). Frontend bundle has no Move package. |
 | **Pump It** | Inactive / shut down — no public Move interface found | Team announced shutdown effective 20 Feb 2026; `pumpit.pro` / `pumpit.fun` now serve a GoDaddy parked lander; no docs, repo or public launchpad package address found. |

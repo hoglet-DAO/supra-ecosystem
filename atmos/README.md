@@ -41,3 +41,27 @@ python3 scripts/check_interface_coverage.py --json | jq '.atmos'
 
 Expected: `missing: []` and `extra: []` for both addresses (5/5 and 16/16
 modules).
+
+## Testnet
+
+Interfaces extracted in `atmos/testnet/` (`Move.toml` with named address
+`atmos`) from the verified testnet package (2026-12-22):
+`0x1dea3f2de13090f2c46a22bedb9cc06f5c2487b583039851ffe8012b0fff246c`
+(28 modules). Unlike mainnet, testnet publishes everything in one combined
+package: aggregator, swap, profiles, gamefi, locker, fee sharing and controller
+modules.
+
+- 14 of the 21 mainnet modules are present; 7 are missing, including
+  `atmos_multi_send`, `cash_stake_wrapper` and the math helpers
+  (`fixed_point64`, `log_exp_math`, `math_helper`, `stable_math`,
+  `weighted_math`).
+- 6 shared modules have a different ABI: `atmos_agg_swap`, `atmos_pump`,
+  `liquidity_pool`, `lp_factory`, `poel_reward_manager`, `reward_accumulator`.
+- 14 modules exist only on testnet: `acl_controller`, `atmos_controller`,
+  `atmos_gamefi`, `coin_wrapper`, `events`, `fee_collector`, `fee_sharing`,
+  `locker`, `profile_utils`, `resource_account_cont`, `resource_account_locker`,
+  `resource_account_profile`, `resource_account_wrapper`,
+  `signature_validation`.
+
+The testnet address is not in the coverage manifest because
+`scripts/check_interface_coverage.py` queries the mainnet RPC only.

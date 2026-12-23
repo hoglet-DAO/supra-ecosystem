@@ -21,9 +21,7 @@ Logical group of modules placed in the separate subdirectories. The same approac
 ```
 dfmm_framework/
 │   ├── Move.toml
-│   ├── deps/                          # local dependencies  (Move modules)
-│   │   ├── hypernova_core             
-│   │   ├── supra_oracle               
+│   ├── # deps: sibling packages supra/hypernova, supra/access_control, supra/oracle
 │   ├── sources/                       # Core Move modules
 |   |   ├── config
 │   │   |   ├── config.move                # Parameters, admin/owner controls

@@ -8,7 +8,7 @@ on 2026-12-16.
 
 | Product | Move.toml package / label | Mainnet address | Modules (coverage) | Local path |
 |---|---|---|---|---|
-| CLMM + IntegerMate | `DexlynClmm`, `IntegerMate` (`dexlyn_clmm`, `integer_mate`) | `0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` | 29/29 (`29` on-chain, `29` local) | `clmm/DexlynClmm/`, `clmm/IntegerMate/` |
+| CLMM + IntegerMate | `DexlynClmm`, `IntegerMate` (`dexlyn_clmm`, `integer_mate`) | `0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` | 29/29 (`29` on-chain, `29` local) | `clmm/DexlynClmm/mainnet/`, `clmm/DexlynClmm/testnet/`, `clmm/IntegerMate/` |
 | Swap (v1 AMM) | `dexlyn_swap` | `0x0dc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8` | 12/12 | `swap/` |
 | Swap LP coin | `dexlyn_swap_lp` | `0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` | 1/1 | `swap/dexlyn_swap_lp/` |
 | Perpetuals | `dexlyn` | `0x215f242bec12c3d66b469668bc48b71e87fc1c7fd8e1764ac773423f0e2ba18b` | 24/24 non-test; on-chain `test_trading` is also declared locally but filtered by the checker's test-name heuristic (25 files) | `perps/` |
@@ -24,6 +24,23 @@ on 2026-12-16.
 Manifest entries are in `scripts/protocol_addresses.json` under protocol `dexlyn`.
 `dexlyn/swap/Move.toml` now uses the canonical 64-hex Swap address
 (`0x0dc6…`, previously stored without the leading zero).
+
+### CLMM mainnet and testnet packages
+
+`clmm/DexlynClmm/` is split by network so each package imports and deploys with
+its own address:
+
+- `mainnet/Move.toml` → `0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502`
+- `testnet/Move.toml` → `0x48516d04d942d36299e6fb018865f0ac4b1ca37e2a1518ca367c7960c4b30985`
+
+Both addresses expose the same 29 module names (20 CLMM + 9 IntegerMate).
+27 modules have an identical ABI; testnet additionally exposes
+`pool::collect_protocol_fee_by_collector`, `pool::destructure_pool_protocol_fees`,
+`pool::get_protocol_fees`, `pool::ProtocolFeesView` and
+`clmm_router::collect_protocol_fees_by_collector`. The testnet package is not in
+the coverage manifest because `scripts/check_interface_coverage.py` queries the
+mainnet RPC only. The 9 `integer_mate::*` modules are also published at the
+testnet address; `clmm/IntegerMate/` keeps the mainnet address.
 
 ## SupraNS and Dexlyn
 

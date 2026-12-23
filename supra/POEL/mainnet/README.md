@@ -21,9 +21,7 @@ Logical group of modules placed in the separate subdirectories. The same approac
 ```
 dfmm_framework/
 │   ├── Move.toml
-│   ├── deps/                          # local dependencies  (Move modules)
-│   │   ├── hypernova_core             
-│   │   ├── supra_oracle               
+│   ├── # deps: sibling packages supra/hypernova, supra/access_control, supra/oracle
 │   ├── sources/                       # Core Move modules
 |   |   ├── config
 │   │   |   ├── config.move                # Parameters, admin/owner controls
@@ -120,10 +118,11 @@ governance/helper modules (26 mainnet modules total).
 
 - **Upstream IntraLayer sources (BUSL-1.1, see `LICENSE.TXT`):** `config`, `asset_config`,
   `asset_pool`, `asset_router`, `asset_util`, `poel`, `iAsset`, `evm_hypernova_adapter`,
-  `redeem_router` under `sources/` (unchanged), plus the local dependencies under
-  `deps/hypernova_core/` and `deps/access_control/`. Their `Move.toml` named addresses now
-  point at `0xda20…f932` so their six modules (`eth_types`, `helpers`, `hypernova_core`,
-  `message_types`, `proof_verifier`, `rbac`) are counted at the shared mainnet address.
+  `redeem_router` under `sources/` (unchanged), plus the sibling packages
+  `supra/hypernova/` and `supra/access_control/` (consumed via this repo's
+  GitHub URL with `subdir`). Their six modules (`eth_types`, `helpers`,
+  `hypernova_core`, `message_types`, `proof_verifier`, `rbac`) are not counted
+  by the local POEL audit, so its coverage is 20/26.
   Note: mainnet ABI also exposes the `public(friend)` function
   `message_types::decode_at_index(&vector<u8>, u64): ExtractedLog`, which is not present in
   the published upstream `master` source; all public/entry/view functions match.
@@ -136,5 +135,6 @@ governance/helper modules (26 mainnet modules total).
   - `sources/governance/` — `simple_voting`, `vesting_with_drip`.
 - **`evm_hypernova_adapter`:** confirmed present on Supra mainnet at `0xda20…f932`
   (mainnet-checked; retained here from upstream, not a legacy-only module).
-- **Coverage:** 26/26 mainnet modules present; `python3 scripts/check_interface_coverage.py`
-  reports 0 missing and 0 extra for `0xda20…f932`.
+- **Coverage:** 20/26 mainnet modules present locally (the other 6 come from git
+  deps); `python3 scripts/check_interface_coverage.py` reports 6 missing and 0
+  extra for `0xda20…f932`.

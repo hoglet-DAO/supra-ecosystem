@@ -17,11 +17,18 @@ git = "https://github.com/Entropy-Foundation/aptos-core.git"
 rev = "dev"
 subdir = "aptos-move/framework/supra-framework"
 
+# Sibling packages in this repo; pin `rev` to a commit once this layout is pushed.
 [dependencies.core]
-local = "deps/supra_oracle"
+git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
+rev = "main"
+subdir = "supra/oracle"
 
 [dependencies.hypernova_core]
-local = "deps/hypernova_core"
+git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
+rev = "main"
+subdir = "supra/hypernova"
 
 [dependencies.access_control]
-local = "deps/access_control"
+git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
+rev = "main"
+subdir = "supra/access_control"

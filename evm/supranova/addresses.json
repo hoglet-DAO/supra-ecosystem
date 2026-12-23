@@ -1,0 +1,54 @@
+{
+  "protocol": "SupraNova (HyperNova bridge)",
+  "chain": "Ethereum mainnet (chain ID 1) <-> SupraMVM mainnet (chain ID 8)",
+  "contract_type": "Solidity (EVM side)",
+  "docs": "https://docs.supra.com/supranova",
+  "upstream_repo": "https://github.com/Entropy-Foundation/supranova-contracts",
+  "upstream_commit": "8955c7a",
+  "upstream_status": "outdated: upstream README says these are not the latest SupraNova contracts",
+  "abi_status": "No complete public ABI: contracts are not verified on Etherscan (2026-12-22); see CURRENT_ABI.md",
+  "ethereum_mainnet": {
+    "chain_id": 1,
+    "contracts": [
+      {
+        "name": "TokenBridge",
+        "proxy": "0x4ef3DE5d92C9d5D49205C3Ee16F84A1F538e70f5",
+        "implementation": "0x3f3601E6C02e78D6FfE763ad0a983cae68471Fa5",
+        "implementation_slot_read": "2026-12-22"
+      },
+      {
+        "name": "Hypernova",
+        "proxy": "0x96AbCABA0236eCC166c8aDf2b5797ad3D32f5367",
+        "implementation": "0x63930b53874810ab533ef8c431902a41dd7b6b30",
+        "implementation_slot_read": "2026-12-22"
+      },
+      {
+        "name": "TokenVault",
+        "proxy": "0x4A4B47c6296b20790daF30B529469a46d48C51Ad",
+        "implementation": "0x700cedab2f5948fadd57d313aa7e87779a1f31a6",
+        "implementation_slot_read": "2026-12-22"
+      },
+      {
+        "name": "FeeOperator",
+        "proxy": "0x017bE40790A232651Af8C5ac08439280d412EeE2",
+        "implementation": "0xfa2f3c4d72b7aca36909905bfa56cd17cc74745c",
+        "implementation_slot_read": "2026-12-22"
+      },
+      {
+        "name": "WrappedTokenFactory",
+        "proxy": "0x1108470109E12345626B29be71751a1c9F7e12b0"
+      },
+      {
+        "name": "WrappedToken",
+        "implementation": "0x09f04De95D91a797Db47bE8764Eb66488FD7F783"
+      }
+    ]
+  },
+  "other_networks": "Sepolia (11155111) <-> SupraMVM Testnet (6), SupraMVM Devnet (50) <-> SupraEVM Devnet (535600); addresses are listed at https://docs.supra.com/supranova/reference/contract-addresses and were not copied here",
+  "move_side": {
+    "folder": "supra/POEL/mainnet",
+    "package": "dfmm_framework",
+    "address": "0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932",
+    "note": "Single source of truth for the SupraMVM side; do not duplicate here"
+  }
+}

@@ -1,5 +1,5 @@
 [package]
-name = "AtmosTestnet"
+name = "AtmosTestnetCommon"
 version = "1.0.0"
 authors = ["atmosprotocol"]
 

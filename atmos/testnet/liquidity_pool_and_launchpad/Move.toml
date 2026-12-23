@@ -1,0 +1,12 @@
+[package]
+name = "AtmosTestnetLaunchpad"
+version = "1.0.0"
+authors = ["atmosprotocol"]
+
+[addresses]
+atmos = "0x1dea3f2de13090f2c46a22bedb9cc06f5c2487b583039851ffe8012b0fff246c"
+
+[dependencies.SupraFramework]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'

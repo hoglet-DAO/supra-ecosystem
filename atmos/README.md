@@ -44,12 +44,12 @@ modules).
 
 ## Testnet
 
-Interfaces extracted in `atmos/testnet/` (`Move.toml` with named address
-`atmos`) from the verified testnet package (2026-12-22):
-`0x1dea3f2de13090f2c46a22bedb9cc06f5c2487b583039851ffe8012b0fff246c`
-(28 modules). Unlike mainnet, testnet publishes everything in one combined
-package: aggregator, swap, profiles, gamefi, locker, fee sharing and controller
-modules.
+Interfaces extracted in `atmos/testnet/` from the verified testnet package
+(2026-12-22): `0x1dea3f2de13090f2c46a22bedb9cc06f5c2487b583039851ffe8012b0fff246c`
+(28 modules). On-chain everything is one package, but the interfaces are grouped
+into three local packages that all bind `atmos` to that address:
+`aggregator/` (3), `liquidity_pool_and_launchpad/` (11) and `common/` (14:
+profiles, gamefi, locker, fee sharing and controller modules).
 
 - 14 of the 21 mainnet modules are present; 7 are missing, including
   `atmos_multi_send`, `cash_stake_wrapper` and the math helpers

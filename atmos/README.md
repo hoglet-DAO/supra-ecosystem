@@ -7,8 +7,8 @@ pool + launchpad packages on Supra mainnet.
 
 | Folder | Named address | Mainnet package | Modules |
 |---|---|---|---|
-| `aggregator/` | `atmos_aggregator` | `0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` (Aggregator) | 5: `atmos_agg_swap`, `atmos_multi_send`, `atmos_swap_aggregator`, `cash_stake_wrapper`, `resource_account_agg` |
-| `liquidity_pool_and_launchpad/` | `atmos_swap` | `0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` (Swap / Launchpad) | 16: `atmos_entry`, `atmos_entry_coin`, `atmos_pump`, `coin_utils`, `dispatchable_fa_store`, `fixed_point64`, `liquidity_pool`, `log_exp_math`, `lp_factory`, `math_helper`, `poel_reward_manager`, `resource_account`, `resource_account_poel`, `reward_accumulator`, `stable_math`, `weighted_math` |
+| `mainnet/aggregator/` | `atmos_aggregator` | `0x35be72e2c5b6b2bb8661127fb5bb242d65f3dc83f2c750adb750fd8cb6dfd4a8` (Aggregator) | 5: `atmos_agg_swap`, `atmos_multi_send`, `atmos_swap_aggregator`, `cash_stake_wrapper`, `resource_account_agg` |
+| `mainnet/liquidity_pool_and_launchpad/` | `atmos_swap` | `0xa4a4a31116e114bf3c4f4728914e6b43db73279a4421b0768993e07248fe2234` (Swap / Launchpad) | 16: `atmos_entry`, `atmos_entry_coin`, `atmos_pump`, `coin_utils`, `dispatchable_fa_store`, `fixed_point64`, `liquidity_pool`, `log_exp_math`, `lp_factory`, `math_helper`, `poel_reward_manager`, `resource_account`, `resource_account_poel`, `reward_accumulator`, `stable_math`, `weighted_math` |
 
 ## Sources
 

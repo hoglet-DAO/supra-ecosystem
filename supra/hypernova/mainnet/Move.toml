@@ -4,7 +4,7 @@ version = "1.0.0"
 authors = []
 
 [addresses]
-hypernova_core = "_"
+hypernova_core = "0xda20f7d0ec813c751926f06004a10bc6ee1eefc96798f6a1aa31447ee146f932"
 
 [dev-addresses]
 hypernova_core = "0xdead"

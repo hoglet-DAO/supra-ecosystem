@@ -21,14 +21,14 @@ subdir = "aptos-move/framework/supra-framework"
 [dependencies.core]
 git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
 rev = "main"
-subdir = "supra/oracle"
+subdir = "supra/oracle/mainnet"
 
 [dependencies.hypernova_core]
 git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
 rev = "main"
-subdir = "supra/hypernova"
+subdir = "supra/hypernova/mainnet"
 
 [dependencies.access_control]
 git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
 rev = "main"
-subdir = "supra/access_control"
+subdir = "supra/access_control/mainnet"

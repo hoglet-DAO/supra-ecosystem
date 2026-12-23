@@ -7,8 +7,8 @@ coverage manifest (`scripts/protocol_addresses.json`) and the coverage checker.
 ## One source of truth per layer
 
 - **SupraMVM (Move):** `supra/POEL/mainnet/` (`sources/supranova/`) and
-  `supra/hypernova/` (`hypernova_core`). Do not copy them here; the upstream
-  public source is older.
+  `supra/hypernova/mainnet/` (`hypernova_core`). Do not copy them here; the
+  upstream public source is older.
 - **EVM (Solidity):** this folder.
 
 ## Status: upstream is outdated

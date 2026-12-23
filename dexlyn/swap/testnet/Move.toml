@@ -1,12 +1,20 @@
 [package]
-name = "DexlynTestnetSwap"
+name = "dexlyn_swap"
 version = "1.0.0"
 authors = ["dexlynlabs"]
 
 [addresses]
 dexlyn_swap = "0x4496a672452b0bf5eff5e1616ebfaf7695e14b02a12ed211dd4f28ac38a5d54c"
 
+[dependencies.DexlynswapLP]
+local = "./dexlyn_swap_lp/"
+
 [dependencies.SupraFramework]
 git = 'https://github.com/Entropy-Foundation/aptos-core.git'
 subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'
+
+[dependencies.AptosTokenObjects]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/aptos-token-objects'
 rev = 'dev'

@@ -1,5 +1,5 @@
 [package]
-name = "DexlynTestnetSupraNames"
+name = "supra_names_interface"
 version = "0.0.0"
 
 [addresses]

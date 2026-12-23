@@ -1,5 +1,5 @@
 [package]
-name = "DexlynTestnetSupraNamesRouter"
+name = "supra_names_router_interface"
 version = "1.0.0"
 authors = ["dexlynlabs"]
 

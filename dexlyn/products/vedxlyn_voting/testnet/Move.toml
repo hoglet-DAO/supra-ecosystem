@@ -1,5 +1,5 @@
 [package]
-name = "DexlynTestnetVeDxlynVoting"
+name = "dexlyn_vedxlyn_voting_interface"
 version = "0.0.0"
 
 [addresses]

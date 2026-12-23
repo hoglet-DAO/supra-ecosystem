@@ -1,5 +1,5 @@
 [package]
-name = "DexlynTestnetLpStaking"
+name = "dexlyn_lp_staking_interface"
 version = "0.0.0"
 
 [addresses]

@@ -1,5 +1,5 @@
 [package]
-name = "DexlynTestnetPerps"
+name = "dexlyn_perp_contracts"
 version = "1.0.0"
 authors = ["dexlynlabs"]
 

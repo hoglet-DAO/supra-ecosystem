@@ -1,5 +1,5 @@
 [package]
-name = "DexlynTestnetBridge"
+name = "dexlyn_bridge_interface"
 version = "0.0.0"
 
 [addresses]

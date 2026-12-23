@@ -1,5 +1,5 @@
 [package]
-name = "DexlynTestnetAggregator"
+name = "dexlyn_aggregator_interface"
 version = "0.0.0"
 
 [addresses]

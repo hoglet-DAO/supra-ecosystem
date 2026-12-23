@@ -1,0 +1,12 @@
+[package]
+name = "DexlynTestnetTokenomics"
+version = "1.0.0"
+authors = ["dexlynlabs"]
+
+[addresses]
+dexlyn_tokenomics = "0xe69f78dfe45eb243153c215cf214557b14424e543b570b25140daed185b0eb7f"
+
+[dependencies.SupraFramework]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'

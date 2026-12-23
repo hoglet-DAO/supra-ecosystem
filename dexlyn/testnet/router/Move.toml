@@ -1,0 +1,12 @@
+[package]
+name = "DexlynTestnetSupraNamesRouter"
+version = "1.0.0"
+authors = ["dexlynlabs"]
+
+[addresses]
+supra_names_router = "0x463e2645a747381d665df01cdd78e6b9b37d8f254655a744188d96f4babac79c"
+
+[dependencies.SupraFramework]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'

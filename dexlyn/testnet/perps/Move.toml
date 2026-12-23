@@ -1,0 +1,12 @@
+[package]
+name = "DexlynTestnetPerps"
+version = "1.0.0"
+authors = ["dexlynlabs"]
+
+[addresses]
+dexlyn = "0x7d9ce413dfde11c1cd75aa46f1b79864f0717dc0b99de086359b51e922fbf03d"
+
+[dependencies.SupraFramework]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'

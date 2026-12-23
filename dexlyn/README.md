@@ -53,6 +53,12 @@ on `rpc-testnet.supra.com` (2026-12-23):
 - Testnet packages are not in the coverage manifest because
   `scripts/check_interface_coverage.py` queries the mainnet RPC only.
 
+In `DexlynClmm/{mainnet,testnet}/Move.toml`, the `IntegerMate` dependency points
+to this repo's `dexlyn/clmm/IntegerMate/{mainnet,testnet}` (`git` + `subdir`), so
+the named address matches the package. The upstream
+`Spikeyfun/Dexlyn_CLMM_Dex` binds `integer_mate` to mainnet and breaks a testnet
+build that imports it.
+
 ## SupraNS and Dexlyn
 
 SupraNS (`https://suprans.id`, `.supra` names) is part of the Dexlyn product

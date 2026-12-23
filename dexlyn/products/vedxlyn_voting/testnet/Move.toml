@@ -1,0 +1,11 @@
+[package]
+name = "DexlynTestnetVeDxlynVoting"
+version = "0.0.0"
+
+[addresses]
+vedxlyn_voting = "_"
+
+[dependencies.SupraFramework]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'

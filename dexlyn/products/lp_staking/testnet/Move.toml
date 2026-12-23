@@ -1,0 +1,11 @@
+[package]
+name = "DexlynTestnetLpStaking"
+version = "0.0.0"
+
+[addresses]
+lp_staking = "_"
+
+[dependencies.SupraFramework]
+git = 'https://github.com/Entropy-Foundation/aptos-core.git'
+subdir = 'aptos-move/framework/supra-framework'
+rev = 'dev'

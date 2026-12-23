@@ -8,43 +8,48 @@ Bridge, and related products) on Supra mainnet and testnet, verified against the
 
 | Product | Move.toml package / label | Mainnet address | Modules (coverage) | Local path |
 |---|---|---|---|---|
-| CLMM + IntegerMate | `DexlynClmm`, `IntegerMate` (`dexlyn_clmm`, `integer_mate`) | `0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` | 29/29 (`29` on-chain, `29` local) | `mainnet/clmm/DexlynClmm/`, `testnet/clmm/DexlynClmm/`, `mainnet/clmm/IntegerMate/`, `testnet/clmm/IntegerMate/` |
-| Swap (v1 AMM) | `dexlyn_swap` | `0x0dc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8` | 12/12 | `mainnet/swap/` |
-| Swap LP coin | `dexlyn_swap_lp` | `0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` | 1/1 | `mainnet/swap/dexlyn_swap_lp/` |
-| Perpetuals | `dexlyn` | `0x215f242bec12c3d66b469668bc48b71e87fc1c7fd8e1764ac773423f0e2ba18b` | 24/24 non-test; on-chain `test_trading` is also declared locally but filtered by the checker's test-name heuristic (25 files) | `mainnet/perps/` |
-| Aggregator / Universal Router | `dexlyn_aggregator` | `0x0e2401cf34b8af8881c2ad64c431a273bf0399bb54922f7adbf30f9ca8ef5bd7` | 6/6 | `mainnet/products/aggregator/` |
-| Tokenomics / veDXLYN / gauges | `dexlyn_tokenomics` | `0xc7ce2262e340a8677529d509975f89305a71b03010c8865f8fc2d26c73b077f4` | 17/17 | `mainnet/products/tokenomics/` |
-| SupraNS core (v2.1 domains/config) | `supra_names` | `0x944f432f645bc38929c1995a71ac02366bd86af8c6f75ab378efc147d776c2f1` | 5/5 non-test; `v2_1_test_utils` is also declared locally but filtered by the checker (6 files) | `mainnet/products/supra_names/` |
-| SupraNS router | `supra_names_router` | `0x41aa7e05da1d6f014a59247d06c1832fc4437964b8d21e1f8df7a464f06ea920` | 1/1 (`router`) | `mainnet/products/supra_names_router/` |
-| LP staking | `lp_staking` | `0xf4cf86556f77895cb364845b8d439b32c1ae2dda87ada2ab64553949f232246f` | 1/1 | `mainnet/products/lp_staking/` |
-| veDXLYN voting | `vedxlyn_voting` | `0xa3c60b7998220c4de4dc0871cf9935efdb5b4748ff38a3ae055018f26791df68` | 1/1 | `mainnet/products/vedxlyn_voting/` |
-| Bridge core (Hyperlane fork) | `dexlyn_bridge_core` | `0x3bedc37a136971b4f2517ce51abea93a68bff9220d076d54f1f20a5d57c8344c` | 12/12 | `mainnet/bridge/` |
-| Bridge synthetic token (`hyper_coin`, `DexlynUSDC`) | `dexlyn_bridge` | `0x8f7d16ade319b0fce368ca6cdb98589c4527ce7f5b51e544a9e68e719934458b` | 1/1 | `mainnet/bridge/` |
+| CLMM + IntegerMate | `DexlynClmm`, `IntegerMate` (`dexlyn_clmm`, `integer_mate`) | `0xc3a610069fa7545cf14e266e849954bf385aca957bb489b1dc069a4baa29b502` | 29/29 (`29` on-chain, `29` local) | `clmm/DexlynClmm/mainnet/`, `clmm/IntegerMate/mainnet/` |
+| Swap (v1 AMM) | `dexlyn_swap` | `0x0dc694898dff98a1b0447e0992d0413e123ea80da1021d464a4fbaf0265870d8` | 12/12 | `swap/mainnet/` |
+| Swap LP coin | `dexlyn_swap_lp` | `0x22a28a1b5264935d4778d542b1e84bca8879cf78f6183e1a9429b56a40a1a7c4` | 1/1 | `swap/mainnet/dexlyn_swap_lp/` |
+| Perpetuals | `dexlyn` | `0x215f242bec12c3d66b469668bc48b71e87fc1c7fd8e1764ac773423f0e2ba18b` | 24/24 non-test; on-chain `test_trading` is also declared locally but filtered by the checker's test-name heuristic (25 files) | `perps/mainnet/` |
+| Aggregator / Universal Router | `dexlyn_aggregator` | `0x0e2401cf34b8af8881c2ad64c431a273bf0399bb54922f7adbf30f9ca8ef5bd7` | 6/6 | `products/aggregator/mainnet/` |
+| Tokenomics / veDXLYN / gauges | `dexlyn_tokenomics` | `0xc7ce2262e340a8677529d509975f89305a71b03010c8865f8fc2d26c73b077f4` | 17/17 | `products/tokenomics/mainnet/` |
+| SupraNS core (v2.1 domains/config) | `supra_names` | `0x944f432f645bc38929c1995a71ac02366bd86af8c6f75ab378efc147d776c2f1` | 5/5 non-test; `v2_1_test_utils` is also declared locally but filtered by the checker (6 files) | `products/supra_names/mainnet/` |
+| SupraNS router | `supra_names_router` | `0x41aa7e05da1d6f014a59247d06c1832fc4437964b8d21e1f8df7a464f06ea920` | 1/1 (`router`) | `products/supra_names_router/mainnet/` |
+| LP staking | `lp_staking` | `0xf4cf86556f77895cb364845b8d439b32c1ae2dda87ada2ab64553949f232246f` | 1/1 | `products/lp_staking/mainnet/` |
+| veDXLYN voting | `vedxlyn_voting` | `0xa3c60b7998220c4de4dc0871cf9935efdb5b4748ff38a3ae055018f26791df68` | 1/1 | `products/vedxlyn_voting/mainnet/` |
+| Bridge core (Hyperlane fork) | `dexlyn_bridge_core` | `0x3bedc37a136971b4f2517ce51abea93a68bff9220d076d54f1f20a5d57c8344c` | 12/12 | `bridge/mainnet/` |
+| Bridge synthetic token (`hyper_coin`, `DexlynUSDC`) | `dexlyn_bridge` | `0x8f7d16ade319b0fce368ca6cdb98589c4527ce7f5b51e544a9e68e719934458b` | 1/1 | `bridge/mainnet/` |
 
 Manifest entries are in `scripts/protocol_addresses.json` under protocol `dexlyn`.
-`dexlyn/mainnet/swap/Move.toml` now uses the canonical 64-hex Swap address
+`dexlyn/swap/mainnet/Move.toml` uses the canonical 64-hex Swap address
 (`0x0dc6…`, previously stored without the leading zero).
 
-### Testnet packages
+## Testnet package addresses
 
-Testnet does not mirror mainnet: several products are published together in one
-package, so the folders are per address, not per product. Verified on
-`rpc-testnet.supra.com` (2026-12-23):
+Every product folder keeps a `mainnet/` and a `testnet/` side, so switching a
+dependency from one network to the other is a path change. Where a testnet
+package is not public, `testnet/Move.toml` keeps `"_"` for you to fill. Verified
+on `rpc-testnet.supra.com` (2026-12-23):
 
-| Testnet package | Address | Modules | Local path |
+| Product | Testnet address | Modules | Local path |
 |---|---|---|---|
-| CLMM + IntegerMate + PriceFetch | `0x48516d04…30985` | 29 | `testnet/clmm/DexlynClmm/`, `testnet/clmm/IntegerMate/` |
-| DEX combined (swap v1 + CLMM + IntegerMate + …) | `0x4496a672…5d54c` | 38 | `testnet/dex/` |
-| Swap LP coin | `0xf4c4a507…8a46e` | 1 (`lp_coin`) | `testnet/swap_lp/` |
-| Perpetuals | `0x7d9ce413…bf03d` | 26 | `testnet/perps/` |
-| Tokenomics | `0xe69f78df…b0eb7f` | 14 | `testnet/tokenomics/` |
-| SupraNS router | `0x463e2645…ac79c` | 1 (`router`) | `testnet/router/` |
-| Aggregator | `0x0e2401cf…f5bd7` (same as mainnet) | 5/6 (missing `cash_stake_wrapper`) | `mainnet/products/aggregator/` |
+| CLMM + IntegerMate + PriceFetch | `0x48516d04…30985` | 29 | `clmm/DexlynClmm/testnet/`, `clmm/IntegerMate/testnet/` |
+| Swap / combined DEX (swap v1 + CLMM + IntegerMate + …) | `0x4496a672…5d54c` | 38 | `swap/testnet/` |
+| Swap LP coin | `0xf4c4a507…8a46e` | 1 (`lp_coin`) | `swap/testnet/dexlyn_swap_lp/` |
+| Perpetuals | `0x7d9ce413…bf03d` | 26 | `perps/testnet/` |
+| Tokenomics | `0xe69f78df…b0eb7f` | 14 | `products/tokenomics/testnet/` |
+| SupraNS router | `0x463e2645…ac79c` | 1 (`router`) | `products/supra_names_router/testnet/` |
+| Aggregator | `_` (mainnet address `0x0e24…f5bd7` has 5/6 testnet modules) | — | `products/aggregator/testnet/` |
+| SupraNS core | `_` (not found) | — | `products/supra_names/testnet/` |
+| LP staking | `_` (not found) | — | `products/lp_staking/testnet/` |
+| veDXLYN voting | `_` (not found) | — | `products/vedxlyn_voting/testnet/` |
+| Bridge core | `_` (not found) | — | `bridge/testnet/` |
 
-- `testnet/clmm` is the only 1:1 package: 27/29 modules match the mainnet ABI;
+- `clmm/*/testnet` is the only 1:1 package: 27/29 modules match the mainnet ABI;
   `pool` and `clmm_router` add protocol-fee collector functions.
-- `testnet/dex` re-declares modules that also exist in `testnet/clmm` (they are
-  different deployments), so the same module can appear in two testnet packages.
+- `swap/testnet` re-declares modules that also exist in `clmm/*/testnet`
+  (different deployments), so the same module can appear in two testnet packages.
 - Testnet packages are not in the coverage manifest because
   `scripts/check_interface_coverage.py` queries the mainnet RPC only.
 

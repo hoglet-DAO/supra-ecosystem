@@ -23,6 +23,6 @@ subdir = 'aptos-move/framework/aptos-token'
 rev = 'dev'
 
 [dependencies.IntegerMate]
-git = "https://github.com/Spikeyfun/Dexlyn_CLMM_Dex.git"
-rev = "master"
-subdir = "IntegerMate"
+git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
+rev = "main"
+subdir = "dexlyn/clmm/IntegerMate/mainnet"

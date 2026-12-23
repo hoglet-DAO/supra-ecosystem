@@ -5,6 +5,8 @@ authors = ["atmosprotocol"]
 
 [addresses]
 atmos = "0x1dea3f2de13090f2c46a22bedb9cc06f5c2487b583039851ffe8012b0fff246c"
+# External Atmos deployment referenced by reward_accumulator; declared locally to compile.
+fixed_point64 = "0x89df73212d2a1fba8a3e12a8f2c554937d025687ba90eb4b3fa2deb3a85a7b58"
 
 [dependencies.SupraFramework]
 git = 'https://github.com/Entropy-Foundation/aptos-core.git'

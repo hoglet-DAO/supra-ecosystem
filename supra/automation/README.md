@@ -17,3 +17,5 @@
   under `excluded_addresses` because `0x1` also hosts unrelated Supra Framework modules, so it is
   not part of the per-address strict coverage audit.
 - Docs: https://docs.supra.com/automation · https://autofi.supra.com
+
+> This package is a reference-only mirror of `0x1::automation_registry`; it does not compile standalone because the Supra framework already defines that module.

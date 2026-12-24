@@ -1,0 +1,16 @@
+[package]
+name = "aigarden_yomikai_relics_mint"
+version = "1.0.0"
+
+[addresses]
+yomikai_relics_mint = "0x185748fca8e878ad8ec221ad07519c6941261c89ed601706e308ec0fd4d65503"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"

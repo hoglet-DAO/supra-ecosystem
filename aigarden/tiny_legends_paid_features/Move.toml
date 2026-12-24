@@ -1,0 +1,16 @@
+[package]
+name = "aigarden_tiny_legends_paid_features"
+version = "1.0.0"
+
+[addresses]
+tiny_legends_paid_features = "0x4dda7f4c66c969a1a10cd515a7837ed4b46623ac1550cb493eebd24e24be7f29"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"

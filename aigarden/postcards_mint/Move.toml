@@ -1,0 +1,16 @@
+[package]
+name = "aigarden_postcards_mint"
+version = "1.0.0"
+
+[addresses]
+postcards_mint = "0x43b5b27e268cbf24116d96f483077a7be9e0b8b674b88c6e16efa50c077b4f55"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"

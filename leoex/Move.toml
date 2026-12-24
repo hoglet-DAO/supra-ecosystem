@@ -11,4 +11,4 @@ rev = "dev"
 subdir = "aptos-move/framework/supra-framework"
 
 [dependencies.AtmosSwap]
-local = "../atmos/liquidity_pool_and_launchpad"
+local = "../atmos/liquidity_pool_and_launchpad/mainnet"

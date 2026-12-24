@@ -1,0 +1,16 @@
+[package]
+name = "aigarden_kaibutsu_paid_features"
+version = "1.0.0"
+
+[addresses]
+kaibutsu_paid_features = "0xff780a232705c6137cb00421ad07a604651d1d49fc0ea7dc2c2c271f65877a5b"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"

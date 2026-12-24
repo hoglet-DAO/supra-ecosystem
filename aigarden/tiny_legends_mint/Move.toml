@@ -1,0 +1,16 @@
+[package]
+name = "aigarden_tiny_legends_mint"
+version = "1.0.0"
+
+[addresses]
+tiny_legends_mint = "0xc13ec4f7b8e31667cb279f07234980bee143da3f3327b300d198fba3fdd105de"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"

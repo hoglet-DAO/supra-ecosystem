@@ -1,0 +1,16 @@
+[package]
+name = "aigarden_dp_fe_marketplace"
+version = "1.0.0"
+
+[addresses]
+dp_fe_marketplace = "0xfb494d5588b67f074e52c4edbd68cf608e6439768675072ba7950058c5941634"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"

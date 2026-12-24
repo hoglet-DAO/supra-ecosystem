@@ -1,0 +1,16 @@
+[package]
+name = "aigarden_dream_protocol_mint"
+version = "1.0.0"
+
+[addresses]
+dream_protocol_mint = "0x6d30bcc06fe94c524236f2870072df07f399253f6628057fc4dd38e8f8d3b5b7"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"

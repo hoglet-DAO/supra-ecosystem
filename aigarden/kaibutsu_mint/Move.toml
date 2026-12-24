@@ -1,0 +1,16 @@
+[package]
+name = "aigarden_kaibutsu_mint"
+version = "1.0.0"
+
+[addresses]
+kaibutsu_mint = "0xc926abc12a95fde7fa115d93988656b00fbc377ad1b185c76b90d1acca8ae0f1"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"

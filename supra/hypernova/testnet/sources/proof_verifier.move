@@ -868,4 +868,49 @@ module hypernova_core::proof_verifier {
         );
     }
 
+
+    /// Interface stub for downstream builds against the upgraded on-chain testnet module.
+    /// The real implementation lives on-chain at 0x3ab1...::proof_verifier; do not deploy this stub.
+    public fun process_data_finality_v2(
+        _account: &signer,
+        _recent_block_slot: u64,
+        _recent_block_proposer_index: u64,
+        _recent_block_parent_root: vector<u8>,
+        _recent_block_state_root: vector<u8>,
+        _recent_block_body_root: vector<u8>,
+        _recent_block_slot_finalized: u64,
+        _recent_block_proposer_index_finalized: u64,
+        _recent_block_parent_root_finalized: vector<u8>,
+        _recent_block_state_root_finalized: vector<u8>,
+        _recent_block_body_root_finalized: vector<u8>,
+        _recent_block_finality_branch: vector<vector<u8>>,
+        _recent_block_sync_committee_bits: vector<bool>,
+        _recent_block_sync_committee_signature: vector<u8>,
+        _recent_block_signature_slot: u64,
+        _is_historical: bool,
+        _block_root_proof: vector<vector<u8>>,
+        _historical_block_root_proof: vector<vector<u8>>,
+        _historical_block_summary_root: vector<u8>,
+        _historical_block_summary_root_proof: vector<vector<u8>>,
+        _historical_block_summary_root_gindex: u64,
+        _slot: u64,
+        _proposer_index: u64,
+        _parent_root: vector<u8>,
+        _state_root: vector<u8>,
+        _body_root: vector<u8>,
+        _tx_index: u64,
+        _execution_block_hash_proof: vector<vector<u8>>,
+        _execution_header_rlp: vector<u8>,
+        _receipt_proof: vector<vector<u8>>,
+        _msg_id: vector<u8>,
+        _source_chain_id: u64,
+        _source_hn_address: address,
+        _destination_chain_id: u64,
+        _destination_hn_address: address,
+        _log_hash: vector<u8>,
+        _log_index: u64,
+        _verification_method_external: u8,
+    ): (ExtractedLog, vector<u8>) {
+        abort 0
+    }
 }

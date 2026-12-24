@@ -1,0 +1,16 @@
+[package]
+name = "aigarden_mamoru_mint"
+version = "1.0.0"
+
+[addresses]
+mamoru_mint = "0x305f1e2e9bb0198465af1ab9a67da7a53072ba6596efb6640fe7096847e1ad28"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"

@@ -1,0 +1,16 @@
+[package]
+name = "aigarden_fractured_echo_mint"
+version = "1.0.0"
+
+[addresses]
+fractured_echo_mint = "0xc0c0ea9b2c001c7807c19ef41017ab1c9974ed5ec494e5e5b18cb14d848ce13b"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.AptosTokenObjects]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/aptos-token-objects"

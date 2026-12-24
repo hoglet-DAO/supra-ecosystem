@@ -20,4 +20,7 @@ git = "https://github.com/Entropy-Foundation/aptos-core.git"
 rev = "dev"
 subdir = "aptos-move/framework/aptos-token"
 
+[dependencies.dao_tokens]
+local = "../dao/dao_tokens"
+
 [dev-dependencies]

@@ -1,0 +1,16 @@
+[package]
+name = "hoglet_intents_xchain_flex"
+version = "1.0.0"
+authors = ["Hoglet DAO"]
+
+[addresses]
+# Mainnet deployment address to be filled in when the package is published.
+hoglet_intents_xchain_flex = "_"
+HOGL = "0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dev-dependencies]

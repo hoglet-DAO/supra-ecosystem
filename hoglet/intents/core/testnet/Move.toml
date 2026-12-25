@@ -1,0 +1,25 @@
+[package]
+name = "hoglet_intents"
+version = "1.0.0"
+authors = ["Hoglet DAO"]
+
+[addresses]
+hoglet_intents = "0xc555f2820d96eec426c4155352711fb9668c7cb8ec68ec053eeb337cb1decb2f"
+HOGL = "0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.hoglet_fa_aggregator]
+git = "https://github.com/hoglet-DAO/hoglet_fa_aggregator.git"
+rev = "main"
+subdir = "testnet"
+
+[dependencies.amm]
+git = "https://github.com/hoglet-DAO/amm_contracts.git"
+rev = "main"
+subdir = "testnet"
+
+[dev-dependencies]

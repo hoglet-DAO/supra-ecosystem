@@ -1,0 +1,26 @@
+[package]
+name = "hoglet_intents_hook"
+version = "1.0.0"
+authors = ["Hoglet DAO"]
+
+[addresses]
+# Fresh package address placeholder; replace on publish.
+hoglet_intents_hook = "_"
+HOGL = "0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.amm]
+git = "https://github.com/hoglet-DAO/amm_contracts.git"
+rev = "main"
+subdir = "mainnet"
+
+[dependencies.hoglet_intents]
+git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
+rev = "main"
+subdir = "hoglet/intents/core/mainnet"
+
+[dev-dependencies]

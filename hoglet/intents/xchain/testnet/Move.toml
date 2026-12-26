@@ -4,8 +4,7 @@ version = "1.0.0"
 authors = ["Hoglet DAO"]
 
 [addresses]
-# Fresh package address placeholder; replace on publish.
-hoglet_intents_xchain = "_"
+hoglet_intents_xchain = "0xe6a91d2cc9176edf0893889b1b5b5e1fde1c2dc78cd85a947b06f0d256f2e20d"
 HOGL = "0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d"
 
 [dependencies.SupraFramework]

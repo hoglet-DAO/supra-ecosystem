@@ -1,0 +1,15 @@
+[package]
+name = "hellotrade"
+version = "1.0.0"
+authors = []
+
+[addresses]
+# Testnet deployment address placeholder; fill when the package is published.
+hellotrade = "_"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dev-dependencies]

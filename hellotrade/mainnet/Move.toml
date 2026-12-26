@@ -1,0 +1,14 @@
+[package]
+name = "hellotrade"
+version = "1.0.0"
+authors = []
+
+[addresses]
+hellotrade = "0x93cc6143f53b3bea6aa8a95691fc7af8a505e22a4c7929f2188c7d21ecb7bb64"
+
+[dependencies.SupraFramework]
+git = "https://github.com/Entropy-Foundation/aptos-core.git"
+rev = "dev"
+subdir = "aptos-move/framework/supra-framework"
+
+[dev-dependencies]

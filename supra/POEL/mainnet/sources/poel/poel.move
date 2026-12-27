@@ -8,7 +8,7 @@ module dfmm_framework::poel {
     use aptos_std::smart_table::{Self, SmartTable};
     use aptos_std::table::{Self, Table};
     use aptos_std::error;
-    use aptos_std::fungible_asset::{Metadata};
+    use aptos_std::fungible_asset::{FungibleStore, Metadata};
     use supra_framework::math64::{
         Self, min, max, mul_div
     };
@@ -90,6 +90,9 @@ module dfmm_framework::poel {
 
     /// Replaced pool has inactive and pending inactive tokens
     const EREPLACED_POOL_HAS_INACTIVE_PENDING_INACTIVE: u64 = 31;
+
+    /// The tracked allocated-reward balance is smaller than the amount being withdrawn
+    const EALLOCATED_REWARD_BALANCE_TOO_LOW: u64 = 33;
 
     /// Seed  for the total liquidity object for easy access
     const POEL_STORAGE_ADDRESS: vector<u8> = b"PoELStorageGlobal";
@@ -1643,6 +1646,13 @@ module dfmm_framework::poel {
         iAsset::update_rewards(user_address, asset);
     }
 
+    /// Settles the rewards accrued by the balance held in `store`. The counterpart of
+    /// `update_rewards` for a balance that is not in its owner's primary store: that form measures a
+    /// primary store only, while a secondary store otherwise settles just when value moves through it.
+    public entry fun update_rewards_for_store(_account: &signer, store: Object<FungibleStore>) {
+        iAsset::update_rewards_for_store(store);
+    }
+
     /// Enable users to claim their accrued rewards
     public entry fun claim_rewards(account: &signer) {
         let user_address = signer::address_of(account);
@@ -1665,8 +1675,26 @@ module dfmm_framework::poel {
         let  withdrawable_rewards = iAsset::withdraw_rewards(user_address);
 
         if (withdrawable_rewards > 0) {
-            // send coins from PoEL vault to user address
-            coin::transfer<SupraCoin>(&get_vault_signer(), user_address, withdrawable_rewards);
+            // The user's claim must be covered by the rewards the protocol has actually allocated.
+            // If it is not, more has been credited to users than was ever distributed and the
+            // subtraction below would underflow - abort with an explicit code rather than an
+            // arithmetic error, and before any coins move.
+            assert!(
+                borrow_global<RewardBudget>(get_storage_address()).allocated_reward_balance >= withdrawable_rewards,
+                error::invalid_state(EALLOCATED_REWARD_BALANCE_TOO_LOW)
+            );
+
+            // Send coins from PoEL vault to user address.
+            //
+            // `supra_account::transfer` rather than `coin::transfer`: the recipient is not always a
+            // user wallet. Rewards earned by a balance held in a secondary fungible store are
+            // accounted to that store's address (see iAsset::reward_account_of), and an object
+            // address has no `Account` resource, so it can neither hold a CoinStore nor call
+            // `coin::register` to create one. Paying such a recipient with `coin::transfer` aborts
+            // with ECOIN_STORE_NOT_PUBLISHED and strands the claim in `withdrawable_rewards` with no
+            // way for the claimant to fix it. `supra_account::transfer` creates and registers the
+            // recipient when needed, which also removes the same trap for fresh resource accounts.
+            supra_account::transfer(&get_vault_signer(), user_address, withdrawable_rewards);
 
             let reward_budget_ref = borrow_global_mut<RewardBudget>(get_storage_address());
             // as rewards are withdrawn from the PoEL vault, update the allocated reward balance state

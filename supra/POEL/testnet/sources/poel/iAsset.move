@@ -117,6 +117,16 @@ module dfmm_framework::iAsset {
     /// Multiplier used in reward calculations
     const REWARDS_MULTIPLIER: u64 = 100000000;
 
+    /// Sentinel marking a user's reward index as "not yet initialized" (u64::MAX).
+    /// 0 must NOT be used as this sentinel: 0 is also the legitimate snapshot value for a
+    /// "genesis" holder - a user whose first reward update for an iAsset happens before the
+    /// asset's first reward distribution, while the asset's global reward_index_asset is
+    /// still 0. Treating such a 0 as "uninitialized" made the whole [0 -> first touch after
+    /// a distribution) reward window permanently unclaimable for genesis holders (issue #198).
+    /// u64::MAX can never collide with a real index: reward_index_asset only grows and the
+    /// addition in update_reward_index aborts on overflow long before reaching u64::MAX.
+    const UNINITIALIZED_REWARD_INDEX: u64 = 18446744073709551615;
+
     /// Default desired score value for asset
     const DEF_DESIRED_SCORE: u64 = 1;
 
@@ -211,7 +221,7 @@ module dfmm_framework::iAsset {
         target_amount : u64,
     }
 
-    ///The AssetEntry struct maintains user-specific metrics for each iAsset, with one entry per asset per user.
+    ///The AssetEntry struct maintains user-specific metrics for each iAsset, with one entry per asset per reward account.
     struct AssetEntry has store, copy, drop {
         /// track RewardIndex specific to the user for each asset
         user_reward_index: u64,
@@ -456,6 +466,22 @@ module dfmm_framework::iAsset {
     public(friend) fun update_rewards(user_address: address, asset: Object<Metadata>) acquires TotalLiquidity, LiquidityProvider {
         let iasset_balance = primary_fungible_store::balance(user_address, asset);
         update_rewards_internal(user_address, iasset_balance, asset);
+    }
+
+    /// Settles the rewards accrued by the balance held in `store`, whichever kind of store it is.
+    ///
+    /// The address form above measures a holder's primary store, so it cannot reach a balance held in
+    /// a secondary store - those settle only when the deposit/withdraw hooks run, i.e. only when value
+    /// moves. This is the equivalent for them: no value moves, and it needs no ownership of the store,
+    /// which matters because a secondary store's rewards belong to whoever can sign for the store
+    /// while the balance can be moved by whoever owns it (see `reward_account_of`). Settling is
+    /// idempotent and cannot change what anyone is owed - the credit is the same whether it is taken
+    /// now or at the next transfer - so it is safe to leave open to any caller.
+    public(friend) fun update_rewards_for_store<T: key>(store: Object<T>) acquires TotalLiquidity, LiquidityProvider {
+        let metadata = fungible_asset::store_metadata(store);
+        let reward_address = reward_account_of(store, metadata);
+        create_iasset_entry(reward_address, metadata);
+        update_rewards_internal(reward_address, fungible_asset::balance(store), metadata);
     }
 
     /// Allows a user to claim their withdrawable rewards
@@ -759,7 +785,9 @@ module dfmm_framework::iAsset {
         // sanity check for verification of added asset entry
         if (!smart_table::contains(&provider_ref.asset_entry, asset)) {
             smart_table::add(&mut provider_ref.asset_entry, asset, AssetEntry {
-                    user_reward_index: 0,
+                    // sentinel, replaced with the real global index (possibly 0 at genesis)
+                    // on the user's first reward update - see update_rewards_internal
+                    user_reward_index: UNINITIALIZED_REWARD_INDEX,
                     preminted_iassets: 0,
                     redeem_requested_iassets: 0,
                     preminting_epoch_number: 0,
@@ -1392,11 +1420,12 @@ module dfmm_framework::iAsset {
         let balance = fungible_asset::balance(store);
 
         assert_not_paused(metadata);
-        let owner_address = object::owner(store);
 
-        create_iasset_entry(owner_address, metadata);
+        let reward_address = reward_account_of(store, metadata);
 
-        update_rewards_internal(owner_address, balance, metadata);
+        create_iasset_entry(reward_address, metadata);
+
+        update_rewards_internal(reward_address, balance, metadata);
 
         fungible_asset::deposit_with_ref(transfer_ref, store, fa);
     }
@@ -1417,11 +1446,28 @@ module dfmm_framework::iAsset {
 
         assert_not_paused(metadata);
 
-        let owner_address = object::owner(store);
+        let reward_address = reward_account_of(store, metadata);
 
-        update_rewards_internal(owner_address, balance, metadata);
+        create_iasset_entry(reward_address, metadata);
+
+        update_rewards_internal(reward_address, balance, metadata);
 
         fungible_asset::withdraw_with_ref(transfer_ref, store, amount)
+    }
+
+    /// The address the rewards of `store` are accounted to: its owner for a primary store, the
+    /// store's own address for any other.
+    fun reward_account_of<T: key>(store: Object<T>, metadata: Object<Metadata>): address {
+        let owner_address = object::owner(store);
+        let store_address = object::object_address(&store);
+        // Re-derived rather than calling primary_fungible_store::primary_store_address: these hooks
+        // run inside a dispatch frame that primary_fungible_store is usually already on top of, and
+        // calling back into it aborts with RUNTIME_DISPATCH_ERROR 4037 (re-entrancy).
+        if (store_address == object::create_user_derived_object_address(owner_address, object::object_address(&metadata))) {
+            owner_address
+        } else {
+            store_address
+        }
     }
 
     /// Freeze an account so it cannot transfer or receive an iasset.
@@ -1544,16 +1590,28 @@ module dfmm_framework::iAsset {
 
     #[view]
     /// Calculates the allocatable rewards for a user and asset based on the current reward index.
+    ///
+    /// This is the holder-address form: the amount is measured on `user_address`'s **primary** store,
+    /// which is the balance the reward checkpoint kept at `user_address` was settled against. A
+    /// balance held in a secondary fungible store is accounted to that store's own address instead
+    /// of to its owner (see `reward_account_of`), so this function reports nothing for it either way
+    /// - the owner has no claim on it, and the store address has no primary store of its own. Query
+    /// those with `get_allocatable_rewards_for_store`.
     public fun get_allocatable_rewards(user_address: address, asset: Object<Metadata>): u64 acquires LiquidityProvider, TotalLiquidity {
         get_allocatable_rewards_impl(user_address, asset, primary_fungible_store::balance(user_address, asset))
     }
 
     #[view]
     /// Calculates the allocatable rewards for a store and asset based on the current reward index.
+    ///
+    /// This is the form to use for a balance that is not in a primary store. The rewards of a
+    /// secondary store are accounted to the store's own address, and only a signer for that store
+    /// object - i.e. the holder of its `ExtendRef` - can claim or withdraw them, regardless of who
+    /// currently owns the object (see `reward_account_of`). For a primary store the result is the
+    /// same as `get_allocatable_rewards(owner, asset)`.
     public fun get_allocatable_rewards_for_store<T: key>(store: Object<T>, asset: Object<Metadata>): u64 acquires LiquidityProvider, TotalLiquidity {
-        let owner_address = object::owner(store);
         let balance = fungible_asset::balance(store);
-        get_allocatable_rewards_impl(owner_address, asset, balance)
+        get_allocatable_rewards_impl(reward_account_of(store, asset), asset, balance)
     }
 
     #[view]
@@ -1861,7 +1919,7 @@ module dfmm_framework::iAsset {
         let distributable_rewards_table_item = smart_table::borrow(&total_liquidity_ref.assets, asset);
         let reward_index_asset = distributable_rewards_table_item.reward_index_asset;
 
-        if (asset_entry.user_reward_index > 0) {
+        if (asset_entry.user_reward_index > 0 && asset_entry.user_reward_index != UNINITIALIZED_REWARD_INDEX) {
             if (asset_entry.user_reward_index == reward_index_asset) return;
             // calculates accrued rewards of the user
             let distributable_rewards = calculate_rewards_internal(asset_entry.user_reward_index, iasset_balance, asset);
@@ -1878,6 +1936,8 @@ module dfmm_framework::iAsset {
         };
 
         /// update the user's reward index to match the global reward index of iasset.
+        /// On the first touch this replaces the sentinel with the real index, which is 0
+        /// when no distribution has happened yet for the asset (genesis baseline).
         asset_entry.user_reward_index = reward_index_asset;
     }
 
@@ -1916,8 +1976,7 @@ module dfmm_framework::iAsset {
             &liquidity_provider_ref.asset_entry,
             asset
         );
-        //  user_reward_index should be  greater than 0 . see update_rewards method
-        if (asset_entry.user_reward_index > 0) {
+        if (asset_entry.user_reward_index > 0 && asset_entry.user_reward_index != UNINITIALIZED_REWARD_INDEX) {
             calculate_rewards_internal(asset_entry.user_reward_index, user_balance, asset)
         } else {
             0
@@ -2217,5 +2276,3 @@ module dfmm_framework::iAsset {
     }
 
 }
-
-

@@ -1,6 +1,6 @@
-/// Interface derived from the project mainnet source for `hoglet_intents::vault`.
+/// Interface derived from the project mainnet source for `hoglet_intents_core::vault`.
 /// Signatures only; all function bodies abort. Not original upstream source.
-module hoglet_intents::vault {
+module hoglet_intents_core::vault {
 
     struct VaultState has key {
         vault_addr: address,

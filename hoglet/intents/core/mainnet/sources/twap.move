@@ -1,6 +1,6 @@
-/// Interface derived from the project mainnet source for `hoglet_intents::twap`.
+/// Interface derived from the project mainnet source for `hoglet_intents_core::twap`.
 /// Signatures only; all function bodies abort. Not original upstream source.
-module hoglet_intents::twap {
+module hoglet_intents_core::twap {
 
     struct TwapProgress has drop, store {
         twap_hash: vector<u8>,

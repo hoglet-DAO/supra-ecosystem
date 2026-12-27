@@ -1,6 +1,15 @@
-/// Interface extracted from Supra testnet ABI for `0xc555f2820d96eec426c4155352711fb9668c7cb8ec68ec053eeb337cb1decb2f::settlement_modes`.
+/// Interface derived from the project testnet source for `hoglet_intents_core::settlement_modes`.
 /// Signatures only; all function bodies abort. Not original upstream source.
-module hoglet_intents::settlement_modes {
+module hoglet_intents_core::settlement_modes {
+
+    struct Cursor has drop {
+        data: vector<u8>,
+        offset: u64,
+    }
+
+    public entry fun settle_hog_ring(solver: &signer, batch: vector<u8>) {
+        abort 0
+    }
 
     struct BatchLeg has drop {
         kind: u8,
@@ -17,16 +26,7 @@ module hoglet_intents::settlement_modes {
         split_token_outs: vector<vector<address>>,
     }
 
-    struct Cursor has drop {
-        data: vector<u8>,
-        offset: u64,
-    }
-
-    public entry fun settle_hog_batch(arg0: &signer, arg1: vector<u8>) {
-        abort 0
-    }
-
-    public entry fun settle_hog_ring(arg0: &signer, arg1: vector<u8>) {
+    public entry fun settle_hog_batch(solver: &signer, batch: vector<u8>) {
         abort 0
     }
 

@@ -1,6 +1,6 @@
-/// Interface extracted from Supra testnet ABI for `0xc555f2820d96eec426c4155352711fb9668c7cb8ec68ec053eeb337cb1decb2f::twap`.
+/// Interface derived from the project testnet source for `hoglet_intents_core::twap`.
 /// Signatures only; all function bodies abort. Not original upstream source.
-module hoglet_intents::twap {
+module hoglet_intents_core::twap {
 
     struct TwapProgress has drop, store {
         twap_hash: vector<u8>,
@@ -9,24 +9,25 @@ module hoglet_intents::twap {
     }
 
     struct TwapRegistry has key {
-        plans: supra_framework::table::Table<address, supra_framework::table::Table<u64, hoglet_intents::twap::TwapProgress>>,
+        /// maker -> (nonce -> TwapProgress)
+        plans: supra_framework::table::Table<address, supra_framework::table::Table<u64, TwapProgress>>,
     }
 
-    #[view]
-    public fun get_twap_progress(arg0: address, arg1: u64): (u16, u64) {
+    public entry fun settle_twap_part_direct(solver: &signer, maker: address, recipient: address, token_in: address, token_out: address, amount_per_part: u64, min_out_per_part: u64, total_parts: u16, interval_secs: u64, start_time: u64, deadline: u64, nonce: u64, integrator_fee_bps: u64, integrator_recipient: address, unwrap_supra_out: bool, maker_pubkey: vector<u8>, maker_signature: vector<u8>, amount_out_provided: u64) {
+        abort 0
+    }
+
+    public entry fun settle_twap_part_single(solver: &signer, maker: address, recipient: address, token_in: address, token_out: address, amount_per_part: u64, min_out_per_part: u64, total_parts: u16, interval_secs: u64, start_time: u64, deadline: u64, nonce: u64, integrator_fee_bps: u64, integrator_recipient: address, unwrap_supra_out: bool, maker_pubkey: vector<u8>, maker_signature: vector<u8>, dex_ids: vector<u8>, pools: vector<address>, token_outs: vector<address>) {
         abort 0
     }
 
     #[view]
-    public fun preview_twap_bcs(arg0: address, arg1: address, arg2: address, arg3: address, arg4: u64, arg5: u64, arg6: u16, arg7: u64, arg8: u64, arg9: u64, arg10: u64, arg11: u64, arg12: address, arg13: bool): vector<u8> {
+    public fun get_twap_progress(maker: address, nonce: u64): (u16, u64) {
         abort 0
     }
 
-    public entry fun settle_twap_part_direct(arg0: &signer, arg1: address, arg2: address, arg3: address, arg4: address, arg5: u64, arg6: u64, arg7: u16, arg8: u64, arg9: u64, arg10: u64, arg11: u64, arg12: u64, arg13: address, arg14: bool, arg15: vector<u8>, arg16: vector<u8>, arg17: u64) {
-        abort 0
-    }
-
-    public entry fun settle_twap_part_single(arg0: &signer, arg1: address, arg2: address, arg3: address, arg4: address, arg5: u64, arg6: u64, arg7: u16, arg8: u64, arg9: u64, arg10: u64, arg11: u64, arg12: u64, arg13: address, arg14: bool, arg15: vector<u8>, arg16: vector<u8>, arg17: vector<u8>, arg18: vector<address>, arg19: vector<address>) {
+    #[view]
+    public fun preview_twap_bcs(maker: address, recipient: address, token_in: address, token_out: address, amount_per_part: u64, min_out_per_part: u64, total_parts: u16, interval_secs: u64, start_time: u64, deadline: u64, nonce: u64, integrator_fee_bps: u64, integrator_recipient: address, unwrap_supra_out: bool): vector<u8> {
         abort 0
     }
 

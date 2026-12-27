@@ -1,10 +1,11 @@
 [package]
 name = "hoglet_intents_xchain"
-version = "1.0.0"
+version = "4.0.0"
 authors = ["Hoglet DAO"]
 
 [addresses]
-hoglet_intents_xchain = "0xe6a91d2cc9176edf0893889b1b5b5e1fde1c2dc78cd85a947b06f0d256f2e20d"
+# Fresh package address placeholder; replace on publish.
+hoglet_intents_xchain = "_"
 HOGL = "0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d"
 
 [dependencies.SupraFramework]
@@ -12,14 +13,14 @@ git = "https://github.com/Entropy-Foundation/aptos-core.git"
 rev = "dev"
 subdir = "aptos-move/framework/supra-framework"
 
+[dependencies.hoglet_intents_core]
+git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
+rev = "main"
+subdir = "hoglet/intents/core/mainnet"
+
 [dependencies.amm]
 git = "https://github.com/hoglet-DAO/amm_contracts.git"
 rev = "main"
 subdir = "mainnet"
-
-[dependencies.hoglet_intents_hook]
-git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
-rev = "main"
-subdir = "hoglet/intents/hook/mainnet"
 
 [dev-dependencies]

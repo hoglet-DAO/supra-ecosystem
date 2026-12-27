@@ -1,6 +1,6 @@
-/// Interface derived from the project testnet source for `hoglet_intents_hook::vault_router`.
+/// Interface derived from the project testnet source for `hoglet_intents_core::vault_router`.
 /// Signatures only; all function bodies abort. Not original upstream source.
-module hoglet_intents_hook::vault_router {
+module hoglet_intents_core::vault_router {
 
     struct RouterDeposited has drop, store {
         user: address,
@@ -25,6 +25,26 @@ module hoglet_intents_hook::vault_router {
     }
 
     public entry fun withdraw(user: &signer, token: address, amount: u64) {
+        abort 0
+    }
+
+    public(friend) fun assert_no_withdraw_hook(owner: address, token: address) {
+        abort 0
+    }
+
+    public(friend) fun deposit_and_lock_for_order( user_addr: address, fa: supra_framework::fungible_asset::FungibleAsset, ): u64 {
+        abort 0
+    }
+
+    public(friend) fun debit_locked_for_fill( maker: address, token: address, amount: u64, ): supra_framework::fungible_asset::FungibleAsset {
+        abort 0
+    }
+
+    public(friend) fun unlock_and_withdraw_to(maker: address, token: address, amount: u64) {
+        abort 0
+    }
+
+    public(friend) fun debit_for_settlement( maker: address, token: address, amount: u64, ): supra_framework::fungible_asset::FungibleAsset {
         abort 0
     }
 

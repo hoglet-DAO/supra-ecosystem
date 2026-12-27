@@ -1,6 +1,6 @@
-/// Interface derived from the project mainnet source for `hoglet_intents::limit_orders`.
+/// Interface derived from the project mainnet source for `hoglet_intents_core::limit_orders`.
 /// Signatures only; all function bodies abort. Not original upstream source.
-module hoglet_intents::limit_orders {
+module hoglet_intents_core::limit_orders {
 
     struct LimitOrder has store {
         maker: address,
@@ -110,6 +110,11 @@ module hoglet_intents::limit_orders {
 
     #[view]
     public fun get_limit_order_hash(order_id: u64): vector<u8> {
+        abort 0
+    }
+
+    #[view]
+    public fun get_active_limit_order_ids(start: u64, limit: u64): vector<u64> {
         abort 0
     }
 

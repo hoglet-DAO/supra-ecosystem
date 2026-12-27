@@ -1,6 +1,6 @@
-/// Interface derived from the project mainnet source for `hoglet_intents::nonces`.
+/// Interface derived from the project mainnet source for `hoglet_intents_core::nonces`.
 /// Signatures only; all function bodies abort. Not original upstream source.
-module hoglet_intents::nonces {
+module hoglet_intents_core::nonces {
 
     struct FillProgress has drop, store {
         intent_hash: vector<u8>,

@@ -1,4 +1,4 @@
-/// Interface derived from the project mainnet source for `hoglet_intents::config`.
+/// Interface derived from the project testnet source for `hoglet_intents::config`.
 /// Signatures only; all function bodies abort. Not original upstream source.
 module hoglet_intents::config {
 
@@ -127,6 +127,11 @@ module hoglet_intents::config {
 
     #[view]
     public fun get_config(): ( address, address, address, u64, u64, bool, bool, vector<address>, u64, bool, address, u64, u64 ) {
+        abort 0
+    }
+
+    #[view]
+    public fun admin_address(): address {
         abort 0
     }
 

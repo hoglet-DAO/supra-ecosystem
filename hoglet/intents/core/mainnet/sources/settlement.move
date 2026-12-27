@@ -1,6 +1,6 @@
-/// Interface derived from the project mainnet source for `hoglet_intents::settlement`.
+/// Interface derived from the project mainnet source for `hoglet_intents_core::settlement`.
 /// Signatures only; all function bodies abort. Not original upstream source.
-module hoglet_intents::settlement {
+module hoglet_intents_core::settlement {
 
     struct IntentFillReceipt {
         intent_hash: vector<u8>,

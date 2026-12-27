@@ -27,7 +27,7 @@ attribution to Hoglet DAO. They are not the original source.
 | `games/no_loss_lottery/` | `0xcc92c44b2cb8b79acc6d5e7e47761b130095f20432340cc529d8ed6d10613fc0` | mainnet ABI interface stub | `flash_loan`, `lottery_ticket`, `no_loss_lottery` |
 | `games/raffle/` | `0x6cd510b1f4cf2000024fad523a820aa65504ff3fefe7d9a4b0d812557ccbe7c3` | mainnet ABI interface stub | `supra_raffle` |
 | `games/wheel/` | `0xc5892e55dd783a8cfba43c688d74adb459d78e1e238864b8009bade055427dcd` | mainnet ABI interface stub | `supra_wheel` |
-| `intents/{core,hook,xchain}/{mainnet,testnet}/` | `core` testnet `0xc555f2820d96eec426c4155352711fb9668c7cb8ec68ec053eeb337cb1decb2f` (10 modules deployed); `hook`/`xchain` and mainnet pending (`_`) | interface stubs: core testnet from ABI, rest from project source | `core` 10, `hook` 3, `xchain` 7 |
+| `intents/{base,core,xchain}/{mainnet,testnet}/` | V4 split: `base` (`hoglet_intents`, 4 modules), `core` (`hoglet_intents_core`, 9 modules), `xchain` (`hoglet_intents_xchain`, 7 modules); V4 fresh addresses pending (`_`; old V3 testnet addresses `0xc555…`/`0x74c1…`/`0xe6a9…` excluded) | interface stubs derived from project V4 source | `base` 4, `core` 9, `xchain` 7 |
 
 `HOGL` named address `0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d`
 is a token/named address with 0 on-chain modules, not a package.

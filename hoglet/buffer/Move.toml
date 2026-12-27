@@ -16,8 +16,8 @@ rev = "dev"
 subdir = "aptos-move/framework/supra-framework"
 
 [dependencies.dfmm_framework]
-git = "https://github.com/hoglet-DAO/POEL_contracts.git"
+git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
 rev = "main"
-subdir = "mainnet"
+subdir = "supra/POEL/mainnet"
 
 [dev-dependencies]

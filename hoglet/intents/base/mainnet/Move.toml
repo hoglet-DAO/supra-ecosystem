@@ -12,11 +12,6 @@ git = "https://github.com/Entropy-Foundation/aptos-core.git"
 rev = "dev"
 subdir = "aptos-move/framework/supra-framework"
 
-[dependencies.dora_interface]
-git = "https://github.com/Entropy-Foundation/dora-interface.git"
-rev = "master"
-subdir = "supra/mainnet/core"
-
 [dependencies.hoglet_fa_aggregator]
 git = "https://github.com/hoglet-DAO/hoglet_fa_aggregator.git"
 rev = "main"

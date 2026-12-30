@@ -45,7 +45,7 @@ module hoglet_intents_xchain::xchain_payload {
         abort 0
     }
 
-    public fun validate_topics(topics: &vector<vector<u8>>, expected_recorder: address, expected_hypernova_chain_id: u64) {
+    public fun validate_topics_policy(topics: &vector<vector<u8>>, allowed_recorders: &vector<address>, expected_hypernova_chain_id: u64) {
         abort 0
     }
 

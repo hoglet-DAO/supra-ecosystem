@@ -63,35 +63,15 @@ module hoglet_intents_core::hook_registry {
         abort 0
     }
 
-    public fun profile_unknown(): u8 {
-        abort 0
-    }
-
-    public fun profile_vanilla(): u8 {
-        abort 0
-    }
-
-    public fun profile_deposit_only(): u8 {
-        abort 0
-    }
-
-    public fun profile_withdraw_only(): u8 {
-        abort 0
-    }
-
-    public fun profile_deposit_and_withdraw(): u8 {
-        abort 0
-    }
-
-    public fun profile_derived_only(): u8 {
-        abort 0
-    }
-
     public entry fun register_vanilla_token(admin: &signer, token: address) {
         abort 0
     }
 
     public entry fun register_hook_token(admin: &signer, token: address, tier: u8, flash_enabled: bool, max_flash_loan: u64, use_user_stores: bool) {
+        abort 0
+    }
+
+    public fun ensure_route_for_owner(owner: address, token: address): TokenRoute {
         abort 0
     }
 

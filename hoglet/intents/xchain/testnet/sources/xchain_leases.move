@@ -14,8 +14,8 @@ module hoglet_intents_xchain::xchain_leases {
         fill_deadline: u64,
         settle_expires_at: u64,
         dest_chain_id: u64,
-        verifier_id: u8,
-        dest_recorder: address,
+        recorder_policy_id: u64,
+        verification_policy_id: u64,
         hypernova_chain_id: u64,
         fee_bps: u64,
         treasury: address,
@@ -40,8 +40,8 @@ module hoglet_intents_xchain::xchain_leases {
         fill_deadline: u64,
         settle_expires_at: u64,
         dest_chain_id: u64,
-        verifier_id: u8,
-        dest_recorder: address,
+        recorder_policy_id: u64,
+        verification_policy_id: u64,
         hypernova_chain_id: u64,
         fee_bps: u64,
         treasury: address,
@@ -72,7 +72,7 @@ module hoglet_intents_xchain::xchain_leases {
         abort 0
     }
 
-    public(friend) fun open_lease( order_key: vector<u8>, dest_chain_id: u64, verifier_id: u8, owner: address, solver_source: address, evm_solver: address, token_in: address, amount_in: u64, min_amount_out: u256, fill_deadline: u64, proof_grace_secs: u64, dest_recorder: address, hypernova_chain_id: u64, fee_bps: u64, treasury: address, ): u64 {
+    public(friend) fun open_lease( order_key: vector<u8>, dest_chain_id: u64, recorder_policy_id: u64, verification_policy_id: u64, owner: address, solver_source: address, evm_solver: address, token_in: address, amount_in: u64, min_amount_out: u256, fill_deadline: u64, proof_grace_secs: u64, hypernova_chain_id: u64, fee_bps: u64, treasury: address, ): u64 {
         abort 0
     }
 
@@ -142,15 +142,11 @@ module hoglet_intents_xchain::xchain_leases {
         abort 0
     }
 
-    public fun lease_verifier_id(lease: &Lease): u8 {
+    public fun lease_recorder_policy_id(lease: &Lease): u64 {
         abort 0
     }
 
-    public fun assert_verifier(lease: &Lease, verifier_id: u8) {
-        abort 0
-    }
-
-    public fun lease_dest_recorder(lease: &Lease): address {
+    public fun lease_verification_policy_id(lease: &Lease): u64 {
         abort 0
     }
 

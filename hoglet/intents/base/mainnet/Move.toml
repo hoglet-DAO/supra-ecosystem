@@ -4,14 +4,18 @@ version = "4.0.0"
 authors = ["Hoglet DAO"]
 
 [addresses]
-# V4 fresh package address placeholder; V4 was not deployed at the V3 address 0xc555….
-hoglet_intents = "_"
+hoglet_intents = "0x8770e5d4f121fe954bc2258b963c1da3bcd929b2ce909b216237004961d80d2f"
 HOGL = "0x2ff2ca7683cde2e2d4acb53c3e1c52114b4f8a80a86bac2a065a6d487436ac1d"
 
 [dependencies.SupraFramework]
 git = "https://github.com/Entropy-Foundation/aptos-core.git"
 rev = "dev"
 subdir = "aptos-move/framework/supra-framework"
+
+[dependencies.dora_interface]
+git = "https://github.com/Entropy-Foundation/dora-interface.git"
+rev = "master"
+subdir = "supra/mainnet/core"
 
 [dependencies.hoglet_fa_aggregator]
 git = "https://github.com/hoglet-DAO/hoglet_fa_aggregator.git"

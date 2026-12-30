@@ -2,10 +2,19 @@
 /// Signatures only; all function bodies abort. Not original upstream source.
 module hoglet_intents_xchain::xchain_config {
 
+    struct RecorderPolicy has copy, drop, store {
+        allowed_recorders: vector<address>,
+    }
+
+    struct VerificationPolicy has copy, drop, store {
+        allowed_verifiers: vector<u8>,
+        required: u8,
+    }
+
     struct XChainRoute has copy, drop, store {
-        recorder: address,
         hypernova_chain_id: u64,
-        verifier_id: u8,
+        recorder_policy_id: u64,
+        verification_policy_id: u64,
         enabled: bool,
     }
 
@@ -19,7 +28,10 @@ module hoglet_intents_xchain::xchain_config {
         proof_grace_secs: u64,
         lease_ttl_secs: u64,
         routes: supra_framework::table::Table<u64, XChainRoute>,
-        verifier_to_chain: supra_framework::table::Table<u8, u64>,
+        recorder_policies: supra_framework::table::Table<u64, RecorderPolicy>,
+        verification_policies: supra_framework::table::Table<u64, VerificationPolicy>,
+        next_recorder_policy_id: u64,
+        next_verification_policy_id: u64,
     }
 
     struct AdminProposed has drop, store {
@@ -52,9 +64,9 @@ module hoglet_intents_xchain::xchain_config {
 
     struct RouteUpdated has drop, store {
         evm_chain_id: u64,
-        recorder: address,
         hypernova_chain_id: u64,
-        verifier_id: u8,
+        recorder_policy_id: u64,
+        verification_policy_id: u64,
     }
 
     struct RouteEnabledUpdated has drop, store {
@@ -62,11 +74,27 @@ module hoglet_intents_xchain::xchain_config {
     }
 
     struct RouteRemoved has drop, store {
-        evm_chain_id: u64, verifier_id: u8,
+        evm_chain_id: u64,
     }
 
     struct LeaseTtlUpdated has drop, store {
         lease_ttl_secs: u64,
+    }
+
+    struct RecorderPolicyCreated has drop, store {
+        policy_id: u64, allowed_recorders: vector<address>,
+    }
+
+    struct VerificationPolicyCreated has drop, store {
+        policy_id: u64,
+        allowed_verifiers: vector<u8>,
+        required: u8,
+    }
+
+    struct RoutePoliciesUpdated has drop, store {
+        evm_chain_id: u64,
+        recorder_policy_id: u64,
+        verification_policy_id: u64,
     }
 
     public entry fun propose_admin(admin: &signer, new_admin: address) {
@@ -97,7 +125,19 @@ module hoglet_intents_xchain::xchain_config {
         abort 0
     }
 
+    public entry fun create_recorder_policy(admin: &signer, allowed_recorders: vector<address>) {
+        abort 0
+    }
+
+    public entry fun create_verification_policy(admin: &signer, allowed_verifiers: vector<u8>, required: u8) {
+        abort 0
+    }
+
     public entry fun set_route(admin: &signer, evm_chain_id: u64, recorder: address, hypernova_chain_id: u64, verifier_id: u8) {
+        abort 0
+    }
+
+    public entry fun set_route_policies(admin: &signer, evm_chain_id: u64, recorder_policy_id: u64, verification_policy_id: u64) {
         abort 0
     }
 
@@ -134,7 +174,7 @@ module hoglet_intents_xchain::xchain_config {
     }
 
     #[view]
-    public fun route_of(evm_chain_id: u64): (address, u64, u8, bool) {
+    public fun route_of(evm_chain_id: u64): (u64, bool) {
         abort 0
     }
 
@@ -149,7 +189,39 @@ module hoglet_intents_xchain::xchain_config {
     }
 
     #[view]
-    public fun chain_of_verifier(verifier_id: u8): u64 {
+    public fun route_policies_of(evm_chain_id: u64): (u64, u64) {
+        abort 0
+    }
+
+    #[view]
+    public fun recorder_policy_count(): u64 {
+        abort 0
+    }
+
+    #[view]
+    public fun verification_policy_count(): u64 {
+        abort 0
+    }
+
+    #[view]
+    public fun recorder_policy_of(policy_id: u64): vector<address> {
+        abort 0
+    }
+
+    #[view]
+    public fun verification_policy_of(policy_id: u64): (vector<u8>, u8) {
+        abort 0
+    }
+
+    public fun recorder_policy_contains(policy_id: u64, recorder: address): bool {
+        abort 0
+    }
+
+    public fun verification_policy_allows(policy_id: u64, verifier_id: u8): bool {
+        abort 0
+    }
+
+    public fun assert_verification_policy_supported(evm_chain_id: u64) {
         abort 0
     }
 
@@ -174,10 +246,6 @@ module hoglet_intents_xchain::xchain_config {
     }
 
     public fun assert_open_allowed(evm_chain_id: u64) {
-        abort 0
-    }
-
-    public fun assert_verifier_for_chain(evm_chain_id: u64, verifier_id: u8) {
         abort 0
     }
 

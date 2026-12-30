@@ -11,6 +11,8 @@ module hoglet_intents_core::vault {
         locked: supra_framework::table::Table<address, supra_framework::table::Table<address, u64>>,
         /// token_metadata_addr -> sum of all credited 1: 1 user balances,
         total_deposited: supra_framework::table::Table<address, u64>,
+        /// token_metadata_addr -> sum of all locked user balances
+        total_locked: supra_framework::table::Table<address, u64>,
         /// tokens currently out on an active in-flight flash loan (re-entrancy lock)
         active_loans: vector<address>,
     }
@@ -26,15 +28,15 @@ module hoglet_intents_core::vault {
         abort 0
     }
 
-    public entry fun deposit_fa(user: &signer, token: address, amount: u64) {
+    public(friend) fun deposit_fa( user: &signer, token: address, amount: u64, ) {
         abort 0
     }
 
-    public fun deposit_fa_for(recipient: address, fa: supra_framework::fungible_asset::FungibleAsset) {
+    public(friend) fun deposit_fa_for( recipient: address, fa: supra_framework::fungible_asset::FungibleAsset, ) {
         abort 0
     }
 
-    public entry fun deposit_supra_coin(user: &signer, amount: u64) {
+    public(friend) fun deposit_supra_coin( user: &signer, amount: u64, ) {
         abort 0
     }
 
@@ -59,6 +61,10 @@ module hoglet_intents_core::vault {
     }
 
     public(friend) fun unlock_and_withdraw_to( maker: address, token: address, amount: u64, ) {
+        abort 0
+    }
+
+    public(friend) fun unlock_to_free(maker: address, token: address, amount: u64) {
         abort 0
     }
 
@@ -97,6 +103,11 @@ module hoglet_intents_core::vault {
 
     #[view]
     public fun balance_of(user: address, token: address): u64 {
+        abort 0
+    }
+
+    #[view]
+    public fun total_locked_of(token: address): u64 {
         abort 0
     }
 

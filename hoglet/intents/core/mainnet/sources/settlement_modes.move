@@ -2,11 +2,6 @@
 /// Signatures only; all function bodies abort. Not original upstream source.
 module hoglet_intents_core::settlement_modes {
 
-    struct Cursor has drop {
-        data: vector<u8>,
-        offset: u64,
-    }
-
     public entry fun settle_hog_ring(solver: &signer, batch: vector<u8>) {
         abort 0
     }

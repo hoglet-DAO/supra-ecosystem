@@ -24,6 +24,10 @@ module hoglet_intents_core::vault_router {
         abort 0
     }
 
+    public entry fun deposit_supra_coin(user: &signer, amount: u64) {
+        abort 0
+    }
+
     public entry fun withdraw(user: &signer, token: address, amount: u64) {
         abort 0
     }
@@ -40,11 +44,19 @@ module hoglet_intents_core::vault_router {
         abort 0
     }
 
+    public(friend) fun unlock_to_free(maker: address, token: address, amount: u64) {
+        abort 0
+    }
+
     public(friend) fun unlock_and_withdraw_to(maker: address, token: address, amount: u64) {
         abort 0
     }
 
     public(friend) fun debit_for_settlement( maker: address, token: address, amount: u64, ): supra_framework::fungible_asset::FungibleAsset {
+        abort 0
+    }
+
+    public(friend) fun credit_for_settlement( token: address, recipient: address, fa: supra_framework::fungible_asset::FungibleAsset, ): u64 {
         abort 0
     }
 

@@ -12,6 +12,7 @@ module hoglet_intents_core::hook_vault {
         signer_cap: supra_framework::account::SignerCapability,
         balances: supra_framework::table::Table<address, u64>,
         locked: supra_framework::table::Table<address, u64>,
+        total_locked: u64,
         total_deposited: u64,
         flash_loan_active: bool,
         flash_enabled: bool,
@@ -78,8 +79,7 @@ module hoglet_intents_core::hook_vault {
         token: address,
         user: address,
         store: address,
-        coin_amount: u64,
-        fa_amount: u64,
+        amount: u64,
     }
 
     public(friend) fun create_vault( source: &signer, token: address, flash_enabled: bool, max_flash_loan: u64, use_user_stores: bool, ): address {
@@ -118,6 +118,10 @@ module hoglet_intents_core::hook_vault {
         abort 0
     }
 
+    public(friend) fun unlock_to_free(token: address, maker: address, amount: u64) {
+        abort 0
+    }
+
     public fun flash_loan_fa(token: address, amount: u64): (supra_framework::fungible_asset::FungibleAsset, FlashLoanReceiptFA) {
         abort 0
     }
@@ -152,6 +156,11 @@ module hoglet_intents_core::hook_vault {
 
     #[view]
     public fun balance_of(user: address, token: address): u64 {
+        abort 0
+    }
+
+    #[view]
+    public fun total_locked_of(token: address): u64 {
         abort 0
     }
 

@@ -12,6 +12,7 @@ module hoglet_intents_xchain::xchain_orders {
         dest_chain_id: u64,
         dest_token: address,
         dest_recipient: address,
+        start_amount_out: u256,
         min_amount_out: u256,
         min_slice_in: u64,
         deadline: u64,
@@ -23,15 +24,17 @@ module hoglet_intents_xchain::xchain_orders {
         token_in: address,
         amount_in: u64,
         dest_chain_id: u64,
-        verifier_id: u8,
+        recorder_policy_id: u64,
+        verification_policy_id: u64,
         dest_token: address,
         dest_recipient: address,
+        start_amount_out: u256,
         min_amount_out: u256,
+        start_time: u64,
         min_slice_in: u64,
         deadline: u64,
         fee_bps: u64,
         treasury: address,
-        dest_recorder: address,
         hypernova_chain_id: u64,
     }
 
@@ -54,14 +57,17 @@ module hoglet_intents_xchain::xchain_orders {
         token_in: address,
         amount_in: u64,
         dest_chain_id: u64,
+        recorder_policy_id: u64,
+        verification_policy_id: u64,
         dest_token: address,
         dest_recipient: address,
+        start_amount_out: u256,
         min_amount_out: u256,
+        start_time: u64,
         min_slice_in: u64,
         deadline: u64,
         fee_bps: u64,
         treasury: address,
-        dest_recorder: address,
         hypernova_chain_id: u64,
     }
 
@@ -129,11 +135,11 @@ module hoglet_intents_xchain::xchain_orders {
     }
 
     #[view]
-    public fun compute_order_key(maker: address, nonce: u64, token_in: address, amount_in: u64, dest_chain_id: u64, dest_token: address, dest_recipient: address, min_amount_out: u256, min_slice_in: u64, deadline: u64): vector<u8> {
+    public fun compute_order_key(maker: address, nonce: u64, token_in: address, amount_in: u64, dest_chain_id: u64, dest_token: address, dest_recipient: address, start_amount_out: u256, min_amount_out: u256, min_slice_in: u64, deadline: u64): vector<u8> {
         abort 0
     }
 
-    public entry fun open_order(maker: &signer, nonce: u64, token_in: address, amount_in: u64, dest_chain_id: u64, dest_token: address, dest_recipient: address, min_amount_out: u256, min_slice_in: u64, deadline: u64) {
+    public entry fun open_order(maker: &signer, nonce: u64, token_in: address, amount_in: u64, dest_chain_id: u64, dest_token: address, dest_recipient: address, start_amount_out: u256, min_amount_out: u256, min_slice_in: u64, deadline: u64) {
         abort 0
     }
 
@@ -178,12 +184,17 @@ module hoglet_intents_xchain::xchain_orders {
     }
 
     #[view]
-    public fun get_order_core(order_key: vector<u8>): (address, u64, address, u64, u256, u64, u64) {
+    public fun get_order_policies(order_key: vector<u8>): (u64, u64) {
         abort 0
     }
 
     #[view]
-    public fun get_order_dest(order_key: vector<u8>): (u64, address, address, u64, address, address, u64) {
+    public fun get_order_core(order_key: vector<u8>): (address, u64, address, u64, u256, u256, u64, u64, u64) {
+        abort 0
+    }
+
+    #[view]
+    public fun get_order_dest(order_key: vector<u8>): (u64, address, address, u64, address, u64) {
         abort 0
     }
 

@@ -13,10 +13,10 @@ git = "https://github.com/Entropy-Foundation/aptos-core.git"
 rev = "dev"
 subdir = "aptos-move/framework/supra-framework"
 
-[dependencies.hoglet_intents_core]
+[dependencies.hoglet_intents]
 git = "https://github.com/hoglet-DAO/supra-ecosystem.git"
 rev = "main"
-subdir = "hoglet/intents/core/testnet"
+subdir = "hoglet/intents/base/testnet"
 
 [dependencies.amm]
 git = "https://github.com/hoglet-DAO/amm_contracts.git"

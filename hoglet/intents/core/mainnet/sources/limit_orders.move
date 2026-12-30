@@ -91,6 +91,14 @@ module hoglet_intents_core::limit_orders {
         abort 0
     }
 
+    public entry fun cancel_limit_order_to_balance(maker: &signer, order_id: u64) {
+        abort 0
+    }
+
+    public entry fun refund_expired_limit_order_to_balance(order_id: u64) {
+        abort 0
+    }
+
     public entry fun settle_limit_order_direct(solver: &signer, order_id: u64, fill_amount_in: u64, amount_out_provided: u64) {
         abort 0
     }

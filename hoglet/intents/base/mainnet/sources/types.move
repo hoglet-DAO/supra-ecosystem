@@ -135,11 +135,11 @@ module hoglet_intents::types {
         amount: u64,
     }
 
-    public fun current_domain(): IntentDomain {
+    public fun current_domain(verifying_contract: address): IntentDomain {
         abort 0
     }
 
-    public fun current_twap_domain(): IntentDomain {
+    public fun current_twap_domain(verifying_contract: address): IntentDomain {
         abort 0
     }
 
@@ -564,6 +564,34 @@ module hoglet_intents::types {
     }
 
     public fun e_invalid_unbond_cooldown(): u64 {
+        abort 0
+    }
+
+    public fun e_not_pauser(): u64 {
+        abort 0
+    }
+
+    public fun e_invalid_slash_window(): u64 {
+        abort 0
+    }
+
+    public fun e_not_slasher(): u64 {
+        abort 0
+    }
+
+    public fun e_invalid_slash(): u64 {
+        abort 0
+    }
+
+    public fun e_slash_not_found(): u64 {
+        abort 0
+    }
+
+    public fun e_slash_not_ready(): u64 {
+        abort 0
+    }
+
+    public fun e_slash_pending(): u64 {
         abort 0
     }
 

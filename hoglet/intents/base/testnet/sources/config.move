@@ -5,6 +5,7 @@ module hoglet_intents::config {
     struct IntentConfig has key {
         admin: address,
         pending_admin: address,
+        pauser: address,
         fee_recipient: address,
         fee_bps: u64,
         surplus_solver_bps: u64,
@@ -42,6 +43,10 @@ module hoglet_intents::config {
         paused: bool,
     }
 
+    struct ConfigPauserUpdated has drop, store {
+        pauser: address,
+    }
+
     struct ConfigPermissionlessUpdated has drop, store {
         permissionless_solvers: bool,
     }
@@ -61,7 +66,11 @@ module hoglet_intents::config {
         new_admin: address,
     }
 
-    public entry fun set_paused(admin: &signer, paused: bool) {
+    public entry fun set_paused(caller: &signer, paused: bool) {
+        abort 0
+    }
+
+    public entry fun set_pauser(admin: &signer, pauser: address) {
         abort 0
     }
 
@@ -132,6 +141,16 @@ module hoglet_intents::config {
 
     #[view]
     public fun admin_address(): address {
+        abort 0
+    }
+
+    #[view]
+    public fun pauser_address(): address {
+        abort 0
+    }
+
+    #[view]
+    public fun is_solver_whitelisted(solver: address): bool {
         abort 0
     }
 
